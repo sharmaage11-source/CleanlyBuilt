@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanlyBuilt — Admin CRM &amp; Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-main { padding: 40px 0 80px; }
+    .login-card {
+      max-width: 440px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .login-card h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    .login-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .kpi-card span { font-size: 0.82rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 6px; }
+    .kpi-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; }
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .panel-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .crm-select, .crm-num {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .crm-num { width: 100px; }
+    .cms-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .proj-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .proj-row-meta strong { display: block; font-size: 1rem; }
+    .proj-row-meta small { color: var(--muted); font-size: 0.82rem; }
+    .proj-row-actions { display: flex; gap: 8px; }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">CleanlyBuilt Admin</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Live Website</a>
+        <button type="button" id="themeToggle" class="theme-toggle" title="Toggle Theme">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+        <button type="button" id="logoutBtn" class="btn btn-dark btn-sm hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Setup Notice (shown only before Supabase keys are added in config.js) -->
+    <div id="setupNotice" class="login-card hidden">
+      <h1>Connect Supabase First</h1>
+      <p>Your Admin CRM &amp; Portfolio CMS needs your free Supabase URL and Anon Key in <code>config.js</code>.</p>
+      <div class="alert">
+        Open <strong>FULLSTACK_SETUP.md</strong> (takes 5 minutes, ₹0) → run <code>supabase-schema.sql</code> → paste your keys in <code>config.js</code> → refresh this page!
+      </div>
+      <a href="index.html" class="btn btn-dark btn-full">Return to Live Website</a>
+    </div>
+
+    <!-- Login Box -->
+    <div id="loginBox" class="login-card hidden">
+      <h1>Founder Login</h1>
+      <p>Sign in with your Supabase Admin email &amp; password to manage clients and portfolio websites.</p>
+      <div id="loginError" class="alert hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" required placeholder="founder@cleanlybuilt.in" />
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-accent btn-full">Sign In to Dashboard →</button>
+      </form>
+    </div>
+
+    <!-- Authenticated Dashboard -->
+    <div id="dashboard" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Total Client Leads</span><strong id="kpiTotal">0</strong></div>
+        <div class="kpi-card"><span>New / Uncontacted</span><strong id="kpiNew">0</strong></div>
+        <div class="kpi-card"><span>Paid / Active Deals</span><strong id="kpiPaid">0</strong></div>
+        <div class="kpi-card"><span>Tracked Deal Value</span><strong id="kpiRev">₹0</strong></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-panel="crmPanel">Client Inquiries CRM</button>
+        <button type="button" class="tab-btn" data-panel="cmsPanel">Portfolio Websites CMS</button>
+      </div>
+
+      <!-- CRM Panel -->
+      <section id="crmPanel" class="panel-box">
+        <div class="panel-top">
+          <div>
+            <h2>Client Inquiries Database</h2>
+            <p style="color:var(--muted);font-size:0.9rem;">Update deal status &amp; value inline—changes save automatically to Postgres.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select id="statusFilter" class="crm-select">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="50% Paid">50% Paid</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Lost">Lost</option>
+            </select>
+            <button type="button" id="refreshCrmBtn" class="btn btn-outline btn-sm">Refresh</button>
+            <button type="button" id="exportCrmCsvBtn" class="btn btn-accent btn-sm">Export CSV</button>
+          </div>
+        </div>
+        <div id="crmTableWrap" class="leads-table-wrap"></div>
+      </section>
+
+      <!-- Portfolio CMS Panel -->
+      <section id="cmsPanel" class="panel-box hidden">
+        <div class="cms-grid">
+          <div>
+            <h2 style="margin-bottom:6px;">Add Portfolio Website</h2>
+            <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Adds a live card directly to your agency homepage under its Category Head.</p>
+
+            <form id="addProjectForm">
+              <div class="field">
+                <label for="projTitle">Website / Brand Name *</label>
+                <input type="text" id="projTitle" required placeholder="e.g., Baskea Store" />
+              </div>
+              <div class="field">
+                <label for="projCategory">Category Head *</label>
+                <select id="projCategory" required>
+                  <option value="saas">SaaS &amp; Tech</option>
+                  <option value="ecommerce">E-Commerce</option>
+                  <option value="business">Business Websites</option>
+                  <option value="branding">Branding &amp; Reels</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projBadge">Top Pill Label *</label>
+                <input type="text" id="projBadge" required placeholder="e.g., E-Commerce • Live" />
+              </div>
+              <div class="field">
+                <label for="projUrl">Live Website URL</label>
+                <input type="url" id="projUrl" placeholder="https://example.com" />
+              </div>
+              <div class="field">
+                <label for="projTags">Tags (comma separated)</label>
+                <input type="text" id="projTags" placeholder="React, UPI Payments, Mobile-First" />
+              </div>
+              <div class="field">
+                <label for="projGradient">Card Color Theme</label>
+                <select id="projGradient">
+                  <option value="linear-gradient(135deg, #16a34a, #064e3b)">Emerald Green</option>
+                  <option value="linear-gradient(135deg, #ea580c, #7c2d12)">Electric Orange</option>
+                  <option value="linear-gradient(135deg, #18181b, #3f3f46)">Obsidian Charcoal</option>
+                  <option value="linear-gradient(135deg, #1d4ed8, #1e1b4b)">Royal Blue</option>
+                  <option value="linear-gradient(135deg, #be185d, #4c0519)">Deep Berry</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projDesc">Short Description *</label>
+                <textarea id="projDesc" rows="3" required placeholder="What you built and the result for the business..."></textarea>
+              </div>
+              <button type="submit" id="saveProjBtn" class="btn btn-accent btn-full">+ Publish to Live Portfolio</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="panel-top">
+              <h2>Published Portfolio Projects</h2>
+              <button type="button" id="refreshCmsBtn" class="btn btn-outline btn-sm">Refresh</button>
+            </div>
+            <div id="cmsProjectsList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
