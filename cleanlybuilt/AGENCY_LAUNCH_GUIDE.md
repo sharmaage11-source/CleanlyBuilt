@@ -54,3 +54,5 @@ Create a free seller profile on **https://www.fiverr.com** with 2 focused gigs:
 
 ### Golden Agency Payment Rule
 Always take **50% advance** via UPI/bank transfer before building the full site, and the remaining **50% before connecting their final custom domain**. Never deliver full final files without the advance!
+
+
