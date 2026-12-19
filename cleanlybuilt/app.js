@@ -223,27 +223,39 @@ portfolioTabs.addEventListener("click", (e) => {
 });
 
 // =========================================================
-// 3. Currency Toggle (INR / USD)
+// 3. Interactive Multi-Service Selector (QuiteGood Style)
 // =========================================================
-document.querySelectorAll(".curr-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".curr-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const curr = btn.dataset.curr;
-    document.querySelectorAll(".pkg-price").forEach((el) => {
-      el.textContent = curr === "USD" ? el.dataset.usd : el.dataset.inr;
-    });
-  });
-});
+const svcChips = document.querySelectorAll(".svc-chip");
+const selectedCountEl = document.getElementById("selectedCount");
+const selectedServicesTextEl = document.getElementById("selectedServicesText");
+const directWaBtn = document.getElementById("directWaBtn");
 
-document.querySelectorAll(".select-pkg").forEach((link) => {
-  link.addEventListener("click", () => {
-    const sel = document.getElementById("serviceNeeded");
-    if (sel && link.dataset.pkg) {
-      sel.value = link.dataset.pkg;
-    }
+function getSelectedServices() {
+  const active = Array.from(svcChips)
+    .filter((c) => c.classList.contains("active"))
+    .map((c) => c.dataset.service);
+  return active.length ? active : ["General Project Consultation"];
+}
+
+function updateSelectedSummary() {
+  const list = getSelectedServices();
+  if (selectedCountEl) selectedCountEl.textContent = String(list.length);
+  if (selectedServicesTextEl) selectedServicesTextEl.textContent = list.join(" • ");
+  if (directWaBtn) {
+    const msg = encodeURIComponent(
+      `Hi CleanlyBuilt! I'd like a custom quote for: ${list.join(", ")}.`
+    );
+    directWaBtn.href = `https://wa.me/${AGENCY_CONFIG.FOUNDER_WHATSAPP}?text=${msg}`;
+  }
+}
+
+svcChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    chip.classList.toggle("active");
+    updateSelectedSummary();
   });
 });
+updateSelectedSummary();
 
 // =========================================================
 // 4. Consultation Form -> Supabase DB + Formspree Email + Local Backup
@@ -276,18 +288,25 @@ function saveLeadLocally(lead) {
 contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  const selectedServices = getSelectedServices().join(", ");
+  const budgetVal = document.getElementById("budgetRange")?.value || "";
+  const rawNotes = document.getElementById("projectNotes").value.trim();
+  const combinedNotes = budgetVal
+    ? (rawNotes ? `Budget: ${budgetVal} | ${rawNotes}` : `Budget: ${budgetVal}`)
+    : rawNotes;
+
   const lead = {
     createdAt: new Date().toLocaleString("en-IN"),
     name: document.getElementById("clientName").value.trim(),
     business: document.getElementById("businessName").value.trim(),
     phone: document.getElementById("clientPhone").value.trim(),
     email: document.getElementById("clientEmail").value.trim(),
-    service: document.getElementById("serviceNeeded").value,
-    notes: document.getElementById("projectNotes").value.trim()
+    service: selectedServices,
+    notes: combinedNotes
   };
 
   submitLeadBtn.disabled = true;
-  submitLeadBtn.textContent = "Sending inquiry...";
+  submitLeadBtn.textContent = "Sending enquiry...";
 
   saveLeadLocally(lead);
 
@@ -333,7 +352,7 @@ contactForm.addEventListener("submit", async (e) => {
   contactForm.classList.add("hidden");
   contactSuccess.classList.remove("hidden");
   submitLeadBtn.disabled = false;
-  submitLeadBtn.textContent = "Send Inquiry →";
+  submitLeadBtn.textContent = "Get My Custom Quote →";
 });
 
 resetLeadForm.addEventListener("click", () => {

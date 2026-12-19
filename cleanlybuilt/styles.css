@@ -603,83 +603,105 @@ a { color: inherit; text-decoration: none; }
 .process-step h3 { font-size: 1.2rem; margin-bottom: 10px; }
 .process-step p { font-size: 0.9rem; color: var(--muted); }
 
-/* Pricing */
-.pricing-section {
+/* Interactive Service Options & Custom Quote Section (QuiteGood Style) */
+.quote-section {
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
-.currency-switch {
-  display: inline-flex;
-  background: var(--surface-soft);
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  padding: 4px;
-}
-.curr-btn {
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.86rem;
-  cursor: pointer;
-}
-.curr-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.packages-grid {
+.quote-builder-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: start;
 }
-.pkg {
+.service-selector-panel {
   background: var(--bg);
   border: 1.5px solid var(--border);
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 30px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
 }
-.pkg.featured {
-  background: var(--featured-bg);
-  color: var(--featured-ink);
+.selector-group-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.svc-chip {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.svc-chip:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow);
 }
-.pkg.featured .pkg-desc,
-.pkg.featured li { color: var(--featured-muted); }
-
-.pkg-tag {
+.svc-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+[data-theme="dark"] .svc-chip.active {
+  color: #022c22;
+  font-weight: 700;
+}
+.selected-summary {
+  background: var(--surface);
+  border: 1.5px dashed var(--accent);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.selected-label {
+  display: block;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-.pkg h3 { font-size: 1.4rem; margin-bottom: 8px; }
-.pkg-price {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.pkg-desc { font-size: 0.92rem; color: var(--muted); }
-.pkg ul {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 0.92rem;
   color: var(--muted);
-  flex: 1;
+  margin-bottom: 5px;
 }
-.pkg ul li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+.selected-text {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.quote-direct-wa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.quote-direct-wa p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.quote-form-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
 
 /* FAQ */
 .faq-wrap { max-width: 780px; }
@@ -827,10 +849,10 @@ a { color: inherit; text-decoration: none; }
 
 /* Responsive */
 @media (max-width: 960px) {
-  .services-grid, .portfolio-grid, .process-grid, .packages-grid, .cta-box { grid-template-columns: 1fr; }
+  .services-grid, .portfolio-grid, .process-grid, .quote-builder-grid, .cta-box { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
-  .cta-box { padding: 28px; }
+  .cta-box, .service-selector-panel, .quote-form-card { padding: 24px; }
 }
 @media (max-width: 600px) {
   .field-row { grid-template-columns: 1fr; }

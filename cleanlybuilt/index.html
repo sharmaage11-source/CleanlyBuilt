@@ -23,7 +23,7 @@
         <a href="#services">Services</a>
         <a href="#work">Portfolio</a>
         <a href="#process">Process</a>
-        <a href="#pricing">Packages</a>
+        <a href="#quote">Get a Quote</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -32,7 +32,7 @@
           <span class="icon-moon" aria-hidden="true">🌙</span>
           <span class="icon-sun" aria-hidden="true">☀️</span>
         </button>
-        <a href="#contact" class="btn btn-dark btn-sm">Start a Project</a>
+        <a href="#quote" class="btn btn-dark btn-sm">Start a Project</a>
       </div>
     </div>
   </header>
@@ -51,7 +51,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-accent btn-lg">
+          <a href="#quote" class="btn btn-accent btn-lg">
             Get a Free Sample Layout
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
@@ -193,119 +193,71 @@
       </div>
     </section>
 
-    <!-- Pricing Packages (with INR / USD Switcher for India & Global Clients!) -->
-    <section id="pricing" class="section pricing-section">
+    <!-- Interactive Service Options & Custom Quote Enquiry (QuiteGood Style — No Fixed Prices!) -->
+    <section id="quote" class="section quote-section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-tag">Transparent Packages</span>
-            <h2>Clear pricing. Zero surprises.</h2>
+            <span class="section-tag">Build Your Scope</span>
+            <h2>Pick the services you need &amp; get a custom quote.</h2>
           </div>
-          <div class="currency-switch" role="group" aria-label="Currency toggle">
-            <button type="button" class="curr-btn active" data-curr="INR">🇮🇳 INR (₹)</button>
-            <button type="button" class="curr-btn" data-curr="USD">🌍 USD ($)</button>
-          </div>
+          <p>Every business is different—select the exact services you want below and we’ll send a tailored plan &amp; competitive quote within 24 hours.</p>
         </div>
 
-        <div class="packages-grid">
-          <div class="pkg">
-            <span class="pkg-tag">Starter</span>
-            <h3>Launch Landing Page</h3>
-            <div class="pkg-price" data-inr="₹9,999" data-usd="$299">₹9,999</div>
-            <p class="pkg-desc">Best for clinics, consultants, freelancers &amp; new local businesses.</p>
-            <ul>
-              <li>Custom 1-page high-converting website</li>
-              <li>Mobile-first design &amp; fast load speed</li>
-              <li>WhatsApp &amp; Lead Capture Form setup</li>
-              <li>Custom domain + free SSL deployment</li>
-              <li>Delivered in 4&ndash;5 days</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline btn-full select-pkg" data-pkg="Starter — Launch Landing Page">Get Started</a>
-          </div>
+        <div class="quote-builder-grid">
+          <!-- Left: Interactive Service Options by Category -->
+          <div class="service-selector-panel">
+            <div class="selector-group">
+              <div class="selector-group-title">01 / Website &amp; Tech</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip active" data-service="Landing Page / 1-Page Site">Landing Page</button>
+                <button type="button" class="svc-chip" data-service="Multi-Page Business Website">Business Website</button>
+                <button type="button" class="svc-chip" data-service="E-Commerce / UPI Store">E-Commerce Store</button>
+                <button type="button" class="svc-chip" data-service="Custom Web App / Portal">Custom Web App</button>
+                <button type="button" class="svc-chip" data-service="Website Redesign">Website Redesign</button>
+              </div>
+            </div>
 
-          <div class="pkg featured">
-            <span class="pkg-tag">Most Popular</span>
-            <h3>Full Website + Brand Kit</h3>
-            <div class="pkg-price" data-inr="₹24,999" data-usd="$699">₹24,999</div>
-            <p class="pkg-desc">Complete multi-page business website paired with a sharp visual brand.</p>
-            <ul>
-              <li>Up to 5 custom designed pages</li>
-              <li>Logo + Brand Colors + 3 Launch Social Graphics</li>
-              <li>On-page SEO &amp; Google Analytics setup</li>
-              <li>Light/Dark theme or interactive sections</li>
-              <li>30 days free post-launch support</li>
-            </ul>
-            <a href="#contact" class="btn btn-accent btn-full select-pkg" data-pkg="Popular — Full Website + Brand Kit">Book Free Consultation →</a>
-          </div>
+            <div class="selector-group">
+              <div class="selector-group-title">02 / Branding &amp; Creative</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Logo Design">Logo Design</button>
+                <button type="button" class="svc-chip" data-service="Complete Brand Kit">Complete Brand Kit</button>
+                <button type="button" class="svc-chip" data-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</button>
+                <button type="button" class="svc-chip" data-service="Company Profile / Pitch Deck">Company Profile</button>
+                <button type="button" class="svc-chip" data-service="Packaging / Label Design">Packaging Design</button>
+              </div>
+            </div>
 
-          <div class="pkg">
-            <span class="pkg-tag">Scale</span>
-            <h3>Custom Web App / E-Com</h3>
-            <div class="pkg-price" data-inr="₹45,000+" data-usd="$1,250+">₹45,000+</div>
-            <p class="pkg-desc">Full-stack e-commerce store, SaaS MVP, or bespoke client portal.</p>
-            <ul>
-              <li>Custom React / Full-Stack architecture</li>
-              <li>Razorpay / UPI / Stripe payment setup</li>
-              <li>Admin dashboard &amp; cloud database</li>
-              <li>Dedicated founder-level support</li>
-              <li>Timeline: 2&ndash;4 weeks</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline btn-full select-pkg" data-pkg="Scale — Custom Web App / E-Commerce">Request Custom Quote</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="selector-group">
+              <div class="selector-group-title">03 / Digital Marketing &amp; Growth</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Local SEO &amp; Google Maps">Local SEO / Google Maps</button>
+                <button type="button" class="svc-chip" data-service="On-Page &amp; Technical SEO">SEO Optimization</button>
+                <button type="button" class="svc-chip" data-service="Meta (Instagram/FB) Ads">Meta / Instagram Ads</button>
+                <button type="button" class="svc-chip" data-service="Google Search Ads">Google Ads</button>
+                <button type="button" class="svc-chip" data-service="Social Media Management">Social Media Growth</button>
+              </div>
+            </div>
 
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="container faq-wrap">
-        <div class="section-head center">
-          <span class="section-tag">Common Questions</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
+            <div class="selected-summary">
+              <span class="selected-label">Selected Services (<strong id="selectedCount">1</strong>):</span>
+              <div id="selectedServicesText" class="selected-text">Landing Page / 1-Page Site</div>
+            </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How do payments work?</summary>
-            <p>We keep it simple and safe: 50% advance to kick off the design &amp; build, and the remaining 50% only after you review and approve your live website preview.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do I own my domain and website completely?</summary>
-            <p>100% yes. Your domain, code, and accounts stay in your name—we never lock you into hidden monthly agency fees.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Can I see a sample idea before committing?</summary>
-            <p>Yes! Fill out the consultation form below with your business name and goals, and we’ll share a free strategy &amp; layout direction on WhatsApp within 24 hours.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do you work with international (US / UK / Canada) clients too?</summary>
-            <p>Absolutely. We work remotely across IST, GMT, and EST time zones with clear async updates and transparent USD pricing.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact / Free Consultation -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="cta-box">
-          <div class="cta-left">
-            <span class="section-tag accent-light">Let’s Build Together</span>
-            <h2>Ready to launch a website your competitors will envy?</h2>
-            <p>Tell us about your business—we’ll reply on WhatsApp within a few hours with a clear plan, timeline, and quote.</p>
-
-            <div class="cta-direct">
-              <a id="directWaBtn" href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20website%20%2F%20branding%20project." target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+            <div class="quote-direct-wa">
+              <p>Prefer chatting directly right now?</p>
+              <a id="directWaBtn" href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20a%20custom%20quote%20for%20my%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                 Chat Directly on WhatsApp →
               </a>
-              <span class="cta-note">Direct Founder Line • Usually replies in &lt; 2 hrs</span>
             </div>
           </div>
 
-          <div class="cta-right">
+          <!-- Right: Enquiry Form -->
+          <div class="quote-form-card">
             <form id="contactForm" class="cta-form">
-              <h3>Request Your Free Proposal</h3>
-              <p class="form-sub">Takes 30 seconds. Zero obligation.</p>
+              <h3>Request Custom Quote</h3>
+              <p class="form-sub">Below-market agency pricing. Free sample layout before you commit.</p>
 
               <div class="field">
                 <label for="clientName">Your Name *</label>
@@ -329,36 +281,65 @@
               </div>
 
               <div class="field">
-                <label for="serviceNeeded">What do you need?</label>
-                <select id="serviceNeeded">
-                  <option value="Starter — Launch Landing Page">Starter — Launch Landing Page</option>
-                  <option value="Popular — Full Website + Brand Kit">Popular — Full Website + Brand Kit</option>
-                  <option value="Scale — Custom Web App / E-Commerce">Scale — Custom Web App / E-Commerce</option>
-                  <option value="Branding, Logos &amp; Instagram Reels">Branding, Logos &amp; Instagram Reels</option>
-                  <option value="SEO, Google Maps &amp; Paid Ads">SEO, Google Maps &amp; Paid Ads</option>
+                <label for="budgetRange">Estimated Budget (Optional)</label>
+                <select id="budgetRange">
+                  <option value="Not sure yet — suggest best price">Not sure yet — suggest best price</option>
+                  <option value="Under ₹10,000">Under ₹10,000</option>
+                  <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</option>
+                  <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                  <option value="₹50,000+ / International ($500+)">₹50,000+ / International ($500+)</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="projectNotes">Short Note (Optional)</label>
-                <textarea id="projectNotes" rows="2" placeholder="Tell us your goals or current website link..."></textarea>
+                <label for="projectNotes">Tell Us About Your Project (Optional)</label>
+                <textarea id="projectNotes" rows="3" placeholder="Share your goals, timeline, or reference website link..."></textarea>
               </div>
 
-              <button type="submit" id="submitLeadBtn" class="btn btn-dark btn-full">
-                Send Inquiry →
+              <button type="submit" id="submitLeadBtn" class="btn btn-accent btn-full">
+                Get My Custom Quote →
               </button>
             </form>
 
             <div id="contactSuccess" class="contact-success hidden">
               <div class="success-badge">✓</div>
-              <h3>Inquiry Received!</h3>
-              <p>Thanks <strong id="thanksName">there</strong>! We’ve received your request for <strong id="thanksBiz">your brand</strong>.</p>
+              <h3>Enquiry Received!</h3>
+              <p>Thanks <strong id="thanksName">there</strong>! We’ve received your custom quote request for <strong id="thanksBiz">your brand</strong>.</p>
               <a id="afterSubmitWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-full">
-                Fast-Track on WhatsApp →
+                Fast-Track Quote on WhatsApp →
               </a>
-              <button type="button" id="resetLeadForm" class="btn-link">Send another inquiry</button>
+              <button type="button" id="resetLeadForm" class="btn-link">Send another enquiry</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="section-tag">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is pricing decided for my project?</summary>
+            <p>We keep our rates well below typical agency averages and tailor every quote to your exact selected services—no paying for bloated features you don’t need.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments work?</summary>
+            <p>Simple and safe: 50% advance to kick off design &amp; development, and the remaining 50% only after you review and approve your live website preview.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I own my domain and website completely?</summary>
+            <p>100% yes. Your domain, code, and accounts stay in your name—we never lock you into hidden monthly agency fees.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with international (US / UK / Canada) clients too?</summary>
+            <p>Absolutely. We work remotely across IST, GMT, and EST time zones with fast async updates and competitive international pricing.</p>
+          </details>
         </div>
       </div>
     </section>
