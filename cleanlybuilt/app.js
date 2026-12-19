@@ -63,6 +63,20 @@ function renderPortfolioTabs() {
   `).join("");
 }
 
+function isEmbeddableSite(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return false;
+  // Social networks block iframes via X-Frame-Options; keep sleek card hover for them
+  return !/(instagram\.com|facebook\.com|linkedin\.com|youtube\.com|twitter\.com|x\.com)/i.test(url);
+}
+
+function cleanDisplayHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 function renderPortfolioCards() {
   const filtered =
     activeCategory === "all"
@@ -78,27 +92,94 @@ function renderPortfolioCards() {
     const url = proj.live_url !== undefined ? proj.live_url : proj.liveUrl;
     const cta = proj.cta_label || proj.ctaLabel || "Visit Live Site →";
     const tags = Array.isArray(proj.tags) ? proj.tags : [];
+    const canPreview = isEmbeddableSite(url);
     return `
-      <article class="work-card">
+      <article class="work-card ${canPreview ? "has-preview" : ""}" data-preview-url="${canPreview ? escapeHtml(url) : ""}">
         <div class="work-thumb" style="background:${proj.gradient || "linear-gradient(135deg,#18181b,#3f3f46)"}">
-          <span class="work-pill">${escapeHtml(proj.badge)}</span>
-          <strong>${escapeHtml(proj.title)}</strong>
+          <div class="work-thumb-content">
+            <span class="work-pill">${escapeHtml(proj.badge)}</span>
+            <div>
+              <strong>${escapeHtml(proj.title)}</strong>
+              ${canPreview ? `<div class="work-hover-hint">● Hover to preview live website</div>` : ""}
+            </div>
+          </div>
+          ${
+            canPreview
+              ? `<div class="work-preview-layer" aria-hidden="true">
+                   <div class="work-preview-bar">
+                     <span class="work-preview-dots"><i></i><i></i><i></i></span>
+                     <span>${escapeHtml(cleanDisplayHost(url))}</span>
+                   </div>
+                   <div class="work-preview-frame-wrap">
+                     <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
+                   </div>
+                 </div>`
+              : ""
+          }
         </div>
         <div class="work-body">
           <p>${escapeHtml(proj.description)}</p>
           <div class="work-tags">
             ${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
           </div>
-          ${
-            url
-              ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="work-link">${escapeHtml(cta)}</a>`
-              : `<span class="work-link soon">${escapeHtml(cta)}</span>`
-          }
+          <div class="work-actions-row">
+            ${
+              url
+                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="work-link">${escapeHtml(cta)}</a>`
+                : `<span class="work-link soon">${escapeHtml(cta)}</span>`
+            }
+            ${
+              canPreview
+                ? `<button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">👁 Live Preview</button>`
+                : ""
+            }
+          </div>
         </div>
       </article>
     `;
   }).join("");
+
+  // Lazy-load the live website iframe on first hover so initial page speed stays instant!
+  portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
+    const loadFrame = () => {
+      const iframe = card.querySelector("iframe[data-src]");
+      if (iframe && !iframe.getAttribute("src")) {
+        iframe.setAttribute("src", iframe.dataset.src);
+      }
+    };
+    card.addEventListener("mouseenter", loadFrame, { once: true });
+    card.addEventListener("focusin", loadFrame, { once: true });
+  });
 }
+
+// Live Website Quick-Preview Modal (for mobile & full interactive desktop preview)
+const previewModal = document.getElementById("previewModal");
+const previewModalTitle = document.getElementById("previewModalTitle");
+const previewModalUrl = document.getElementById("previewModalUrl");
+const previewModalOpenLink = document.getElementById("previewModalOpenLink");
+const previewModalIframe = document.getElementById("previewModalIframe");
+const closePreviewModal = document.getElementById("closePreviewModal");
+
+function closeLivePreview() {
+  previewModal.classList.add("hidden");
+  previewModalIframe.removeAttribute("src");
+}
+
+portfolioGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".preview-btn-mini");
+  if (!btn) return;
+  const url = btn.dataset.modalUrl;
+  previewModalTitle.textContent = btn.dataset.modalTitle + " — Live Preview";
+  previewModalUrl.textContent = url;
+  previewModalOpenLink.href = url;
+  previewModalIframe.setAttribute("src", url);
+  previewModal.classList.remove("hidden");
+});
+
+closePreviewModal.addEventListener("click", closeLivePreview);
+previewModal.addEventListener("click", (e) => {
+  if (e.target === previewModal) closeLivePreview();
+});
 
 async function loadProjectsFromDatabase() {
   if (!supabaseClient) return;

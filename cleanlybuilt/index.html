@@ -378,6 +378,23 @@
     </div>
   </footer>
 
+  <!-- Live Website Quick-Preview Modal (works great on mobile + desktop!) -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-card live-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="previewModalTitle">Live Website Preview</h3>
+          <p id="previewModalUrl" style="word-break:break-all;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="previewModalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Open Full Site ↗</a>
+          <button type="button" id="closePreviewModal" class="close-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <iframe id="previewModalIframe" class="live-modal-frame" title="Live project preview"></iframe>
+    </div>
+  </div>
+
   <!-- Founder Local Inquiries Modal -->
   <div id="leadsModal" class="modal-backdrop hidden">
     <div class="modal-card">

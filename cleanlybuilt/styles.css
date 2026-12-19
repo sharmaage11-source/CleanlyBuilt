@@ -381,12 +381,134 @@ a { color: inherit; text-decoration: none; }
 .work-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 
 .work-thumb {
-  height: 195px;
+  height: 220px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.work-thumb-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.work-preview-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  overflow: hidden;
+}
+.work-preview-bar {
+  height: 24px;
+  background: #18181b;
+  color: #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.work-preview-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.work-preview-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #52525b;
+}
+.work-preview-dots i:nth-child(1) { background: #ef4444; }
+.work-preview-dots i:nth-child(2) { background: #f59e0b; }
+.work-preview-dots i:nth-child(3) { background: #22c55e; }
+.work-preview-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 24px);
+  overflow: hidden;
+  background: #fafaf9;
+}
+.work-preview-iframe {
+  width: 1280px;
+  height: 820px;
+  border: 0;
+  transform-origin: top left;
+  transform: scale(0.295);
+  pointer-events: none;
+  background: #ffffff;
+  animation: previewAutoScroll 14s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.work-card.has-preview:hover .work-preview-layer,
+.work-card.has-preview:focus-within .work-preview-layer {
+  opacity: 1;
+}
+.work-card.has-preview:hover .work-preview-iframe,
+.work-card.has-preview:focus-within .work-preview-iframe {
+  animation-play-state: running;
+}
+.work-card.has-preview:hover .work-thumb-content {
+  opacity: 0;
+  transform: scale(0.96);
+}
+@keyframes previewAutoScroll {
+  0%, 12% { transform: scale(0.295) translateY(0px); }
+  88%, 100% { transform: scale(0.295) translateY(-220px); }
+}
+.work-hover-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.work-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.preview-btn-mini {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.preview-btn-mini:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.live-modal-card {
+  max-width: 1040px;
+  height: 84vh;
+}
+.live-modal-frame {
+  width: 100%;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
 }
 .work-pill {
   align-self: flex-start;
