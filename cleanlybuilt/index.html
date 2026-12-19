@@ -359,6 +359,32 @@
     </div>
   </footer>
 
+  <!-- Service Explainer Popup (shown when selecting a Website & Tech option) -->
+  <div id="serviceInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+    <div class="modal-card svc-info-card">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">Website &amp; Tech Guide</span>
+          <h3 id="svcModalTitle">Service Details</h3>
+        </div>
+        <button type="button" id="closeSvcInfoModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <p id="svcModalMeaning" class="svc-modal-meaning"></p>
+      <div class="svc-modal-box">
+        <strong>Best for:</strong>
+        <p id="svcModalBestFor"></p>
+      </div>
+      <div class="svc-modal-box">
+        <strong>What you get:</strong>
+        <ul id="svcModalIncludes" class="svc-modal-list"></ul>
+      </div>
+      <div class="svc-modal-footer">
+        <span id="svcModalTimeline" class="svc-modal-time"></span>
+        <button type="button" id="svcModalOkBtn" class="btn btn-accent btn-sm">Got it ✓</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Website Quick-Preview Modal (works great on mobile + desktop!) -->
   <div id="previewModal" class="modal-backdrop hidden">
     <div class="modal-card live-modal-card">

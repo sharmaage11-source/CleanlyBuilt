@@ -249,10 +249,102 @@ function updateSelectedSummary() {
   }
 }
 
+// Plain-English explainer popups for all Website & Tech service options
+const WEB_SERVICE_INFO = {
+  "Landing Page / 1-Page Site": {
+    meaning: "A single, focused webpage designed to explain your offer clearly and convert visitors straight into WhatsApp messages, phone calls, or form leads.",
+    bestFor: "Clinics, local shops, consultants, ad campaigns, product launches, and new startups.",
+    includes: [
+      "Clean single-page design built for mobile & desktop",
+      "Direct WhatsApp button + instant Lead Capture Form",
+      "Fast loading + custom domain & free SSL setup"
+    ],
+    timeline: "⚡ Typical delivery: 3–5 days"
+  },
+  "Multi-Page Business Website": {
+    meaning: "A complete multi-page company website (Home, About, Services, Portfolio/Gallery, Contact) that builds strong brand authority and ranks better on Google.",
+    bestFor: "Growing businesses, agencies, interior designers, real estate firms, schools, and B2B companies.",
+    includes: [
+      "Up to 5–8 custom designed pages with clean navigation",
+      "On-page SEO setup + Google Analytics tracking",
+      "Lead forms, WhatsApp integration & easy content updates"
+    ],
+    timeline: "⚡ Typical delivery: 5–10 days"
+  },
+  "E-Commerce / UPI Store": {
+    meaning: "A full online shopping website where customers browse your products, pick sizes/options, add to cart, and pay online via UPI / Razorpay or order straight to WhatsApp.",
+    bestFor: "Clothing brands, jewellery shops, home bakers, gift stores, and D2C retail businesses.",
+    includes: [
+      "Product catalog with categories, prices & stock status",
+      "Shopping cart + UPI / Razorpay / WhatsApp checkout",
+      "Admin dashboard to add products & manage orders"
+    ],
+    timeline: "⚡ Typical delivery: 1–3 weeks"
+  },
+  "Custom Web App / Portal": {
+    meaning: "A tailor-made interactive web application with user logins, live cloud database, and custom business workflows (like booking portals, SaaS apps, or client CRMs).",
+    bestFor: "Tech startups, SaaS founders, coaching portals, PG/gym managers, and custom business software.",
+    includes: [
+      "Full-stack frontend + cloud database & secure logins",
+      "Private Admin Panel to manage users, data & revenue",
+      "Scalable architecture built around your exact workflow"
+    ],
+    timeline: "⚡ Typical delivery: 2–4 weeks"
+  },
+  "Website Redesign": {
+    meaning: "A complete modern makeover for your existing slow or outdated website—improving mobile layout, load speed, visual trust, and lead conversion.",
+    bestFor: "Businesses whose current website looks old, loads slowly on mobile, or fails to bring enquiries.",
+    includes: [
+      "Fresh modern UI/UX while keeping your brand identity",
+      "Mobile-first responsiveness & speed optimization",
+      "Upgraded call-to-action sections & WhatsApp lead capture"
+    ],
+    timeline: "⚡ Typical delivery: 4–7 days"
+  }
+};
+
+const serviceInfoModal = document.getElementById("serviceInfoModal");
+const svcModalTitle = document.getElementById("svcModalTitle");
+const svcModalMeaning = document.getElementById("svcModalMeaning");
+const svcModalBestFor = document.getElementById("svcModalBestFor");
+const svcModalIncludes = document.getElementById("svcModalIncludes");
+const svcModalTimeline = document.getElementById("svcModalTimeline");
+const closeSvcInfoModal = document.getElementById("closeSvcInfoModal");
+const svcModalOkBtn = document.getElementById("svcModalOkBtn");
+
+function openServiceInfo(serviceKey) {
+  const info = WEB_SERVICE_INFO[serviceKey];
+  if (!info || !serviceInfoModal) return;
+  svcModalTitle.textContent = serviceKey;
+  svcModalMeaning.textContent = info.meaning;
+  svcModalBestFor.textContent = info.bestFor;
+  svcModalIncludes.innerHTML = info.includes.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  svcModalTimeline.textContent = info.timeline;
+  serviceInfoModal.classList.remove("hidden");
+}
+
+function closeServiceInfo() {
+  if (serviceInfoModal) serviceInfoModal.classList.add("hidden");
+}
+
+if (closeSvcInfoModal) closeSvcInfoModal.addEventListener("click", closeServiceInfo);
+if (svcModalOkBtn) svcModalOkBtn.addEventListener("click", closeServiceInfo);
+if (serviceInfoModal) {
+  serviceInfoModal.addEventListener("click", (e) => {
+    if (e.target === serviceInfoModal) closeServiceInfo();
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeServiceInfo();
+});
+
 svcChips.forEach((chip) => {
   chip.addEventListener("click", () => {
-    chip.classList.toggle("active");
+    const isNowActive = chip.classList.toggle("active");
     updateSelectedSummary();
+    if (isNowActive && WEB_SERVICE_INFO[chip.dataset.service]) {
+      openServiceInfo(chip.dataset.service);
+    }
   });
 });
 updateSelectedSummary();
