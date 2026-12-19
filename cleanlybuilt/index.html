@@ -353,18 +353,113 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">CleanlyBuilt</span>
+    <div class="container">
+      <!-- Pre-Footer Bold Callout (QuiteGood Agency Style) -->
+      <div class="prefooter-cta">
+        <div>
+          <span class="section-tag">Start Today</span>
+          <h2>Ready to upgrade your brand &amp; website?</h2>
+          <p>Talk directly with our founder—fast replies, clear timelines, and honest below-market agency quotes.</p>
+        </div>
+        <div class="prefooter-actions">
+          <a href="#quote" class="btn btn-accent btn-lg">Pick Your Services →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp +91 87448 82317</a>
+        </div>
       </div>
-      <p class="footer-copy">© 2026 CleanlyBuilt Studio • cleanlybuilt.in • Websites, Branding &amp; Growth</p>
-      <div style="display:flex;gap:16px;align-items:center;">
-        <a href="admin.html" class="footer-admin">Admin Portal</a>
-        <a href="#leads" id="openLeadsBtn" class="footer-admin">Local Leads (<span id="inquiriesCount">0</span>)</a>
+
+      <!-- Rich 4-Column Agency Footer -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="brand" style="margin-bottom:14px;">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-name">CleanlyBuilt</span>
+          </a>
+          <p class="footer-about">
+            A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.
+          </p>
+          <div class="footer-socials">
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
+            <a href="https://instagram.com/shoplink.stores" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Landing Page / 1-Page Site">Landing Pages</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Multi-Page Business Website">Business Websites</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="E-Commerce / UPI Store">E-Commerce &amp; UPI Stores</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Complete Brand Kit">Branding &amp; Logo Kits</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Local SEO &amp; Google Maps">SEO &amp; Paid Ads</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#services">What We Do</a></li>
+            <li><a href="#work">Live Portfolio</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#quote">Get a Custom Quote</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy" id="openPrivacyModal">Privacy Policy</a></li>
+            <li><a href="#terms" id="openTermsModal">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <strong>India Studio</strong>
+              <span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span>
+            </li>
+            <li>
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+918744882317">+91 87448 82317</a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a>
+            </li>
+            <li>
+              <strong>Working Hours</strong>
+              <span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 CleanlyBuilt Studio • All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#privacy" id="openPrivacyModalBottom" class="footer-admin">Privacy Policy</a>
+          <a href="#terms" id="openTermsModalBottom" class="footer-admin">Terms</a>
+          <a href="admin.html" class="footer-admin">Admin Portal</a>
+          <a href="#leads" id="openLeadsBtn" class="footer-admin">Local Leads (<span id="inquiriesCount">0</span>)</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Privacy Policy & Terms Modal (DPDP-Friendly) -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card svc-info-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">CleanlyBuilt Legal</span>
+          <h3 id="legalModalTitle">Privacy Policy</h3>
+        </div>
+        <button type="button" id="closeLegalModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="legalOkBtn" class="btn btn-dark btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Service Explainer Popup (shown when selecting a Website & Tech option) -->
   <div id="serviceInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">

@@ -338,8 +338,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeServiceInfo();
 });
 
-// Jump from "What We Do" service cards straight to #quote & pre-select that service!
-document.querySelectorAll(".service-pick-link").forEach((link) => {
+// Jump from "What We Do" cards & Footer Service links straight to #quote & pre-select!
+document.querySelectorAll(".service-pick-link, .service-pick-link-inline").forEach((link) => {
   link.addEventListener("click", () => {
     const targetSvc = link.dataset.pickService;
     if (!targetSvc) return;
@@ -351,6 +351,61 @@ document.querySelectorAll(".service-pick-link").forEach((link) => {
     updateSelectedSummary();
   });
 });
+
+// Privacy Policy & Terms of Service Modal (India DPDP-Friendly)
+const legalModal = document.getElementById("legalModal");
+const legalModalTitle = document.getElementById("legalModalTitle");
+const legalModalBody = document.getElementById("legalModalBody");
+const closeLegalModal = document.getElementById("closeLegalModal");
+const legalOkBtn = document.getElementById("legalOkBtn");
+
+const LEGAL_CONTENT = {
+  privacy: {
+    title: "Privacy Policy",
+    html: `
+      <p><strong>Effective Date:</strong> December 2026 &bull; CleanlyBuilt Studio (New Delhi, India)</p>
+      <p><strong>1. Information We Collect:</strong> When you submit a project enquiry on CleanlyBuilt, we collect only the details you provide—such as your name, business name, WhatsApp/phone number, optional email, selected services, and project notes.</p>
+      <p><strong>2. How We Use Your Data:</strong> We use your details strictly to respond to your project enquiry, share custom quotes/sample previews, and communicate regarding active projects. We <strong>never sell, rent, or trade</strong> your contact data to third parties.</p>
+      <p><strong>3. Data Protection &amp; Your Rights (India DPDP):</strong> Your enquiry data is stored securely with access restricted to the CleanlyBuilt founder team. You may request access, correction, or complete deletion of your enquiry details at any time by emailing <strong>sharmaage11@gmail.com</strong> or messaging <strong>+91 87448 82317</strong>.</p>
+    `
+  },
+  terms: {
+    title: "Terms of Service",
+    html: `
+      <p><strong>1. Project Scope &amp; Quotes:</strong> Every website, branding, or marketing engagement begins with a written scope summary, timeline, and agreed fee before work starts.</p>
+      <p><strong>2. Payment Milestones:</strong> Standard projects follow a 50% advance payment to initiate design &amp; development and the remaining 50% upon approval of the live preview prior to final domain/code handover.</p>
+      <p><strong>3. Full Client Ownership:</strong> Upon full payment, clients retain 100% ownership of their custom domain, website code, and brand assets delivered by CleanlyBuilt Studio.</p>
+      <p><strong>4. Post-Launch Support:</strong> Website packages include complimentary bug-fix support during the agreed post-launch window; major new features or redesigns are quoted separately.</p>
+    `
+  }
+};
+
+function openLegal(type) {
+  if (!legalModal || !LEGAL_CONTENT[type]) return;
+  legalModalTitle.textContent = LEGAL_CONTENT[type].title;
+  legalModalBody.innerHTML = LEGAL_CONTENT[type].html;
+  legalModal.classList.remove("hidden");
+}
+
+function closeLegal() {
+  if (legalModal) legalModal.classList.add("hidden");
+}
+
+["openPrivacyModal", "openPrivacyModalBottom"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", (e) => { e.preventDefault(); openLegal("privacy"); });
+});
+["openTermsModal", "openTermsModalBottom"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", (e) => { e.preventDefault(); openLegal("terms"); });
+});
+if (closeLegalModal) closeLegalModal.addEventListener("click", closeLegal);
+if (legalOkBtn) legalOkBtn.addEventListener("click", closeLegal);
+if (legalModal) {
+  legalModal.addEventListener("click", (e) => {
+    if (e.target === legalModal) closeLegal();
+  });
+}
 
 svcChips.forEach((chip) => {
   chip.addEventListener("click", () => {
