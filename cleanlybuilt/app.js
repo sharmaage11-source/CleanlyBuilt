@@ -100,22 +100,9 @@ function renderPortfolioCards() {
             <span class="work-pill">${escapeHtml(proj.badge)}</span>
             <div>
               <strong>${escapeHtml(proj.title)}</strong>
-              ${canPreview ? `<div class="work-hover-hint">● Hover to preview live website</div>` : ""}
+              ${canPreview ? `<div class="work-hover-hint">● Hover to preview full website</div>` : ""}
             </div>
           </div>
-          ${
-            canPreview
-              ? `<div class="work-preview-layer" aria-hidden="true">
-                   <div class="work-preview-bar">
-                     <span class="work-preview-dots"><i></i><i></i><i></i></span>
-                     <span>${escapeHtml(cleanDisplayHost(url))}</span>
-                   </div>
-                   <div class="work-preview-frame-wrap">
-                     <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
-                   </div>
-                 </div>`
-              : ""
-          }
         </div>
         <div class="work-body">
           <p>${escapeHtml(proj.description)}</p>
@@ -130,18 +117,45 @@ function renderPortfolioCards() {
             }
             ${
               canPreview
-                ? `<button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">👁 Live Preview</button>`
+                ? `<button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">👁 Full Preview</button>`
                 : ""
             }
           </div>
         </div>
+        ${
+          canPreview
+            ? `<div class="work-preview-layer">
+                 <div class="work-preview-bar">
+                   <span class="work-preview-dots"><i></i><i></i><i></i></span>
+                   <span>${escapeHtml(cleanDisplayHost(url))}</span>
+                 </div>
+                 <div class="work-preview-frame-wrap">
+                   <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
+                 </div>
+                 <div class="work-preview-footer">
+                   <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(proj.title)} ↗</a>
+                   <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">👁 Expand</button>
+                 </div>
+               </div>`
+            : ""
+        }
       </article>
     `;
   }).join("");
 
-  // Lazy-load the live website iframe on first hover so initial page speed stays instant!
+  // Dynamically scale iframe to 100% of card width & lazy-load on first hover!
+  function syncPreviewScales() {
+    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
+      const w = card.clientWidth || 360;
+      card.style.setProperty("--preview-scale", (w / 1280).toFixed(4));
+    });
+  }
+  syncPreviewScales();
+  window.addEventListener("resize", syncPreviewScales);
+
   portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
     const loadFrame = () => {
+      syncPreviewScales();
       const iframe = card.querySelector("iframe[data-src]");
       if (iframe && !iframe.getAttribute("src")) {
         iframe.setAttribute("src", iframe.dataset.src);
