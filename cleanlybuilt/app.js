@@ -338,6 +338,20 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeServiceInfo();
 });
 
+// Jump from "What We Do" service cards straight to #quote & pre-select that service!
+document.querySelectorAll(".service-pick-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    const targetSvc = link.dataset.pickService;
+    if (!targetSvc) return;
+    svcChips.forEach((chip) => {
+      if (chip.dataset.service === targetSvc) {
+        chip.classList.add("active");
+      }
+    });
+    updateSelectedSummary();
+  });
+});
+
 svcChips.forEach((chip) => {
   chip.addEventListener("click", () => {
     const isNowActive = chip.classList.toggle("active");
