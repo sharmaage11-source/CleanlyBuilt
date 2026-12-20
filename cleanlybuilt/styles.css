@@ -1124,6 +1124,49 @@ a { color: inherit; text-decoration: none; }
 .process-step h3 { font-size: 1.2rem; margin-bottom: 10px; }
 .process-step p { font-size: 0.9rem; color: var(--muted); }
 
+/* Simple Encouraging Quote Strip (Minimal QuiteGood Style) */
+.quote-motivation-section {
+  padding-top: 8px;
+  padding-bottom: 72px;
+}
+.motivation-simple {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 44px 40px;
+  text-align: center;
+}
+.motivation-simple-quote {
+  max-width: 720px;
+  margin: 0 auto 14px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+.motivation-simple-sub {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+.motivation-simple-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.motivation-simple-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.15s ease;
+}
+.motivation-simple-link:hover {
+  color: var(--accent);
+}
+
 /* Interactive Service Options & Custom Quote Section (QuiteGood Style) */
 .quote-section {
   background: var(--surface);
@@ -1551,7 +1594,7 @@ a { color: inherit; text-decoration: none; }
   .services-grid, .portfolio-grid, .process-grid, .quote-builder-grid, .cta-box, .footer-grid, .slide-card { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
-  .cta-box, .service-selector-panel, .quote-form-card, .prefooter-cta, .slide-card { padding: 24px; }
+  .cta-box, .service-selector-panel, .quote-form-card, .prefooter-cta, .slide-card, .motivation-simple { padding: 28px 22px; }
   .scroll-slideshow-section { height: auto; padding: 48px 0; }
   .scroll-slideshow-sticky { position: relative; top: 0; height: auto; min-height: 0; padding: 0; }
   .scroll-stage-viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
