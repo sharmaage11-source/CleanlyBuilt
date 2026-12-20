@@ -40,6 +40,38 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =========================================================
+// 1A. Subtle Ambient Background Mouse & Scroll Parallax
+// =========================================================
+const ambientOrbs = document.getElementById("ambientOrbs");
+if (ambientOrbs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let pointerX = 0;
+  let pointerY = 0;
+  let orbRaf = false;
+
+  const paintAmbient = () => {
+    orbRaf = false;
+    const scrollShift = Math.min(48, (window.scrollY || 0) * 0.025);
+    ambientOrbs.style.transform = `translate3d(${pointerX.toFixed(1)}px, ${(pointerY - scrollShift).toFixed(1)}px, 0)`;
+  };
+
+  window.addEventListener("pointermove", (e) => {
+    pointerX = ((e.clientX / window.innerWidth) - 0.5) * -28;
+    pointerY = ((e.clientY / window.innerHeight) - 0.5) * -22;
+    if (!orbRaf) {
+      orbRaf = true;
+      window.requestAnimationFrame(paintAmbient);
+    }
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    if (!orbRaf) {
+      orbRaf = true;
+      window.requestAnimationFrame(paintAmbient);
+    }
+  }, { passive: true });
+}
+
+// =========================================================
 // 1B. Scroll-Driven Showcase Slideshow (Desktop Sticky Scroll + Mobile Snap)
 // =========================================================
 const showcaseSection = document.getElementById("showcase");

@@ -11,6 +11,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Living Ambient Moving Background (Aurora Orbs + Drifting Studio Grid) -->
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orbs" id="ambientOrbs">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+  </div>
+
   <!-- Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -40,7 +50,12 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="container">
+      <div class="hero-orbit-wrap" aria-hidden="true">
+        <div class="hero-orbit ring-1"><span class="orbit-node"></span></div>
+        <div class="hero-orbit ring-2"><span class="orbit-node"></span></div>
+        <div class="hero-orbit ring-3"></div>
+      </div>
+      <div class="container hero-container">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
           Delhi, India &bull; Serving India &amp; Global Clients
@@ -79,14 +94,25 @@
       </div>
     </section>
 
-    <!-- Capabilities Marquee Strip -->
-    <div class="strip">
-      <div class="container strip-inner">
-        <span><b>✦</b> WEBSITE DESIGN</span>
-        <span><b>✦</b> E-COMMERCE &amp; UPI STORES</span>
-        <span><b>✦</b> BRAND IDENTITY</span>
-        <span><b>✦</b> REELS &amp; SOCIAL MEDIA</span>
-        <span><b>✦</b> SEO &amp; PAID ADS</span>
+    <!-- Capabilities Marquee Strip (Continuous Smooth Scroll) -->
+    <div class="strip" aria-label="Core capabilities">
+      <div class="strip-marquee">
+        <div class="strip-track">
+          <span><b>✦</b> WEBSITE DESIGN</span>
+          <span><b>✦</b> E-COMMERCE &amp; UPI STORES</span>
+          <span><b>✦</b> BRAND IDENTITY</span>
+          <span><b>✦</b> REELS &amp; SOCIAL MEDIA</span>
+          <span><b>✦</b> SEO &amp; PAID ADS</span>
+          <span><b>✦</b> FULL-STACK WEB APPS</span>
+        </div>
+        <div class="strip-track" aria-hidden="true">
+          <span><b>✦</b> WEBSITE DESIGN</span>
+          <span><b>✦</b> E-COMMERCE &amp; UPI STORES</span>
+          <span><b>✦</b> BRAND IDENTITY</span>
+          <span><b>✦</b> REELS &amp; SOCIAL MEDIA</span>
+          <span><b>✦</b> SEO &amp; PAID ADS</span>
+          <span><b>✦</b> FULL-STACK WEB APPS</span>
+        </div>
       </div>
     </div>
 
