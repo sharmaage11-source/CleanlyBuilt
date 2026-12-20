@@ -2185,4 +2185,32 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-grid, .ambient-orb, .hero-orbit, .strip-marquee { animation: none !important; }
+  .cb-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Smooth Scroll-Triggered Slide-In Presentation (QuiteGood AOS-Style, Zero-Lag GPU) */
+.cb-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.cb-reveal.cb-from-left {
+  transform: translate3d(-34px, 12px, 0);
+}
+.cb-reveal.cb-from-right {
+  transform: translate3d(34px, 12px, 0);
+}
+.cb-reveal.cb-from-scale {
+  transform: translate3d(0, 24px, 0) scale(0.96);
+}
+.cb-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.work-card.cb-reveal.is-revealed {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease, opacity 0.45s ease;
 }

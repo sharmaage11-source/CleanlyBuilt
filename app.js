@@ -932,3 +932,67 @@ renderPortfolioTabs();
 renderPortfolioCards();
 if (inquiriesCount) inquiriesCount.textContent = String(getLeads().length);
 loadProjectsFromDatabase();
+
+// =========================================================
+// 5. Scroll-Triggered Presentation Slide-In (QuiteGood Style)
+//    Smoothly glides sections & staggered cards into view on scroll!
+// =========================================================
+function initScrollReveal() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+        } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+          // Reset smoothly only when scrolled back above viewport so re-scrolling replays the slide!
+          entry.target.classList.remove("is-revealed");
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+  );
+
+  const registerReveal = (el, delayMs = 0, variant = "") => {
+    if (!el || el.dataset.revealReady) return;
+    el.dataset.revealReady = "1";
+    el.classList.add("cb-reveal");
+    if (variant) el.classList.add(variant);
+    if (delayMs) el.style.setProperty("--reveal-delay", `${delayMs}ms`);
+    revealObserver.observe(el);
+  };
+
+  // Section headings & solo highlight cards
+  document.querySelectorAll(".section-head, .motivation-simple, .prefooter-cta, .quote-builder-grid > *, .about-copy, .about-card").forEach((el, idx) => {
+    const variant = el.classList.contains("about-copy")
+      ? "cb-from-left"
+      : el.classList.contains("about-card")
+        ? "cb-from-right"
+        : "cb-from-scale";
+    registerReveal(el, (idx % 2) * 80, variant);
+  });
+
+  // Staggered grid card cascades (domino slideshow feel as you scroll!)
+  document.querySelectorAll(".stats-bar, .services-grid, .values-grid, .process-grid, .guide-grid, .quote-contact-strip, .faq-list, .footer-grid").forEach((grid) => {
+    Array.from(grid.children).forEach((child, i) => {
+      registerReveal(child, Math.min(i * 95, 380));
+    });
+  });
+
+  // Also reveal dynamically rendered portfolio cards (including after Supabase loads!)
+  const observePortfolioCards = () => {
+    document.querySelectorAll("#portfolioGrid .work-card").forEach((card, i) => {
+      registerReveal(card, Math.min(i * 110, 330), "cb-from-scale");
+    });
+  };
+  observePortfolioCards();
+  if (portfolioGrid && "MutationObserver" in window) {
+    const mo = new MutationObserver(observePortfolioCards);
+    mo.observe(portfolioGrid, { childList: true });
+  }
+}
+
+initScrollReveal();
