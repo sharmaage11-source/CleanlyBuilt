@@ -102,6 +102,54 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .proj-row {
+      cursor: grab;
+      transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+    }
+    .proj-row.is-dragging {
+      opacity: 0.45;
+      border-color: var(--accent);
+    }
+    .proj-row.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .proj-order-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .proj-move-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .proj-move-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .proj-move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .cms-grid { grid-template-columns: 1fr; }
@@ -251,7 +299,10 @@
 
           <div>
             <div class="panel-top">
-              <h2>Published Portfolio Projects</h2>
+              <div>
+                <h2>Published Portfolio Projects</h2>
+                <p style="color:var(--muted);font-size:0.82rem;margin-top:2px;">Use <strong>↑ / ↓</strong> buttons or drag rows to change the exact order shown on <code>cleanlybuilt.in</code>.</p>
+              </div>
               <button type="button" id="refreshCmsBtn" class="btn btn-outline btn-sm">Refresh</button>
             </div>
             <div id="cmsProjectsList"></div>
@@ -262,7 +313,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="admin.js"></script>
+  <script src="config.js?v=10"></script>
+  <script src="admin.js?v=10"></script>
 </body>
 </html>

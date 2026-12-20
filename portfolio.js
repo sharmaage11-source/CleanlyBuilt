@@ -27,26 +27,15 @@ const PORTFOLIO_PROJECTS = [
     ctaLabel: "Visit Live Site →"
   },
   {
-    title: "ShopLink Brand & Reels",
-    category: "branding",
-    badge: "Branding & Motion • Live",
-    gradient: "linear-gradient(135deg, #ea580c, #7c2d12)",
-    description:
-      "Complete startup identity including custom vector icon logo, square social launch kit, and 1080×1920 animated HD product Reels.",
-    tags: ["Logo Design", "Social Launch Kit", "HD Motion Reels"],
-    liveUrl: "https://instagram.com/shoplink.stores",
-    ctaLabel: "View Instagram Brand →"
-  },
-  {
-    title: "E-Commerce Platform",
+    title: "Baskea",
     category: "ecommerce",
-    badge: "E-Commerce • Launching Soon",
-    gradient: "linear-gradient(135deg, #18181b, #3f3f46)",
+    badge: "E-Commerce • Live",
+    gradient: "linear-gradient(135deg, #16a34a, #064e3b)",
     description:
-      "Full-stack online retail storefront with responsive product catalog, shopping cart, and modern checkout flow. Live showcase link dropping soon.",
-    tags: ["React", "Full-Stack", "E-Commerce"],
-    liveUrl: "",
-    ctaLabel: "Case Study Coming Soon"
+      "Full-stack e-commerce web application built with React featuring product browsing, cart management, and seamless online checkout.",
+    tags: ["React", "Full-Stack", "Online Checkout"],
+    liveUrl: "https://baskea.com",
+    ctaLabel: "Visit Live Site →"
   },
   {
     title: "Upcoming Business Website",

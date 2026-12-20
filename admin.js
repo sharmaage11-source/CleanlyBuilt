@@ -226,13 +226,18 @@ function renderProjects() {
     cmsProjectsList.innerHTML = `<p style="color:var(--muted);">No projects in database yet—add your first one on the left!</p>`;
     return;
   }
-  cmsProjectsList.innerHTML = cachedProjects.map((p) => `
-    <div class="proj-row">
+  cmsProjectsList.innerHTML = cachedProjects.map((p, idx) => `
+    <div class="proj-row" draggable="true" data-index="${idx}" data-id="${p.id}">
       <div class="proj-row-meta">
-        <strong>${esc(p.title)} <span style="font-size:0.75rem;color:var(--accent);">[${esc(p.category.toUpperCase())}]</span></strong>
+        <strong>
+          <span class="proj-order-num" title="Drag to reorder">#${idx + 1}</span>
+          ${esc(p.title)} <span style="font-size:0.75rem;color:var(--accent);">[${esc(p.category.toUpperCase())}]</span>
+        </strong>
         <small>${esc(p.badge)} ${p.live_url ? "• " + esc(p.live_url) : "• No live link yet"}</small>
       </div>
       <div class="proj-row-actions">
+        <button type="button" class="proj-move-btn move-up-btn" data-index="${idx}" title="Move Up" ${idx === 0 ? "disabled" : ""}>↑</button>
+        <button type="button" class="proj-move-btn move-down-btn" data-index="${idx}" title="Move Down" ${idx === cachedProjects.length - 1 ? "disabled" : ""}>↓</button>
         <button type="button" class="btn btn-outline btn-sm toggle-pub-btn" data-id="${p.id}" data-pub="${p.is_published}">
           ${p.is_published ? "Hide" : "Publish"}
         </button>
@@ -240,6 +245,27 @@ function renderProjects() {
       </div>
     </div>
   `).join("");
+}
+
+async function saveProjectOrder(fromIdx, toIdx) {
+  if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= cachedProjects.length || toIdx >= cachedProjects.length) {
+    return;
+  }
+  const [moved] = cachedProjects.splice(fromIdx, 1);
+  cachedProjects.splice(toIdx, 0, moved);
+  renderProjects();
+
+  // Persist exact 1..N order to Supabase so cleanlybuilt.in matches immediately
+  const updates = cachedProjects.map((proj, index) => {
+    proj.display_order = index + 1;
+    return sb.from("projects").update({ display_order: index + 1 }).eq("id", proj.id);
+  });
+  const results = await Promise.all(updates);
+  const failed = results.find((r) => r.error);
+  if (failed) {
+    alert("Could not save new order: " + failed.error.message);
+    loadProjects();
+  }
 }
 
 addProjectForm.addEventListener("submit", async (e) => {
@@ -254,6 +280,9 @@ addProjectForm.addEventListener("submit", async (e) => {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const minOrder = cachedProjects.reduce((min, p) => Math.min(min, p.display_order || 1), 1);
+  const maxOrder = cachedProjects.reduce((max, p) => Math.max(max, p.display_order || 0), 0);
+
   const payload = {
     title: document.getElementById("projTitle").value.trim(),
     category: document.getElementById("projCategory").value,
@@ -263,6 +292,7 @@ addProjectForm.addEventListener("submit", async (e) => {
     tags,
     live_url,
     cta_label: live_url ? "Visit Live Site →" : "Case Study Coming Soon",
+    display_order: live_url ? Math.max(0, minOrder - 1) : maxOrder + 1,
     is_published: true
   };
 
@@ -279,6 +309,18 @@ addProjectForm.addEventListener("submit", async (e) => {
 });
 
 cmsProjectsList.addEventListener("click", async (e) => {
+  const upBtn = e.target.closest(".move-up-btn");
+  if (upBtn) {
+    const idx = Number(upBtn.dataset.index);
+    await saveProjectOrder(idx, idx - 1);
+    return;
+  }
+  const downBtn = e.target.closest(".move-down-btn");
+  if (downBtn) {
+    const idx = Number(downBtn.dataset.index);
+    await saveProjectOrder(idx, idx + 1);
+    return;
+  }
   const toggleBtn = e.target.closest(".toggle-pub-btn");
   if (toggleBtn) {
     const isPub = toggleBtn.dataset.pub === "true";
@@ -292,6 +334,40 @@ cmsProjectsList.addEventListener("click", async (e) => {
     await sb.from("projects").delete().eq("id", delBtn.dataset.id);
     loadProjects();
   }
+});
+
+// Drag & Drop Row Reordering inside Portfolio CMS
+let draggedIdx = null;
+cmsProjectsList.addEventListener("dragstart", (e) => {
+  const row = e.target.closest(".proj-row");
+  if (!row) return;
+  draggedIdx = Number(row.dataset.index);
+  row.classList.add("is-dragging");
+  if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+});
+cmsProjectsList.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  const row = e.target.closest(".proj-row");
+  cmsProjectsList.querySelectorAll(".proj-row.drag-over").forEach((r) => r.classList.remove("drag-over"));
+  if (row) row.classList.add("drag-over");
+});
+cmsProjectsList.addEventListener("dragleave", (e) => {
+  const row = e.target.closest(".proj-row");
+  if (row) row.classList.remove("drag-over");
+});
+cmsProjectsList.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  const row = e.target.closest(".proj-row");
+  cmsProjectsList.querySelectorAll(".proj-row").forEach((r) => r.classList.remove("is-dragging", "drag-over"));
+  if (!row || draggedIdx === null) return;
+  const targetIdx = Number(row.dataset.index);
+  const from = draggedIdx;
+  draggedIdx = null;
+  await saveProjectOrder(from, targetIdx);
+});
+cmsProjectsList.addEventListener("dragend", () => {
+  draggedIdx = null;
+  cmsProjectsList.querySelectorAll(".proj-row").forEach((r) => r.classList.remove("is-dragging", "drag-over"));
 });
 
 document.getElementById("refreshCmsBtn").addEventListener("click", loadProjects);

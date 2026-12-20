@@ -310,8 +310,19 @@ function renderPortfolioCards() {
   const maxLimit = Number(portfolioGrid.dataset.limit || 0);
   let filtered =
     activeCategory === "all"
-      ? liveProjects
+      ? [...liveProjects]
       : liveProjects.filter((p) => p.category === activeCategory);
+
+  // Respect exact custom display_order set in Admin Portal (tie-break: live URL first)
+  filtered.sort((a, b) => {
+    const orderA = typeof a.display_order === "number" ? a.display_order : 99;
+    const orderB = typeof b.display_order === "number" ? b.display_order : 99;
+    if (orderA !== orderB) return orderA - orderB;
+    const aHasUrl = Boolean((a.live_url !== undefined ? a.live_url : a.liveUrl) || "");
+    const bHasUrl = Boolean((b.live_url !== undefined ? b.live_url : b.liveUrl) || "");
+    if (aHasUrl !== bHasUrl) return aHasUrl ? -1 : 1;
+    return 0;
+  });
 
   if (maxLimit > 0) {
     filtered = filtered.slice(0, maxLimit);
