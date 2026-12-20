@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Custom Quote — CleanlyBuilt Studio</title>
+  <meta name="description" content="Pick the exact website, e-commerce, branding, or marketing services you need and get a custom quote from CleanlyBuilt within 24 hours." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orbs" id="ambientOrbs">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CleanlyBuilt Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+          <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+          <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+          <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+        </svg>
+        <span class="brand-lockup">
+          <span class="brand-name">CleanlyBuilt</span>
+          <span class="brand-tagline">Making Digital Look Effortless.</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="quote.html" class="active">Get a Quote</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Toggle Light / Dark Theme">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a href="portfolio.html" class="btn btn-outline btn-sm nav-desktop-cta">View Work</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open pages menu">
+          <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <span class="mobile-nav-title">Pages</span>
+        <div class="mobile-nav-grid">
+          <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+          <a href="services.html" class="mobile-nav-link"><span>02</span> Services</a>
+          <a href="portfolio.html" class="mobile-nav-link"><span>03</span> Live Portfolio</a>
+          <a href="about.html" class="mobile-nav-link"><span>04</span> About &amp; Values</a>
+          <a href="quote.html" class="mobile-nav-link"><span>05</span> Get a Custom Quote</a>
+        </div>
+        <div class="mobile-nav-cta">
+          <a href="portfolio.html" class="btn btn-dark btn-full">Explore Live Portfolio</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-tag">Build Your Scope</span>
+        <h1>Pick the services you need &amp; get a <span>custom quote</span>.</h1>
+        <p>Select one or more options below—tap any <strong>Website &amp; Tech</strong> service to see a quick plain-English guide, then send your enquiry in 30 seconds.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Service Picker & Custom Quote Enquiry -->
+    <section id="quote" class="section quote-section" style="border-top:none;">
+      <div class="container">
+        <div class="quote-builder-grid">
+          <!-- Left: Interactive Service Options by Category -->
+          <div class="service-selector-panel">
+            <div class="selector-group">
+              <div class="selector-group-title">01 / Website &amp; Tech</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip active" data-service="Landing Page / 1-Page Site">Landing Page</button>
+                <button type="button" class="svc-chip" data-service="Multi-Page Business Website">Business Website</button>
+                <button type="button" class="svc-chip" data-service="E-Commerce / UPI Store">E-Commerce Store</button>
+                <button type="button" class="svc-chip" data-service="Custom Web App / Portal">Custom Web App</button>
+                <button type="button" class="svc-chip" data-service="Website Redesign">Website Redesign</button>
+              </div>
+            </div>
+
+            <div class="selector-group">
+              <div class="selector-group-title">02 / Branding &amp; Creative</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Logo Design">Logo Design</button>
+                <button type="button" class="svc-chip" data-service="Complete Brand Kit">Complete Brand Kit</button>
+                <button type="button" class="svc-chip" data-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</button>
+                <button type="button" class="svc-chip" data-service="Company Profile / Pitch Deck">Company Profile</button>
+                <button type="button" class="svc-chip" data-service="Packaging / Label Design">Packaging Design</button>
+              </div>
+            </div>
+
+            <div class="selector-group">
+              <div class="selector-group-title">03 / Digital Marketing &amp; Growth</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Local SEO &amp; Google Maps">Local SEO / Google Maps</button>
+                <button type="button" class="svc-chip" data-service="On-Page &amp; Technical SEO">SEO Optimization</button>
+                <button type="button" class="svc-chip" data-service="Meta (Instagram/FB) Ads">Meta / Instagram Ads</button>
+                <button type="button" class="svc-chip" data-service="Google Search Ads">Google Ads</button>
+                <button type="button" class="svc-chip" data-service="Social Media Management">Social Media Growth</button>
+              </div>
+            </div>
+
+            <div class="selected-summary">
+              <span class="selected-label">Selected Services (<strong id="selectedCount">1</strong>):</span>
+              <div id="selectedServicesText" class="selected-text">Landing Page / 1-Page Site</div>
+            </div>
+
+            <div class="quote-direct-wa">
+              <p>Prefer chatting directly right now?</p>
+              <a id="directWaBtn" href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20a%20custom%20quote%20for%20my%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Chat Directly on WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Enquiry Form -->
+          <div class="quote-form-card">
+            <form id="contactForm" class="cta-form">
+              <h3>Request Custom Quote</h3>
+              <p class="form-sub">Below-market agency pricing. Free sample layout before you commit.</p>
+
+              <div class="field">
+                <label for="clientName">Your Name *</label>
+                <input type="text" id="clientName" required placeholder="e.g., Rohan Mehta" />
+              </div>
+
+              <div class="field">
+                <label for="businessName">Business / Brand Name *</label>
+                <input type="text" id="businessName" required placeholder="e.g., Aura Dental Clinic" />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="clientPhone">WhatsApp / Phone *</label>
+                  <input type="tel" id="clientPhone" required placeholder="+91 98765 43210" />
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email (Optional)</label>
+                  <input type="email" id="clientEmail" placeholder="you@company.com" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="budgetRange">Estimated Budget (Optional)</label>
+                <select id="budgetRange">
+                  <option value="Not sure yet — suggest best price">Not sure yet — suggest best price</option>
+                  <option value="Under ₹10,000">Under ₹10,000</option>
+                  <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</option>
+                  <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                  <option value="₹50,000+ / International ($500+)">₹50,000+ / International ($500+)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="projectNotes">Tell Us About Your Project (Optional)</label>
+                <textarea id="projectNotes" rows="3" placeholder="Share your goals, timeline, or reference website link..."></textarea>
+              </div>
+
+              <button type="submit" id="submitLeadBtn" class="btn btn-accent btn-full">
+                Get My Custom Quote →
+              </button>
+            </form>
+
+            <div id="contactSuccess" class="contact-success hidden">
+              <div class="success-badge">✓</div>
+              <h3>Enquiry Received!</h3>
+              <p>Thanks <strong id="thanksName">there</strong>! We’ve received your custom quote request for <strong id="thanksBiz">your brand</strong>.</p>
+              <a id="afterSubmitWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-full">
+                Fast-Track Quote on WhatsApp →
+              </a>
+              <button type="button" id="resetLeadForm" class="btn-link">Send another enquiry</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact & Hours Strip -->
+        <div class="quote-contact-strip">
+          <div class="quote-info-box">
+            <span>Direct WhatsApp</span>
+            <strong><a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">+91 87448 82317</a></strong>
+            <p>Fastest replies for urgent website &amp; store launches.</p>
+          </div>
+          <div class="quote-info-box">
+            <span>Email Desk</span>
+            <strong><a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a></strong>
+            <p>Share briefs, reference links, or brand decks anytime.</p>
+          </div>
+          <div class="quote-info-box">
+            <span>Studio Hours</span>
+            <strong>Mon – Sat • 10 AM – 7 PM IST</strong>
+            <p>New Delhi, India • Serving India &amp; Global Remote Clients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:14px;">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+              <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+              <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+              <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+              <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+            </svg>
+            <span class="brand-lockup">
+              <span class="brand-name">CleanlyBuilt</span>
+              <span class="brand-tagline">Making Digital Look Effortless.</span>
+            </span>
+          </a>
+          <p class="footer-about">A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.</p>
+          <div class="footer-socials">
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://instagram.com/shoplink.stores" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="quote.html?service=Landing%20Page%20%2F%201-Page%20Site">Landing Pages</a></li>
+            <li><a href="quote.html?service=Multi-Page%20Business%20Website">Business Websites</a></li>
+            <li><a href="quote.html?service=E-Commerce%20%2F%20UPI%20Store">E-Commerce &amp; UPI Stores</a></li>
+            <li><a href="quote.html?service=Complete%20Brand%20Kit">Branding &amp; Logo Kits</a></li>
+            <li><a href="quote.html?service=Instagram%20Posts%20%26%20Reels">Instagram Posts &amp; Reels</a></li>
+            <li><a href="quote.html?service=Local%20SEO%20%26%20Google%20Maps">SEO &amp; Paid Ads</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Live Portfolio</a></li>
+            <li><a href="about.html">About &amp; Values</a></li>
+            <li><a href="quote.html">Get a Custom Quote</a></li>
+            <li><a href="#privacy" id="openPrivacyModal">Privacy Policy</a></li>
+            <li><a href="#terms" id="openTermsModal">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul class="footer-contact-list">
+            <li><strong>India Studio</strong><span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span></li>
+            <li><strong>Phone / WhatsApp</strong><a href="tel:+918744882317">+91 87448 82317</a></li>
+            <li><strong>Email</strong><a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a></li>
+            <li><strong>Working Hours</strong><span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 CleanlyBuilt Studio • All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#privacy" id="openPrivacyModalBottom" class="footer-admin">Privacy Policy</a>
+          <a href="#terms" id="openTermsModalBottom" class="footer-admin">Terms</a>
+          <a href="admin.html" class="footer-admin">Admin Portal</a>
+          <a href="#leads" id="openLeadsBtn" class="footer-admin">Local Leads (<span id="inquiriesCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Explainer Popup (Website & Tech Guide) -->
+  <div id="serviceInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+    <div class="modal-card svc-info-card">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">Website &amp; Tech Guide</span>
+          <h3 id="svcModalTitle">Service Details</h3>
+        </div>
+        <button type="button" id="closeSvcInfoModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <p id="svcModalMeaning" class="svc-modal-meaning"></p>
+      <div class="svc-modal-box">
+        <strong>Best for:</strong>
+        <p id="svcModalBestFor"></p>
+      </div>
+      <div class="svc-modal-box">
+        <strong>What you get:</strong>
+        <ul id="svcModalIncludes" class="svc-modal-list"></ul>
+      </div>
+      <div class="svc-modal-footer">
+        <span id="svcModalTimeline" class="svc-modal-time"></span>
+        <button type="button" id="svcModalOkBtn" class="btn btn-accent btn-sm">Got it ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Terms Modal -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card svc-info-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">CleanlyBuilt Legal</span>
+          <h3 id="legalModalTitle">Privacy Policy</h3>
+        </div>
+        <button type="button" id="closeLegalModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="legalOkBtn" class="btn btn-dark btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Founder Local Inquiries Modal -->
+  <div id="leadsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Saved Inquiries (This Browser)</h3>
+          <p>Use <a href="admin.html" style="text-decoration:underline;">Admin Portal</a> for your full cloud Supabase CRM.</p>
+        </div>
+        <button type="button" id="closeLeadsModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="leadsTableWrap" class="leads-table-wrap"></div>
+      <div class="modal-actions">
+        <button type="button" id="exportCsvBtn" class="btn btn-accent btn-sm">Download CSV</button>
+        <button type="button" id="clearLeadsBtn" class="btn btn-outline btn-sm">Clear Local Test Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js?v=8"></script>
+  <script src="portfolio.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

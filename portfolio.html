@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — CleanlyBuilt | Live Websites &amp; Studio Work</title>
+  <meta name="description" content="Explore live websites, e-commerce stores, and web apps built by CleanlyBuilt. Interactive live previews across every category." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orbs" id="ambientOrbs">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CleanlyBuilt Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+          <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+          <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+          <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+        </svg>
+        <span class="brand-lockup">
+          <span class="brand-name">CleanlyBuilt</span>
+          <span class="brand-tagline">Making Digital Look Effortless.</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="quote.html">Get a Quote</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Toggle Light / Dark Theme">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a href="quote.html" class="btn btn-dark btn-sm nav-desktop-cta">Start a Project</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open pages menu">
+          <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <span class="mobile-nav-title">Pages</span>
+        <div class="mobile-nav-grid">
+          <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+          <a href="services.html" class="mobile-nav-link"><span>02</span> Services</a>
+          <a href="portfolio.html" class="mobile-nav-link"><span>03</span> Live Portfolio</a>
+          <a href="about.html" class="mobile-nav-link"><span>04</span> About &amp; Values</a>
+          <a href="quote.html" class="mobile-nav-link"><span>05</span> Get a Custom Quote</a>
+        </div>
+        <div class="mobile-nav-cta">
+          <a href="quote.html" class="btn btn-accent btn-full">Pick Services &amp; Quote →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-tag">Portfolio by Category</span>
+        <h1>Real projects built &amp; <span>shipped live</span>.</h1>
+        <p>Hover over any card to watch the real website scroll inside its live preview window—or tap <strong>Expand</strong> to explore it full screen.</p>
+        <div class="page-hero-actions">
+          <a href="quote.html" class="btn btn-accent btn-lg">Build Something Like This →</a>
+          <a href="services.html" class="btn btn-outline btn-lg">Explore Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 3D Tilting Portfolio Grid (Synced with Supabase admin.html) -->
+    <section id="work" class="section portfolio-section">
+      <div class="container">
+        <div class="filter-tabs" id="portfolioTabs" role="tablist" aria-label="Portfolio categories"></div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Minimal Encouraging Quote -->
+    <section class="section quote-motivation-section">
+      <div class="container">
+        <div class="motivation-simple">
+          <span class="section-tag">Want Your Brand Here Next?</span>
+          <h2 class="motivation-simple-quote">“Good ideas deserve a clean start—let’s make yours look its best.”</h2>
+          <p class="motivation-simple-sub">Tell us what you’re building and we’ll share a clear custom quote—and a free sample direction before you commit.</p>
+          <div class="motivation-simple-actions">
+            <a href="quote.html" class="btn btn-dark btn-lg">Get a Free Quote →</a>
+            <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I%20saw%20your%20portfolio%20and%20want%20a%20similar%20website." target="_blank" rel="noopener noreferrer" class="motivation-simple-link">or chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:14px;">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+              <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+              <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+              <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+              <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+            </svg>
+            <span class="brand-lockup">
+              <span class="brand-name">CleanlyBuilt</span>
+              <span class="brand-tagline">Making Digital Look Effortless.</span>
+            </span>
+          </a>
+          <p class="footer-about">A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.</p>
+          <div class="footer-socials">
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://instagram.com/shoplink.stores" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="quote.html?service=Landing%20Page%20%2F%201-Page%20Site">Landing Pages</a></li>
+            <li><a href="quote.html?service=Multi-Page%20Business%20Website">Business Websites</a></li>
+            <li><a href="quote.html?service=E-Commerce%20%2F%20UPI%20Store">E-Commerce &amp; UPI Stores</a></li>
+            <li><a href="quote.html?service=Complete%20Brand%20Kit">Branding &amp; Logo Kits</a></li>
+            <li><a href="quote.html?service=Instagram%20Posts%20%26%20Reels">Instagram Posts &amp; Reels</a></li>
+            <li><a href="quote.html?service=Local%20SEO%20%26%20Google%20Maps">SEO &amp; Paid Ads</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Live Portfolio</a></li>
+            <li><a href="about.html">About &amp; Values</a></li>
+            <li><a href="quote.html">Get a Custom Quote</a></li>
+            <li><a href="#privacy" id="openPrivacyModal">Privacy Policy</a></li>
+            <li><a href="#terms" id="openTermsModal">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul class="footer-contact-list">
+            <li><strong>India Studio</strong><span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span></li>
+            <li><strong>Phone / WhatsApp</strong><a href="tel:+918744882317">+91 87448 82317</a></li>
+            <li><strong>Email</strong><a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a></li>
+            <li><strong>Working Hours</strong><span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 CleanlyBuilt Studio • All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#privacy" id="openPrivacyModalBottom" class="footer-admin">Privacy Policy</a>
+          <a href="#terms" id="openTermsModalBottom" class="footer-admin">Terms</a>
+          <a href="admin.html" class="footer-admin">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Website Quick-Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-card live-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="previewModalTitle">Live Website Preview</h3>
+          <p id="previewModalUrl" style="word-break:break-all;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="previewModalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Open Full Site ↗</a>
+          <button type="button" id="closePreviewModal" class="close-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <iframe id="previewModalIframe" class="live-modal-frame" title="Live project preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Terms Modal -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card svc-info-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">CleanlyBuilt Legal</span>
+          <h3 id="legalModalTitle">Privacy Policy</h3>
+        </div>
+        <button type="button" id="closeLegalModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="legalOkBtn" class="btn btn-dark btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js?v=8"></script>
+  <script src="portfolio.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

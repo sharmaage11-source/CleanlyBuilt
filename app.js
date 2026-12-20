@@ -40,7 +40,18 @@ if (introSplash && introSlides.length) {
     }, 680);
   };
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const cameFromInternalPage =
+    document.referrer &&
+    (() => {
+      try {
+        const ref = new URL(document.referrer);
+        return ref.origin === window.location.origin && ref.pathname !== window.location.pathname;
+      } catch {
+        return false;
+      }
+    })();
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || cameFromInternalPage) {
     introSplash.classList.add("is-gone");
   } else {
     document.body.classList.add("intro-lock");
@@ -272,6 +283,7 @@ function escapeHtml(str) {
 }
 
 function renderPortfolioTabs() {
+  if (!portfolioTabs) return;
   portfolioTabs.innerHTML = PORTFOLIO_CATEGORIES.map((cat) => `
     <button type="button" class="tab-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}">
       ${escapeHtml(cat.label)}
@@ -294,10 +306,16 @@ function cleanDisplayHost(url) {
 }
 
 function renderPortfolioCards() {
-  const filtered =
+  if (!portfolioGrid) return;
+  const maxLimit = Number(portfolioGrid.dataset.limit || 0);
+  let filtered =
     activeCategory === "all"
       ? liveProjects
       : liveProjects.filter((p) => p.category === activeCategory);
+
+  if (maxLimit > 0) {
+    filtered = filtered.slice(0, maxLimit);
+  }
 
   if (!filtered.length) {
     portfolioGrid.innerHTML = `<p style="color:var(--muted);">New projects in this category launching soon.</p>`;
@@ -309,18 +327,40 @@ function renderPortfolioCards() {
     const cta = proj.cta_label || proj.ctaLabel || "Visit Live Site →";
     const tags = Array.isArray(proj.tags) ? proj.tags : [];
     const canPreview = isEmbeddableSite(url);
+    const hostLabel = url ? cleanDisplayHost(url) : "cleanlybuilt.in/preview";
     return `
       <article class="work-card ${canPreview ? "has-preview" : ""}" data-preview-url="${canPreview ? escapeHtml(url) : ""}">
-        <div class="work-thumb" style="background:${proj.gradient || "linear-gradient(135deg,#18181b,#3f3f46)"}">
-          <div class="work-thumb-content">
-            <span class="work-pill">${escapeHtml(proj.badge)}</span>
-            <div>
-              <strong>${escapeHtml(proj.title)}</strong>
-              ${canPreview ? `<div class="work-hover-hint">● Hover to preview full website</div>` : ""}
-            </div>
+        <div class="work-spotlight" aria-hidden="true"></div>
+        <div class="work-browser">
+          <div class="work-preview-bar">
+            <span class="work-preview-dots"><i></i><i></i><i></i></span>
+            <span class="work-browser-host">${escapeHtml(hostLabel)}</span>
+            <span class="work-live-pill">${canPreview ? "● Live" : "Studio"}</span>
           </div>
+          ${
+            canPreview
+              ? `<div class="work-preview-frame-wrap">
+                   <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
+                   <div class="work-frame-overlay">
+                     <span>Hover to scroll live site</span>
+                     <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Expand</button>
+                   </div>
+                 </div>`
+              : `<div class="work-wireframe-stage" style="background:${proj.gradient || "linear-gradient(135deg,#18181b,#3f3f46)"}">
+                   <span class="work-pill">${escapeHtml(proj.badge)}</span>
+                   <div class="work-wireframe-mock">
+                     <div class="wf-bar-lg"></div>
+                     <div class="wf-bar-sm"></div>
+                     <div class="wf-boxes"><span></span><span></span><span></span></div>
+                   </div>
+                 </div>`
+          }
         </div>
-        <div class="work-body">
+        <div class="work-body" style="position:relative;z-index:2;padding:6px 8px 8px;">
+          <div class="work-card-head">
+            <h3>${escapeHtml(proj.title)}</h3>
+            <span class="work-cat-chip">${escapeHtml(proj.badge)}</span>
+          </div>
           <p>${escapeHtml(proj.description)}</p>
           <div class="work-tags">
             ${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
@@ -338,49 +378,92 @@ function renderPortfolioCards() {
             }
           </div>
         </div>
-        ${
-          canPreview
-            ? `<div class="work-preview-layer">
-                 <div class="work-preview-bar">
-                   <span class="work-preview-dots"><i></i><i></i><i></i></span>
-                   <span>${escapeHtml(cleanDisplayHost(url))}</span>
-                 </div>
-                 <div class="work-preview-frame-wrap">
-                   <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
-                 </div>
-                 <div class="work-preview-footer">
-                   <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(proj.title)} ↗</a>
-                   <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">👁 Expand</button>
-                 </div>
-               </div>`
-            : ""
-        }
       </article>
     `;
   }).join("");
 
-  // Dynamically scale iframe to 100% of card width & lazy-load on first hover!
+  // Dynamically scale always-visible mini-browser iframes to exact frame width
   function syncPreviewScales() {
     portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
-      const w = card.clientWidth || 360;
+      const wrap = card.querySelector(".work-preview-frame-wrap");
+      const w = (wrap && wrap.clientWidth) || card.clientWidth || 480;
       card.style.setProperty("--preview-scale", (w / 1280).toFixed(4));
     });
   }
   syncPreviewScales();
-  window.addEventListener("resize", syncPreviewScales);
 
-  portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
-    const loadFrame = () => {
-      syncPreviewScales();
-      const iframe = card.querySelector("iframe[data-src]");
-      if (iframe && !iframe.getAttribute("src")) {
-        iframe.setAttribute("src", iframe.dataset.src);
-      }
-    };
-    card.addEventListener("mouseenter", loadFrame, { once: true });
-    card.addEventListener("focusin", loadFrame, { once: true });
-  });
+  // Auto-load real live website previews as soon as user scrolls near Portfolio!
+  const loadCardFrame = (card) => {
+    syncPreviewScales();
+    const iframe = card.querySelector("iframe[data-src]");
+    if (iframe && !iframe.getAttribute("src")) {
+      iframe.setAttribute("src", iframe.dataset.src);
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const frameObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          loadCardFrame(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "320px 0px" });
+    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => frameObserver.observe(card));
+  } else {
+    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach(loadCardFrame);
+  }
+
+  // Option 3: Smooth 3D Card Tilt + Cursor Spotlight (Desktop Pointer Only, GPU-Accelerated)
+  const canHoverTilt =
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canHoverTilt) {
+    portfolioGrid.querySelectorAll(".work-card").forEach((card) => {
+      const glow = card.querySelector(".work-spotlight");
+      let tiltRaf = false;
+      let latestX = 0.5;
+      let latestY = 0.5;
+
+      const applyTilt = () => {
+        tiltRaf = false;
+        const rotY = (latestX - 0.5) * 10;
+        const rotX = (0.5 - latestY) * 8;
+        card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+        if (glow) {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          const glowColor = isDark ? "rgba(16, 185, 129, 0.16)" : "rgba(255, 77, 0, 0.14)";
+          glow.style.background = `radial-gradient(300px circle at ${(latestX * 100).toFixed(1)}% ${(latestY * 100).toFixed(1)}%, ${glowColor}, transparent 65%)`;
+        }
+      };
+
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        latestX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        latestY = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        if (!tiltRaf) {
+          tiltRaf = true;
+          window.requestAnimationFrame(applyTilt);
+        }
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0)";
+      });
+    });
+  }
 }
+
+window.addEventListener("resize", () => {
+  if (!portfolioGrid) return;
+  portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
+    const wrap = card.querySelector(".work-preview-frame-wrap");
+    const w = (wrap && wrap.clientWidth) || card.clientWidth || 480;
+    card.style.setProperty("--preview-scale", (w / 1280).toFixed(4));
+  });
+}, { passive: true });
 
 // Live Website Quick-Preview Modal (for mobile & full interactive desktop preview)
 const previewModal = document.getElementById("previewModal");
@@ -391,28 +474,33 @@ const previewModalIframe = document.getElementById("previewModalIframe");
 const closePreviewModal = document.getElementById("closePreviewModal");
 
 function closeLivePreview() {
+  if (!previewModal) return;
   previewModal.classList.add("hidden");
-  previewModalIframe.removeAttribute("src");
+  if (previewModalIframe) previewModalIframe.removeAttribute("src");
 }
 
-portfolioGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".preview-btn-mini");
-  if (!btn) return;
-  const url = btn.dataset.modalUrl;
-  previewModalTitle.textContent = btn.dataset.modalTitle + " — Live Preview";
-  previewModalUrl.textContent = url;
-  previewModalOpenLink.href = url;
-  previewModalIframe.setAttribute("src", url);
-  previewModal.classList.remove("hidden");
-});
+if (portfolioGrid && previewModal) {
+  portfolioGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".preview-btn-mini");
+    if (!btn) return;
+    const url = btn.dataset.modalUrl;
+    previewModalTitle.textContent = btn.dataset.modalTitle + " — Live Preview";
+    previewModalUrl.textContent = url;
+    previewModalOpenLink.href = url;
+    previewModalIframe.setAttribute("src", url);
+    previewModal.classList.remove("hidden");
+  });
+}
 
-closePreviewModal.addEventListener("click", closeLivePreview);
-previewModal.addEventListener("click", (e) => {
-  if (e.target === previewModal) closeLivePreview();
-});
+if (closePreviewModal) closePreviewModal.addEventListener("click", closeLivePreview);
+if (previewModal) {
+  previewModal.addEventListener("click", (e) => {
+    if (e.target === previewModal) closeLivePreview();
+  });
+}
 
 async function loadProjectsFromDatabase() {
-  if (!supabaseClient) return;
+  if (!supabaseClient || !portfolioGrid) return;
   try {
     const { data, error } = await supabaseClient
       .from("projects")
@@ -430,13 +518,15 @@ async function loadProjectsFromDatabase() {
   }
 }
 
-portfolioTabs.addEventListener("click", (e) => {
-  const btn = e.target.closest(".tab-btn");
-  if (!btn) return;
-  activeCategory = btn.dataset.cat;
-  renderPortfolioTabs();
-  renderPortfolioCards();
-});
+if (portfolioTabs) {
+  portfolioTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    activeCategory = btn.dataset.cat;
+    renderPortfolioTabs();
+    renderPortfolioCards();
+  });
+}
 
 // =========================================================
 // 3. Interactive Multi-Service Selector (QuiteGood Style)
@@ -623,6 +713,22 @@ if (legalModal) {
   });
 }
 
+// Pre-select service from URL query param (?service=...) when arriving on quote.html
+if (svcChips.length) {
+  const preService = new URLSearchParams(window.location.search).get("service");
+  if (preService) {
+    let matched = false;
+    svcChips.forEach((chip) => {
+      if (chip.dataset.service === preService) matched = true;
+    });
+    if (matched) {
+      svcChips.forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.service === preService);
+      });
+    }
+  }
+}
+
 svcChips.forEach((chip) => {
   chip.addEventListener("click", () => {
     const isNowActive = chip.classList.toggle("active");
@@ -632,7 +738,7 @@ svcChips.forEach((chip) => {
     }
   });
 });
-updateSelectedSummary();
+if (svcChips.length) updateSelectedSummary();
 
 // =========================================================
 // 4. Consultation Form -> Supabase DB + Formspree Email + Local Backup
@@ -659,84 +765,88 @@ function saveLeadLocally(lead) {
   const leads = getLeads();
   leads.unshift(lead);
   localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
-  inquiriesCount.textContent = String(leads.length);
+  if (inquiriesCount) inquiriesCount.textContent = String(leads.length);
 }
 
-contactForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const selectedServices = getSelectedServices().join(", ");
-  const budgetVal = document.getElementById("budgetRange")?.value || "";
-  const rawNotes = document.getElementById("projectNotes").value.trim();
-  const combinedNotes = budgetVal
-    ? (rawNotes ? `Budget: ${budgetVal} | ${rawNotes}` : `Budget: ${budgetVal}`)
-    : rawNotes;
+    const selectedServices = getSelectedServices().join(", ");
+    const budgetVal = document.getElementById("budgetRange")?.value || "";
+    const rawNotes = document.getElementById("projectNotes").value.trim();
+    const combinedNotes = budgetVal
+      ? (rawNotes ? `Budget: ${budgetVal} | ${rawNotes}` : `Budget: ${budgetVal}`)
+      : rawNotes;
 
-  const lead = {
-    createdAt: new Date().toLocaleString("en-IN"),
-    name: document.getElementById("clientName").value.trim(),
-    business: document.getElementById("businessName").value.trim(),
-    phone: document.getElementById("clientPhone").value.trim(),
-    email: document.getElementById("clientEmail").value.trim(),
-    service: selectedServices,
-    notes: combinedNotes
-  };
+    const lead = {
+      createdAt: new Date().toLocaleString("en-IN"),
+      name: document.getElementById("clientName").value.trim(),
+      business: document.getElementById("businessName").value.trim(),
+      phone: document.getElementById("clientPhone").value.trim(),
+      email: document.getElementById("clientEmail").value.trim(),
+      service: selectedServices,
+      notes: combinedNotes
+    };
 
-  submitLeadBtn.disabled = true;
-  submitLeadBtn.textContent = "Sending enquiry...";
+    submitLeadBtn.disabled = true;
+    submitLeadBtn.textContent = "Sending enquiry...";
 
-  saveLeadLocally(lead);
+    saveLeadLocally(lead);
 
-  // 1) Save to Supabase PostgreSQL Client Database (when connected)
-  if (supabaseClient) {
-    try {
-      await supabaseClient.from("inquiries").insert([
-        {
-          name: lead.name,
-          business: lead.business,
-          phone: lead.phone,
-          email: lead.email,
-          service: lead.service,
-          notes: lead.notes,
-          status: "New"
-        }
-      ]);
-    } catch (err) {
-      console.warn("Supabase inquiry insert failed:", err);
+    // 1) Save to Supabase PostgreSQL Client Database (when connected)
+    if (supabaseClient) {
+      try {
+        await supabaseClient.from("inquiries").insert([
+          {
+            name: lead.name,
+            business: lead.business,
+            phone: lead.phone,
+            email: lead.email,
+            service: lead.service,
+            notes: lead.notes,
+            status: "New"
+          }
+        ]);
+      } catch (err) {
+        console.warn("Supabase inquiry insert failed:", err);
+      }
     }
-  }
 
-  // 2) Also notify via Formspree email
-  if (AGENCY_CONFIG.FORMSPREE_ENDPOINT) {
-    try {
-      await fetch(AGENCY_CONFIG.FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(lead)
-      });
-    } catch (err) {
-      console.warn("Formspree submission error:", err);
+    // 2) Also notify via Formspree email
+    if (AGENCY_CONFIG.FORMSPREE_ENDPOINT) {
+      try {
+        await fetch(AGENCY_CONFIG.FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(lead)
+        });
+      } catch (err) {
+        console.warn("Formspree submission error:", err);
+      }
     }
-  }
 
-  thanksName.textContent = lead.name;
-  thanksBiz.textContent = lead.business;
-  const waMsg = encodeURIComponent(
-    `Hi CleanlyBuilt! I'm ${lead.name} from ${lead.business}. I just submitted an inquiry for: ${lead.service}.`
-  );
-  afterSubmitWa.href = `https://wa.me/${AGENCY_CONFIG.FOUNDER_WHATSAPP}?text=${waMsg}`;
+    thanksName.textContent = lead.name;
+    thanksBiz.textContent = lead.business;
+    const waMsg = encodeURIComponent(
+      `Hi CleanlyBuilt! I'm ${lead.name} from ${lead.business}. I just submitted an inquiry for: ${lead.service}.`
+    );
+    afterSubmitWa.href = `https://wa.me/${AGENCY_CONFIG.FOUNDER_WHATSAPP}?text=${waMsg}`;
 
-  contactForm.classList.add("hidden");
-  contactSuccess.classList.remove("hidden");
-  submitLeadBtn.disabled = false;
-  submitLeadBtn.textContent = "Get My Custom Quote →";
-});
+    contactForm.classList.add("hidden");
+    contactSuccess.classList.remove("hidden");
+    submitLeadBtn.disabled = false;
+    submitLeadBtn.textContent = "Get My Custom Quote →";
+  });
+}
 
-resetLeadForm.addEventListener("click", () => {
-  contactForm.reset();
-  contactSuccess.classList.add("hidden");
-  contactForm.classList.remove("hidden");
-});
+if (resetLeadForm && contactForm && contactSuccess) {
+  resetLeadForm.addEventListener("click", () => {
+    contactForm.reset();
+    contactSuccess.classList.add("hidden");
+    contactForm.classList.remove("hidden");
+  });
+}
 
 // Local Leads Drawer
 const leadsModal = document.getElementById("leadsModal");
@@ -747,6 +857,7 @@ const exportCsvBtn = document.getElementById("exportCsvBtn");
 const clearLeadsBtn = document.getElementById("clearLeadsBtn");
 
 function renderLeadsTable() {
+  if (!leadsTableWrap) return;
   const leads = getLeads();
   if (!leads.length) {
     leadsTableWrap.innerHTML = `<p style="padding:18px;color:var(--muted);text-align:center;">No local inquiries yet. Use Admin Portal for full cloud database CRM!</p>`;
@@ -772,44 +883,52 @@ function renderLeadsTable() {
   `;
 }
 
-openLeadsBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  renderLeadsTable();
-  leadsModal.classList.remove("hidden");
-});
+if (openLeadsBtn && leadsModal) {
+  openLeadsBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    renderLeadsTable();
+    leadsModal.classList.remove("hidden");
+  });
+}
 
-closeLeadsModal.addEventListener("click", () => leadsModal.classList.add("hidden"));
-leadsModal.addEventListener("click", (e) => {
-  if (e.target === leadsModal) leadsModal.classList.add("hidden");
-});
+if (closeLeadsModal && leadsModal) {
+  closeLeadsModal.addEventListener("click", () => leadsModal.classList.add("hidden"));
+  leadsModal.addEventListener("click", (e) => {
+    if (e.target === leadsModal) leadsModal.classList.add("hidden");
+  });
+}
 
-exportCsvBtn.addEventListener("click", () => {
-  const leads = getLeads();
-  if (!leads.length) return;
-  const headers = ["Date", "Name", "Business", "Phone", "Email", "Service", "Notes"];
-  const rows = leads.map((l) =>
-    [l.createdAt, l.name, l.business, l.phone, l.email, l.service, l.notes]
-      .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
-      .join(",")
-  );
-  const csv = [headers.join(","), ...rows].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "cleanlybuilt-inquiries.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-});
+if (exportCsvBtn) {
+  exportCsvBtn.addEventListener("click", () => {
+    const leads = getLeads();
+    if (!leads.length) return;
+    const headers = ["Date", "Name", "Business", "Phone", "Email", "Service", "Notes"];
+    const rows = leads.map((l) =>
+      [l.createdAt, l.name, l.business, l.phone, l.email, l.service, l.notes]
+        .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+        .join(",")
+    );
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "cleanlybuilt-inquiries.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}
 
-clearLeadsBtn.addEventListener("click", () => {
-  localStorage.removeItem(LEADS_KEY);
-  inquiriesCount.textContent = "0";
-  renderLeadsTable();
-});
+if (clearLeadsBtn) {
+  clearLeadsBtn.addEventListener("click", () => {
+    localStorage.removeItem(LEADS_KEY);
+    if (inquiriesCount) inquiriesCount.textContent = "0";
+    renderLeadsTable();
+  });
+}
 
 // Initial Boot
 renderPortfolioTabs();
 renderPortfolioCards();
-inquiriesCount.textContent = String(getLeads().length);
+if (inquiriesCount) inquiriesCount.textContent = String(getLeads().length);
 loadProjectsFromDatabase();

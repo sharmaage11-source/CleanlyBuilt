@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — CleanlyBuilt | Making Digital Look Effortless.</title>
+  <meta name="description" content="Meet CleanlyBuilt — a seasoned digital studio obsessed with craft, speed, honest pricing, and real business results." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orbs" id="ambientOrbs">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CleanlyBuilt Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+          <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+          <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+          <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+        </svg>
+        <span class="brand-lockup">
+          <span class="brand-name">CleanlyBuilt</span>
+          <span class="brand-tagline">Making Digital Look Effortless.</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html" class="active">About</a>
+        <a href="quote.html">Get a Quote</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Toggle Light / Dark Theme">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a href="quote.html" class="btn btn-dark btn-sm nav-desktop-cta">Start a Project</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open pages menu">
+          <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <span class="mobile-nav-title">Pages</span>
+        <div class="mobile-nav-grid">
+          <a href="index.html" class="mobile-nav-link"><span>01</span> Home</a>
+          <a href="services.html" class="mobile-nav-link"><span>02</span> Services</a>
+          <a href="portfolio.html" class="mobile-nav-link"><span>03</span> Live Portfolio</a>
+          <a href="about.html" class="mobile-nav-link"><span>04</span> About &amp; Values</a>
+          <a href="quote.html" class="mobile-nav-link"><span>05</span> Get a Custom Quote</a>
+        </div>
+        <div class="mobile-nav-cta">
+          <a href="quote.html" class="btn btn-accent btn-full">Pick Services &amp; Quote →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About CleanlyBuilt Story -->
+    <section id="about" class="section about-section" style="border-top:none;">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-tag">About CleanlyBuilt</span>
+            <h1 style="font-size:clamp(2.1rem,4.4vw,3.3rem);margin-bottom:18px;">A seasoned digital studio obsessed with craft, speed, and real business results.</h1>
+            <p>
+              CleanlyBuilt was built on a simple conviction: great websites and brands should never feel complicated, slow, or bloated. Too many capable businesses lose trust online simply because their digital presence looks outdated, loads sluggishly on mobile, or hides what makes them special.
+            </p>
+            <p>
+              We unite refined visual design, full-stack engineering discipline, and conversion-focused thinking under one roof—helping ambitious local businesses, D2C brands, and global founders look sharp, credible, and established from the very first impression.
+            </p>
+            <div class="about-actions">
+              <a href="quote.html" class="btn btn-dark btn-lg">Start a Conversation →</a>
+              <a href="portfolio.html" class="btn btn-outline btn-lg">See Our Live Work</a>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <span class="about-card-label">Why Founders Trust CleanlyBuilt</span>
+            <ul class="about-pillars">
+              <li>
+                <strong>Senior-Led Craftsmanship</strong>
+                <span>Every website, store, and brand system is architected directly by experienced makers—never handed off to generic cookie-cutter templates.</span>
+              </li>
+              <li>
+                <strong>Design &amp; Engineering Together</strong>
+                <span>Brand identity, custom interfaces, cloud databases, and digital growth strategy work seamlessly as one unified engine.</span>
+              </li>
+              <li>
+                <strong>Built to Global Standards</strong>
+                <span>Crisp typography, mobile-first layouts, clean code, and fast load speeds engineered to compete confidently anywhere in the world.</span>
+              </li>
+              <li>
+                <strong>Long-Term Partner Mindset</strong>
+                <span>We deliver clean documentation, complete account ownership, and dependable guidance as your brand grows beyond launch.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Brand Values -->
+    <section id="values" class="section values-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Our Values</span>
+            <h2>Making digital look effortless—by design.</h2>
+          </div>
+          <p>Four simple promises behind every website, brand kit, and campaign we build at CleanlyBuilt.</p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <span class="value-num">01</span>
+            <h3>Clarity Over Clutter</h3>
+            <p>Every page, button, and headline has one job: make it effortless for your visitors to trust you and reach out.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-num">02</span>
+            <h3>Speed Without Shortcuts</h3>
+            <p>We ship in days, not months—without sacrificing mobile responsiveness, fast load times, or clean SEO foundations.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-num">03</span>
+            <h3>Honest, Fair Pricing</h3>
+            <p>Below-market custom quotes tailored strictly to what you need, with zero hidden retainers or surprise fees.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-num">04</span>
+            <h3>100% Client Ownership</h3>
+            <p>Your domain, source code, and accounts always stay in your name—complete freedom from Day 1.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section portfolio-section">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="section-tag">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is pricing decided for my project?</summary>
+            <p>We keep our rates well below typical agency averages and tailor every quote to your exact selected services—no paying for bloated features you don’t need.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments work?</summary>
+            <p>Simple and safe: 50% advance to kick off design &amp; development, and the remaining 50% only after you review and approve your live website preview.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I own my domain and website completely?</summary>
+            <p>100% yes. Your domain, code, and accounts stay in your name—we never lock you into hidden monthly agency fees.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with international (US / UK / Canada) clients too?</summary>
+            <p>Absolutely. We work remotely across IST, GMT, and EST time zones with fast async updates and competitive international pricing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="prefooter-cta">
+        <div>
+          <span class="section-tag">Start Today</span>
+          <h2>Ready to upgrade your brand &amp; website?</h2>
+          <p>Talk directly with our founder—fast replies, clear timelines, and honest below-market agency quotes.</p>
+        </div>
+        <div class="prefooter-actions">
+          <a href="quote.html" class="btn btn-accent btn-lg">Pick Your Services →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp +91 87448 82317</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:14px;">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+              <rect class="mark-bg" x="2" y="2" width="60" height="60" rx="16"/>
+              <path class="mark-fg" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+              <path class="mark-fg" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+              <circle class="mark-dot" cx="49.5" cy="15.5" r="4.8"/>
+            </svg>
+            <span class="brand-lockup">
+              <span class="brand-name">CleanlyBuilt</span>
+              <span class="brand-tagline">Making Digital Look Effortless.</span>
+            </span>
+          </a>
+          <p class="footer-about">A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.</p>
+          <div class="footer-socials">
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://instagram.com/shoplink.stores" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="quote.html?service=Landing%20Page%20%2F%201-Page%20Site">Landing Pages</a></li>
+            <li><a href="quote.html?service=Multi-Page%20Business%20Website">Business Websites</a></li>
+            <li><a href="quote.html?service=E-Commerce%20%2F%20UPI%20Store">E-Commerce &amp; UPI Stores</a></li>
+            <li><a href="quote.html?service=Complete%20Brand%20Kit">Branding &amp; Logo Kits</a></li>
+            <li><a href="quote.html?service=Instagram%20Posts%20%26%20Reels">Instagram Posts &amp; Reels</a></li>
+            <li><a href="quote.html?service=Local%20SEO%20%26%20Google%20Maps">SEO &amp; Paid Ads</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Live Portfolio</a></li>
+            <li><a href="about.html">About &amp; Values</a></li>
+            <li><a href="quote.html">Get a Custom Quote</a></li>
+            <li><a href="#privacy" id="openPrivacyModal">Privacy Policy</a></li>
+            <li><a href="#terms" id="openTermsModal">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul class="footer-contact-list">
+            <li><strong>India Studio</strong><span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span></li>
+            <li><strong>Phone / WhatsApp</strong><a href="tel:+918744882317">+91 87448 82317</a></li>
+            <li><strong>Email</strong><a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a></li>
+            <li><strong>Working Hours</strong><span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 CleanlyBuilt Studio • All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#privacy" id="openPrivacyModalBottom" class="footer-admin">Privacy Policy</a>
+          <a href="#terms" id="openTermsModalBottom" class="footer-admin">Terms</a>
+          <a href="admin.html" class="footer-admin">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy & Terms Modal -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card svc-info-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">CleanlyBuilt Legal</span>
+          <h3 id="legalModalTitle">Privacy Policy</h3>
+        </div>
+        <button type="button" id="closeLegalModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="legalOkBtn" class="btn btn-dark btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js?v=8"></script>
+  <script src="portfolio.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
