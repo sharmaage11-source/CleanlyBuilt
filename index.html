@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CleanlyBuilt — Making Digital Look Effortless.</title>
   <meta name="description" content="CleanlyBuilt — Making Digital Look Effortless. A modern digital studio in India crafting fast websites, e-commerce stores, brand identities, and growth campaigns." />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Opening Slideshow Curtain (Logo -> Tagline -> Capabilities -> Reveals Website) -->
@@ -103,7 +103,32 @@
           <span class="icon-moon" aria-hidden="true">🌙</span>
           <span class="icon-sun" aria-hidden="true">☀️</span>
         </button>
-        <a href="#quote" class="btn btn-dark btn-sm">Start a Project</a>
+        <a href="#quote" class="btn btn-dark btn-sm nav-desktop-cta">Start a Project</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open page sections menu">
+          <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer (All Page Sections in One Tap) -->
+    <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobile page sections">
+      <div class="container mobile-nav-inner">
+        <span class="mobile-nav-title">Explore CleanlyBuilt</span>
+        <div class="mobile-nav-grid">
+          <a href="#showcase" class="mobile-nav-link"><span>01</span> Studio Showcase</a>
+          <a href="#services" class="mobile-nav-link"><span>02</span> Services</a>
+          <a href="#about" class="mobile-nav-link"><span>03</span> About Us</a>
+          <a href="#work" class="mobile-nav-link"><span>04</span> Live Portfolio</a>
+          <a href="#process" class="mobile-nav-link"><span>05</span> Our Process</a>
+          <a href="#values" class="mobile-nav-link"><span>06</span> Our Values</a>
+          <a href="#quote" class="mobile-nav-link"><span>07</span> Pick Services &amp; Quote</a>
+          <a href="#faq" class="mobile-nav-link"><span>08</span> FAQ</a>
+        </div>
+        <div class="mobile-nav-cta">
+          <a href="#quote" class="btn btn-accent btn-full mobile-nav-close-trigger">Get a Free Custom Quote →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Chat on WhatsApp</a>
+        </div>
       </div>
     </div>
   </header>
@@ -893,8 +918,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=5"></script>
-  <script src="portfolio.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="portfolio.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

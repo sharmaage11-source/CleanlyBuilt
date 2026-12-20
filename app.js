@@ -106,6 +106,43 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =========================================================
+// 1A. Mobile Navigation Menu Drawer (All Page Sections in 1 Tap)
+// =========================================================
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+if (mobileMenuBtn && mobileNavDrawer) {
+  const iconSpan = mobileMenuBtn.querySelector(".mobile-menu-icon");
+  const labelSpan = mobileMenuBtn.querySelector(".mobile-menu-label");
+
+  const setMobileMenuOpen = (open) => {
+    mobileNavDrawer.classList.toggle("hidden", !open);
+    mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (iconSpan) iconSpan.textContent = open ? "✕" : "☰";
+    if (labelSpan) labelSpan.textContent = open ? "Close" : "Menu";
+  };
+
+  mobileMenuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !mobileNavDrawer.classList.contains("hidden");
+    setMobileMenuOpen(!isOpen);
+  });
+
+  mobileNavDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenuOpen(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!mobileNavDrawer.classList.contains("hidden") && !mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      setMobileMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMobileMenuOpen(false);
+  });
+}
+
+// =========================================================
 // 1B. Scroll-Driven Showcase Slideshow (Desktop Sticky Scroll + Mobile Snap)
 // =========================================================
 const showcaseSection = document.getElementById("showcase");
