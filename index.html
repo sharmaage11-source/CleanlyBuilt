@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanlyBuilt — Websites, Branding &amp; Digital Growth Studio</title>
+  <meta name="description" content="CleanlyBuilt is a modern digital agency in India crafting fast websites, e-commerce stores, brand identities, and growth campaigns for ambitious businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Living Ambient Moving Background (Aurora Orbs + Drifting Studio Grid) -->
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orbs" id="ambientOrbs">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="CleanlyBuilt Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">CleanlyBuilt</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#quote">Get a Quote</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Toggle Light / Dark Theme">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a href="#quote" class="btn btn-dark btn-sm">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-orbit-wrap" aria-hidden="true">
+        <div class="hero-orbit ring-1"><span class="orbit-node"></span></div>
+        <div class="hero-orbit ring-2"><span class="orbit-node"></span></div>
+        <div class="hero-orbit ring-3"></div>
+      </div>
+      <div class="container hero-container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Delhi, India &bull; Serving India &amp; Global Clients
+        </div>
+        <h1>We build <span>websites &amp; brands</span> that actually bring clients.</h1>
+        <p class="hero-sub">
+          A focused web, branding &amp; digital growth studio crafting lightning-fast websites, clean brand kits, and conversion-first online stores—launched in days, not months.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#quote" class="btn btn-accent btn-lg">
+            Get a Free Sample Layout
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#work" class="btn btn-outline btn-lg">Explore Our Work</a>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <strong>5&ndash;7 Days</strong>
+            <span>Typical website turnaround</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Mobile-first &amp; SEO-ready</span>
+          </div>
+          <div class="stat">
+            <strong>Direct</strong>
+            <span>Founder-led execution</span>
+          </div>
+          <div class="stat">
+            <strong>Zero Fluff</strong>
+            <span>Clear upfront pricing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Marquee Strip (Continuous Smooth Scroll) -->
+    <div class="strip" aria-label="Core capabilities">
+      <div class="strip-marquee">
+        <div class="strip-track">
+          <span><b>✦</b> WEBSITE DESIGN</span>
+          <span><b>✦</b> E-COMMERCE &amp; UPI STORES</span>
+          <span><b>✦</b> BRAND IDENTITY</span>
+          <span><b>✦</b> REELS &amp; SOCIAL MEDIA</span>
+          <span><b>✦</b> SEO &amp; PAID ADS</span>
+          <span><b>✦</b> FULL-STACK WEB APPS</span>
+        </div>
+        <div class="strip-track" aria-hidden="true">
+          <span><b>✦</b> WEBSITE DESIGN</span>
+          <span><b>✦</b> E-COMMERCE &amp; UPI STORES</span>
+          <span><b>✦</b> BRAND IDENTITY</span>
+          <span><b>✦</b> REELS &amp; SOCIAL MEDIA</span>
+          <span><b>✦</b> SEO &amp; PAID ADS</span>
+          <span><b>✦</b> FULL-STACK WEB APPS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Driven Interactive Slideshow (Slides smoothly as you scroll!) -->
+    <section id="showcase" class="scroll-slideshow-section" aria-label="Scroll-driven studio showcase">
+      <div class="scroll-slideshow-sticky" id="scrollSlideshowSticky">
+        <div class="container scroll-slideshow-inner">
+          <div class="slideshow-topbar">
+            <div>
+              <span class="section-tag">Studio Showcase</span>
+              <h2 class="slideshow-heading">Scroll to explore how we build.</h2>
+            </div>
+
+            <div class="slideshow-controls">
+              <div class="slideshow-pills" id="slideshowPills" role="tablist" aria-label="Showcase slides">
+                <button type="button" class="slide-pill active" data-slide="0" role="tab" aria-selected="true">01 Websites</button>
+                <button type="button" class="slide-pill" data-slide="1" role="tab" aria-selected="false">02 E-Commerce</button>
+                <button type="button" class="slide-pill" data-slide="2" role="tab" aria-selected="false">03 Branding</button>
+                <button type="button" class="slide-pill" data-slide="3" role="tab" aria-selected="false">04 Full-Stack</button>
+              </div>
+              <div class="slideshow-arrows">
+                <button type="button" id="slidePrevBtn" class="slide-arrow-btn" aria-label="Previous slide">←</button>
+                <button type="button" id="slideNextBtn" class="slide-arrow-btn" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slideshow-progress-wrap" aria-hidden="true">
+            <div class="slideshow-progress-bar" id="slideshowProgressBar"></div>
+          </div>
+
+          <div class="scroll-stage-viewport" id="scrollStageViewport">
+            <div class="scroll-slides-track" id="scrollSlidesTrack">
+              <!-- Slide 1 -->
+              <article class="scroll-slide is-active" data-slide-index="0">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">01 / WEBSITES THAT CONVERT</span>
+                    <h3>Lightning-fast websites built to bring daily enquiries.</h3>
+                    <p>Whether you need a crisp 1-page launch site or a full company website, we design every section to earn instant trust and route visitors straight to WhatsApp or your lead form.</p>
+                    <div class="slide-chips">
+                      <span>5–7 Day Launch</span>
+                      <span>Mobile-First UI</span>
+                      <span>WhatsApp + Lead Forms</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="Multi-Page Business Website">Pick Website Service →</a>
+                      <span class="slide-scroll-hint">Scroll down for next slide ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-web">
+                    <div class="mock-browser">
+                      <div class="mock-bar"><span></span><span></span><span></span><small>yourbrand.in</small></div>
+                      <div class="mock-hero-box">
+                        <div class="mock-badge">LIVE IN 5 DAYS</div>
+                        <div class="mock-title-line"></div>
+                        <div class="mock-sub-line"></div>
+                        <div class="mock-metrics">
+                          <div><strong>99/100</strong><span>Speed Score</span></div>
+                          <div><strong>3.4x</strong><span>More Leads</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article class="scroll-slide" data-slide-index="1">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">02 / E-COMMERCE &amp; UPI STORES</span>
+                    <h3>Sell 24/7 with Direct UPI &amp; WhatsApp Checkout.</h3>
+                    <p>Turn Instagram DMs and local shoppers into smooth online orders—clean product grids, size/color pickers, shopping cart, and instant UPI or Razorpay checkout with zero monthly platform bloat.</p>
+                    <div class="slide-chips">
+                      <span>Direct UPI / Razorpay</span>
+                      <span>WhatsApp Order Cart</span>
+                      <span>Admin Order Panel</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="E-Commerce / UPI Store">Pick E-Commerce Service →</a>
+                      <span class="slide-scroll-hint">Keep scrolling ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-ecom">
+                    <div class="mock-store">
+                      <div class="mock-store-head">
+                        <strong>ShopLink &amp; Baskea Engine</strong>
+                        <span class="mock-pill-green">0% Commission</span>
+                      </div>
+                      <div class="mock-product-row">
+                        <div class="mock-prod">
+                          <div class="mock-prod-img p1"></div>
+                          <span>Best Seller</span>
+                          <b>₹1,299</b>
+                        </div>
+                        <div class="mock-prod">
+                          <div class="mock-prod-img p2"></div>
+                          <span>New Drop</span>
+                          <b>₹899</b>
+                        </div>
+                      </div>
+                      <div class="mock-upi-bar">⚡ Instant UPI &amp; WhatsApp Checkout Ready</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="scroll-slide" data-slide-index="2">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">03 / BRANDING &amp; MOTION REELS</span>
+                    <h3>Look like an established brand from Day 1.</h3>
+                    <p>Clean logos, typography &amp; color systems, Instagram launch posts, and sharp motion Reels crafted to make people stop scrolling and remember your business.</p>
+                    <div class="slide-chips">
+                      <span>Logo + Brand Kit</span>
+                      <span>Instagram Launch Grid</span>
+                      <span>1080p Motion Reels</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="Complete Brand Kit">Pick Branding Service →</a>
+                      <span class="slide-scroll-hint">Keep scrolling ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-brand">
+                    <div class="mock-brand-board">
+                      <div class="mock-swatches">
+                        <span style="background:#ff4d00;"></span>
+                        <span style="background:#0a0a0a;"></span>
+                        <span style="background:#10b981;"></span>
+                        <span style="background:#faf9f6;border:1px solid rgba(255,255,255,0.25);"></span>
+                      </div>
+                      <div class="mock-brand-type">
+                        <strong>Aa Bb</strong>
+                        <span>Clean Identity • Packaging • Reels</span>
+                      </div>
+                      <div class="mock-reel-badge">▶ 9:16 HD Reels &amp; Social Kit Included</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article class="scroll-slide" data-slide-index="3">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">04 / FULL-STACK APPS &amp; GROWTH</span>
+                    <h3>Cloud databases, Admin CRMs &amp; SEO built to scale.</h3>
+                    <p>Need user logins, a private admin dashboard to update products and track leads, or Google Maps &amp; Meta Ads growth? We ship complete full-stack systems you 100% own.</p>
+                    <div class="slide-chips">
+                      <span>Cloud DB &amp; Auth</span>
+                      <span>Private Admin CRM</span>
+                      <span>Local SEO &amp; Paid Ads</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#work" class="btn btn-accent btn-sm">Explore Live Portfolio →</a>
+                      <a href="#quote" class="btn btn-outline btn-sm service-pick-link-inline" data-pick-service="Custom Web App / Portal">Request Custom App</a>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-stack">
+                    <div class="mock-crm">
+                      <div class="mock-crm-top">
+                        <span>Live Cloud CRM</span>
+                        <span class="mock-live-dot">● Synced</span>
+                      </div>
+                      <div class="mock-crm-row"><span>New Lead • Aura Clinic</span><b>₹24,000</b></div>
+                      <div class="mock-crm-row"><span>Store Order • Verified UPI</span><b>Paid ✓</b></div>
+                      <div class="mock-crm-row"><span>Google Maps Rank</span><b>Top 3 ↑</b></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">What We Do</span>
+            <h2>Everything your brand needs to look sharp online.</h2>
+          </div>
+          <div class="section-head-right">
+            <p>Clean design, blazing speed, and crystal-clear messaging engineered to turn visitors into WhatsApp inquiries and paying customers.</p>
+            <a href="#quote" class="btn btn-accent btn-sm" style="margin-top:16px;">Pick Your Services &amp; Get a Quote →</a>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-num">01 / WEB DESIGN &amp; DEV</span>
+            <h3>Business &amp; Startup Websites</h3>
+            <p>Custom, high-converting landing pages, corporate websites, and interactive web applications built to load fast on every Indian &amp; global device.</p>
+            <div class="tags">
+              <span>Landing Pages</span><span>Company Sites</span><span>React / Full-Stack</span><span>WhatsApp Lead Forms</span>
+            </div>
+            <a href="#quote" class="service-pick-link" data-pick-service="Multi-Page Business Website">Pick Website Service →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02 / E-COMMERCE</span>
+            <h3>Online &amp; WhatsApp Stores</h3>
+            <p>Frictionless product catalogs, D2C storefronts, and direct UPI / Razorpay checkout experiences built to maximize mobile orders.</p>
+            <div class="tags">
+              <span>D2C Storefronts</span><span>Direct UPI</span><span>WhatsApp Checkout</span><span>Admin Dashboards</span>
+            </div>
+            <a href="#quote" class="service-pick-link" data-pick-service="E-Commerce / UPI Store">Pick E-Commerce Service →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03 / BRANDING &amp; CONTENT</span>
+            <h3>Logos, Brand Kits &amp; Reels</h3>
+            <p>Cohesive brand identities, Instagram launch visuals, and punchy motion Reels that make growing brands look established from Day 1.</p>
+            <div class="tags">
+              <span>Logo Design</span><span>Brand Guidelines</span><span>Instagram Kits</span><span>Motion Reels</span>
+            </div>
+            <a href="#quote" class="service-pick-link" data-pick-service="Complete Brand Kit">Pick Branding Service →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">04 / DIGITAL GROWTH</span>
+            <h3>SEO, Google Maps &amp; Paid Ads</h3>
+            <p>Local Google Maps top-3 optimization, technical on-page SEO, and ROI-focused Meta &amp; Google Ad campaigns that bring steady leads.</p>
+            <div class="tags">
+              <span>Local SEO</span><span>Meta Lead Ads</span><span>Google Ads</span><span>Conversion Tracking</span>
+            </div>
+            <a href="#quote" class="service-pick-link" data-pick-service="Local SEO &amp; Google Maps">Pick Growth Service →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section (Dynamically loaded from portfolio.js by Category Heads) -->
+    <section id="work" class="section portfolio-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Portfolio by Category</span>
+            <h2>Real projects built &amp; shipped live.</h2>
+          </div>
+          <p>Browse our work across individual industry heads—click any live project to experience it firsthand.</p>
+        </div>
+
+        <div class="filter-tabs" id="portfolioTabs" role="tablist" aria-label="Portfolio categories"></div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">How We Work</span>
+            <h2>From idea to live website in 4 clear steps.</h2>
+          </div>
+          <p>No endless meetings or confusing tech jargon—just fast execution and transparent milestones.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3>Free Discovery &amp; Preview</h3>
+            <p>Share your business goals on a quick 15-minute call or WhatsApp chat. We map the structure and share a clear layout direction first.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3>Design &amp; Build</h3>
+            <p>We craft your mobile-first website, connect forms, WhatsApp buttons, analytics, and speed optimizations in 4&ndash;7 days.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3>Review &amp; Polish</h3>
+            <p>Test your live preview link on your own phone. We refine copy, colors, and details until you’re 100% thrilled.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; Support</h3>
+            <p>We connect your custom domain with free SSL, hand over full ownership, and stay on hand with 30 days of post-launch support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Encouraging Quote Strip (Minimal QuiteGood Style) -->
+    <section class="section quote-motivation-section" aria-label="Friendly quote invitation">
+      <div class="container">
+        <div class="motivation-simple">
+          <span class="section-tag">Not Sure Where to Start?</span>
+          <h2 class="motivation-simple-quote">“Good ideas deserve a clean start—let’s make yours look its best.”</h2>
+          <p class="motivation-simple-sub">
+            Share even a rough idea of what you need. We’ll reply with honest advice and a clear quote—no pressure, no sales pitch.
+          </p>
+          <div class="motivation-simple-actions">
+            <a href="#quote" class="btn btn-dark btn-lg">Get a Free Quote →</a>
+            <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20an%20idea%20and%20get%20a%20quote." target="_blank" rel="noopener noreferrer" class="motivation-simple-link">or chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Service Options & Custom Quote Enquiry (QuiteGood Style — No Fixed Prices!) -->
+    <section id="quote" class="section quote-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Build Your Scope</span>
+            <h2>Pick the services you need &amp; get a custom quote.</h2>
+          </div>
+          <p>Every business is different—select the exact services you want below and we’ll send a tailored plan &amp; competitive quote within 24 hours.</p>
+        </div>
+
+        <div class="quote-builder-grid">
+          <!-- Left: Interactive Service Options by Category -->
+          <div class="service-selector-panel">
+            <div class="selector-group">
+              <div class="selector-group-title">01 / Website &amp; Tech</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip active" data-service="Landing Page / 1-Page Site">Landing Page</button>
+                <button type="button" class="svc-chip" data-service="Multi-Page Business Website">Business Website</button>
+                <button type="button" class="svc-chip" data-service="E-Commerce / UPI Store">E-Commerce Store</button>
+                <button type="button" class="svc-chip" data-service="Custom Web App / Portal">Custom Web App</button>
+                <button type="button" class="svc-chip" data-service="Website Redesign">Website Redesign</button>
+              </div>
+            </div>
+
+            <div class="selector-group">
+              <div class="selector-group-title">02 / Branding &amp; Creative</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Logo Design">Logo Design</button>
+                <button type="button" class="svc-chip" data-service="Complete Brand Kit">Complete Brand Kit</button>
+                <button type="button" class="svc-chip" data-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</button>
+                <button type="button" class="svc-chip" data-service="Company Profile / Pitch Deck">Company Profile</button>
+                <button type="button" class="svc-chip" data-service="Packaging / Label Design">Packaging Design</button>
+              </div>
+            </div>
+
+            <div class="selector-group">
+              <div class="selector-group-title">03 / Digital Marketing &amp; Growth</div>
+              <div class="service-chips">
+                <button type="button" class="svc-chip" data-service="Local SEO &amp; Google Maps">Local SEO / Google Maps</button>
+                <button type="button" class="svc-chip" data-service="On-Page &amp; Technical SEO">SEO Optimization</button>
+                <button type="button" class="svc-chip" data-service="Meta (Instagram/FB) Ads">Meta / Instagram Ads</button>
+                <button type="button" class="svc-chip" data-service="Google Search Ads">Google Ads</button>
+                <button type="button" class="svc-chip" data-service="Social Media Management">Social Media Growth</button>
+              </div>
+            </div>
+
+            <div class="selected-summary">
+              <span class="selected-label">Selected Services (<strong id="selectedCount">1</strong>):</span>
+              <div id="selectedServicesText" class="selected-text">Landing Page / 1-Page Site</div>
+            </div>
+
+            <div class="quote-direct-wa">
+              <p>Prefer chatting directly right now?</p>
+              <a id="directWaBtn" href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20a%20custom%20quote%20for%20my%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Chat Directly on WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Enquiry Form -->
+          <div class="quote-form-card">
+            <form id="contactForm" class="cta-form">
+              <h3>Request Custom Quote</h3>
+              <p class="form-sub">Below-market agency pricing. Free sample layout before you commit.</p>
+
+              <div class="field">
+                <label for="clientName">Your Name *</label>
+                <input type="text" id="clientName" required placeholder="e.g., Rohan Mehta" />
+              </div>
+
+              <div class="field">
+                <label for="businessName">Business / Brand Name *</label>
+                <input type="text" id="businessName" required placeholder="e.g., Aura Dental Clinic" />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="clientPhone">WhatsApp / Phone *</label>
+                  <input type="tel" id="clientPhone" required placeholder="+91 98765 43210" />
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email (Optional)</label>
+                  <input type="email" id="clientEmail" placeholder="you@company.com" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="budgetRange">Estimated Budget (Optional)</label>
+                <select id="budgetRange">
+                  <option value="Not sure yet — suggest best price">Not sure yet — suggest best price</option>
+                  <option value="Under ₹10,000">Under ₹10,000</option>
+                  <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</option>
+                  <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                  <option value="₹50,000+ / International ($500+)">₹50,000+ / International ($500+)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="projectNotes">Tell Us About Your Project (Optional)</label>
+                <textarea id="projectNotes" rows="3" placeholder="Share your goals, timeline, or reference website link..."></textarea>
+              </div>
+
+              <button type="submit" id="submitLeadBtn" class="btn btn-accent btn-full">
+                Get My Custom Quote →
+              </button>
+            </form>
+
+            <div id="contactSuccess" class="contact-success hidden">
+              <div class="success-badge">✓</div>
+              <h3>Enquiry Received!</h3>
+              <p>Thanks <strong id="thanksName">there</strong>! We’ve received your custom quote request for <strong id="thanksBiz">your brand</strong>.</p>
+              <a id="afterSubmitWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-full">
+                Fast-Track Quote on WhatsApp →
+              </a>
+              <button type="button" id="resetLeadForm" class="btn-link">Send another enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <span class="section-tag">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is pricing decided for my project?</summary>
+            <p>We keep our rates well below typical agency averages and tailor every quote to your exact selected services—no paying for bloated features you don’t need.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments work?</summary>
+            <p>Simple and safe: 50% advance to kick off design &amp; development, and the remaining 50% only after you review and approve your live website preview.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I own my domain and website completely?</summary>
+            <p>100% yes. Your domain, code, and accounts stay in your name—we never lock you into hidden monthly agency fees.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with international (US / UK / Canada) clients too?</summary>
+            <p>Absolutely. We work remotely across IST, GMT, and EST time zones with fast async updates and competitive international pricing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <!-- Pre-Footer Bold Callout (QuiteGood Agency Style) -->
+      <div class="prefooter-cta">
+        <div>
+          <span class="section-tag">Start Today</span>
+          <h2>Ready to upgrade your brand &amp; website?</h2>
+          <p>Talk directly with our founder—fast replies, clear timelines, and honest below-market agency quotes.</p>
+        </div>
+        <div class="prefooter-actions">
+          <a href="#quote" class="btn btn-accent btn-lg">Pick Your Services →</a>
+          <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp +91 87448 82317</a>
+        </div>
+      </div>
+
+      <!-- Rich 4-Column Agency Footer -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="brand" style="margin-bottom:14px;">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-name">CleanlyBuilt</span>
+          </a>
+          <p class="footer-about">
+            A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.
+          </p>
+          <div class="footer-socials">
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
+            <a href="https://instagram.com/shoplink.stores" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Landing Page / 1-Page Site">Landing Pages</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Multi-Page Business Website">Business Websites</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="E-Commerce / UPI Store">E-Commerce &amp; UPI Stores</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Complete Brand Kit">Branding &amp; Logo Kits</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</a></li>
+            <li><a href="#quote" class="service-pick-link-inline" data-pick-service="Local SEO &amp; Google Maps">SEO &amp; Paid Ads</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#services">What We Do</a></li>
+            <li><a href="#work">Live Portfolio</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#quote">Get a Custom Quote</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy" id="openPrivacyModal">Privacy Policy</a></li>
+            <li><a href="#terms" id="openTermsModal">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <strong>India Studio</strong>
+              <span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span>
+            </li>
+            <li>
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+918744882317">+91 87448 82317</a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:sharmaage11@gmail.com">sharmaage11@gmail.com</a>
+            </li>
+            <li>
+              <strong>Working Hours</strong>
+              <span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 CleanlyBuilt Studio • All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#privacy" id="openPrivacyModalBottom" class="footer-admin">Privacy Policy</a>
+          <a href="#terms" id="openTermsModalBottom" class="footer-admin">Terms</a>
+          <a href="admin.html" class="footer-admin">Admin Portal</a>
+          <a href="#leads" id="openLeadsBtn" class="footer-admin">Local Leads (<span id="inquiriesCount">0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy & Terms Modal (DPDP-Friendly) -->
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card svc-info-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">CleanlyBuilt Legal</span>
+          <h3 id="legalModalTitle">Privacy Policy</h3>
+        </div>
+        <button type="button" id="closeLegalModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="legalOkBtn" class="btn btn-dark btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Explainer Popup (shown when selecting a Website & Tech option) -->
+  <div id="serviceInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+    <div class="modal-card svc-info-card">
+      <div class="modal-head">
+        <div>
+          <span class="svc-modal-tag">Website &amp; Tech Guide</span>
+          <h3 id="svcModalTitle">Service Details</h3>
+        </div>
+        <button type="button" id="closeSvcInfoModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <p id="svcModalMeaning" class="svc-modal-meaning"></p>
+      <div class="svc-modal-box">
+        <strong>Best for:</strong>
+        <p id="svcModalBestFor"></p>
+      </div>
+      <div class="svc-modal-box">
+        <strong>What you get:</strong>
+        <ul id="svcModalIncludes" class="svc-modal-list"></ul>
+      </div>
+      <div class="svc-modal-footer">
+        <span id="svcModalTimeline" class="svc-modal-time"></span>
+        <button type="button" id="svcModalOkBtn" class="btn btn-accent btn-sm">Got it ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Website Quick-Preview Modal (works great on mobile + desktop!) -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-card live-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="previewModalTitle">Live Website Preview</h3>
+          <p id="previewModalUrl" style="word-break:break-all;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="previewModalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Open Full Site ↗</a>
+          <button type="button" id="closePreviewModal" class="close-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <iframe id="previewModalIframe" class="live-modal-frame" title="Live project preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Founder Local Inquiries Modal -->
+  <div id="leadsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Saved Inquiries (This Browser)</h3>
+          <p>Paste your CleanlyBuilt Formspree URL in <code>app.js</code> to receive all visitor leads by email.</p>
+        </div>
+        <button type="button" id="closeLeadsModal" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="leadsTableWrap" class="leads-table-wrap"></div>
+      <div class="modal-actions">
+        <button type="button" id="exportCsvBtn" class="btn btn-accent btn-sm">Download CSV</button>
+        <button type="button" id="clearLeadsBtn" class="btn btn-outline btn-sm">Clear Local Test Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="portfolio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
