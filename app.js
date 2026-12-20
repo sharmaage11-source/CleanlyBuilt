@@ -403,12 +403,18 @@ function renderPortfolioCards() {
   }
   syncPreviewScales();
 
-  // Auto-load real live website previews as soon as user scrolls near Portfolio!
+  // Gently load live website previews once near viewport (deferred slightly so scrolling stays 60fps!)
   const loadCardFrame = (card) => {
     syncPreviewScales();
     const iframe = card.querySelector("iframe[data-src]");
     if (iframe && !iframe.getAttribute("src")) {
-      iframe.setAttribute("src", iframe.dataset.src);
+      iframe.addEventListener("load", () => iframe.classList.add("is-loaded"), { once: true });
+      const startLoad = () => iframe.setAttribute("src", iframe.dataset.src);
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(startLoad, { timeout: 600 });
+      } else {
+        setTimeout(startLoad, 220);
+      }
     }
   };
 
@@ -420,13 +426,13 @@ function renderPortfolioCards() {
           obs.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "320px 0px" });
+    }, { rootMargin: "120px 0px" });
     portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => frameObserver.observe(card));
   } else {
     portfolioGrid.querySelectorAll(".work-card.has-preview").forEach(loadCardFrame);
   }
 
-  // Option 3: Smooth 3D Card Tilt + Cursor Spotlight (Desktop Pointer Only, GPU-Accelerated)
+  // Option 3: Smooth 3D Card Tilt + Cursor Spotlight (Only active on hover, zero scroll overhead!)
   const canHoverTilt =
     window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -440,13 +446,13 @@ function renderPortfolioCards() {
 
       const applyTilt = () => {
         tiltRaf = false;
-        const rotY = (latestX - 0.5) * 10;
-        const rotX = (0.5 - latestY) * 8;
+        const rotY = (latestX - 0.5) * 9;
+        const rotX = (0.5 - latestY) * 7;
         card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
         if (glow) {
           const isDark = document.documentElement.getAttribute("data-theme") === "dark";
           const glowColor = isDark ? "rgba(16, 185, 129, 0.16)" : "rgba(255, 77, 0, 0.14)";
-          glow.style.background = `radial-gradient(300px circle at ${(latestX * 100).toFixed(1)}% ${(latestY * 100).toFixed(1)}%, ${glowColor}, transparent 65%)`;
+          glow.style.background = `radial-gradient(280px circle at ${(latestX * 100).toFixed(1)}% ${(latestY * 100).toFixed(1)}%, ${glowColor}, transparent 65%)`;
         }
       };
 
@@ -461,7 +467,7 @@ function renderPortfolioCards() {
       });
 
       card.addEventListener("pointerleave", () => {
-        card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0)";
+        card.style.transform = "";
       });
     });
   }
@@ -954,17 +960,16 @@ function initScrollReveal() {
   }
 
   const revealObserver = new IntersectionObserver(
-    (entries) => {
+    (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-revealed");
-        } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
-          // Reset smoothly only when scrolled back above viewport so re-scrolling replays the slide!
-          entry.target.classList.remove("is-revealed");
+          // Reveal once cleanly (like QuiteGood AOS) so scrolling back/forth stays butter-smooth!
+          obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
   );
 
   const registerReveal = (el, delayMs = 0, variant = "") => {

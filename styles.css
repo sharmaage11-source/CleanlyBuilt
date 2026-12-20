@@ -1249,7 +1249,6 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 26px;
-  perspective: 1100px;
 }
 .work-card {
   border: 1.5px solid var(--border);
@@ -1261,9 +1260,7 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   gap: 16px;
   position: relative;
-  transform-style: preserve-3d;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease;
-  will-change: transform;
 }
 .work-card:hover {
   border-color: var(--accent);
@@ -1340,17 +1337,23 @@ a { color: inherit; text-decoration: none; }
   height: 270px;
   overflow: hidden;
   background: #fafaf9;
+  contain: strict;
 }
 .work-preview-iframe {
   width: 1280px;
-  height: 1900px;
+  height: 1100px;
   border: 0;
   transform-origin: top left;
   transform: scale(var(--preview-scale, 0.4));
   pointer-events: none;
   background: #ffffff;
-  animation: previewAutoScroll 14s ease-in-out infinite alternate;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: previewAutoScroll 12s ease-in-out infinite alternate;
   animation-play-state: paused;
+}
+.work-preview-iframe.is-loaded {
+  opacity: 1;
 }
 .work-card.has-preview:hover .work-preview-iframe,
 .work-card.has-preview:focus-within .work-preview-iframe {
@@ -1358,7 +1361,7 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes previewAutoScroll {
   0%, 10% { transform: scale(var(--preview-scale, 0.4)) translateY(0px); }
-  90%, 100% { transform: scale(var(--preview-scale, 0.4)) translateY(-700px); }
+  90%, 100% { transform: scale(var(--preview-scale, 0.4)) translateY(-340px); }
 }
 .work-frame-overlay {
   position: absolute;
