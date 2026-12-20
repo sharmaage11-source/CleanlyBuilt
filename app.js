@@ -689,7 +689,7 @@ const LEGAL_CONTENT = {
       <p><strong>Effective Date:</strong> December 2026 &bull; CleanlyBuilt Studio (New Delhi, India)</p>
       <p><strong>1. Information We Collect:</strong> When you submit a project enquiry on CleanlyBuilt, we collect only the details you provide—such as your name, business name, WhatsApp/phone number, optional email, selected services, and project notes.</p>
       <p><strong>2. How We Use Your Data:</strong> We use your details strictly to respond to your project enquiry, share custom quotes/sample previews, and communicate regarding active projects. We <strong>never sell, rent, or trade</strong> your contact data to third parties.</p>
-      <p><strong>3. Data Protection &amp; Your Rights (India DPDP):</strong> Your enquiry data is stored securely with access restricted to the CleanlyBuilt founder team. You may request access, correction, or complete deletion of your enquiry details at any time by emailing <strong>sharmaage11@gmail.com</strong> or messaging <strong>+91 87448 82317</strong>.</p>
+      <p><strong>3. Data Protection &amp; Your Rights (India DPDP):</strong> Your enquiry data is stored securely with access restricted to the CleanlyBuilt founder team. You may request access, correction, or complete deletion of your enquiry details at any time by emailing <strong>cleanlybuilt.studio@gmail.com</strong> or messaging <strong>+91 87448 82317</strong>.</p>
     `
   },
   terms: {
