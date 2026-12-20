@@ -90,6 +90,182 @@
       </div>
     </div>
 
+    <!-- Scroll-Driven Interactive Slideshow (Slides smoothly as you scroll!) -->
+    <section id="showcase" class="scroll-slideshow-section" aria-label="Scroll-driven studio showcase">
+      <div class="scroll-slideshow-sticky" id="scrollSlideshowSticky">
+        <div class="container scroll-slideshow-inner">
+          <div class="slideshow-topbar">
+            <div>
+              <span class="section-tag">Studio Showcase</span>
+              <h2 class="slideshow-heading">Scroll to explore how we build.</h2>
+            </div>
+
+            <div class="slideshow-controls">
+              <div class="slideshow-pills" id="slideshowPills" role="tablist" aria-label="Showcase slides">
+                <button type="button" class="slide-pill active" data-slide="0" role="tab" aria-selected="true">01 Websites</button>
+                <button type="button" class="slide-pill" data-slide="1" role="tab" aria-selected="false">02 E-Commerce</button>
+                <button type="button" class="slide-pill" data-slide="2" role="tab" aria-selected="false">03 Branding</button>
+                <button type="button" class="slide-pill" data-slide="3" role="tab" aria-selected="false">04 Full-Stack</button>
+              </div>
+              <div class="slideshow-arrows">
+                <button type="button" id="slidePrevBtn" class="slide-arrow-btn" aria-label="Previous slide">←</button>
+                <button type="button" id="slideNextBtn" class="slide-arrow-btn" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slideshow-progress-wrap" aria-hidden="true">
+            <div class="slideshow-progress-bar" id="slideshowProgressBar"></div>
+          </div>
+
+          <div class="scroll-stage-viewport" id="scrollStageViewport">
+            <div class="scroll-slides-track" id="scrollSlidesTrack">
+              <!-- Slide 1 -->
+              <article class="scroll-slide is-active" data-slide-index="0">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">01 / WEBSITES THAT CONVERT</span>
+                    <h3>Lightning-fast websites built to bring daily enquiries.</h3>
+                    <p>Whether you need a crisp 1-page launch site or a full company website, we design every section to earn instant trust and route visitors straight to WhatsApp or your lead form.</p>
+                    <div class="slide-chips">
+                      <span>5–7 Day Launch</span>
+                      <span>Mobile-First UI</span>
+                      <span>WhatsApp + Lead Forms</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="Multi-Page Business Website">Pick Website Service →</a>
+                      <span class="slide-scroll-hint">Scroll down for next slide ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-web">
+                    <div class="mock-browser">
+                      <div class="mock-bar"><span></span><span></span><span></span><small>yourbrand.in</small></div>
+                      <div class="mock-hero-box">
+                        <div class="mock-badge">LIVE IN 5 DAYS</div>
+                        <div class="mock-title-line"></div>
+                        <div class="mock-sub-line"></div>
+                        <div class="mock-metrics">
+                          <div><strong>99/100</strong><span>Speed Score</span></div>
+                          <div><strong>3.4x</strong><span>More Leads</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article class="scroll-slide" data-slide-index="1">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">02 / E-COMMERCE &amp; UPI STORES</span>
+                    <h3>Sell 24/7 with Direct UPI &amp; WhatsApp Checkout.</h3>
+                    <p>Turn Instagram DMs and local shoppers into smooth online orders—clean product grids, size/color pickers, shopping cart, and instant UPI or Razorpay checkout with zero monthly platform bloat.</p>
+                    <div class="slide-chips">
+                      <span>Direct UPI / Razorpay</span>
+                      <span>WhatsApp Order Cart</span>
+                      <span>Admin Order Panel</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="E-Commerce / UPI Store">Pick E-Commerce Service →</a>
+                      <span class="slide-scroll-hint">Keep scrolling ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-ecom">
+                    <div class="mock-store">
+                      <div class="mock-store-head">
+                        <strong>ShopLink &amp; Baskea Engine</strong>
+                        <span class="mock-pill-green">0% Commission</span>
+                      </div>
+                      <div class="mock-product-row">
+                        <div class="mock-prod">
+                          <div class="mock-prod-img p1"></div>
+                          <span>Best Seller</span>
+                          <b>₹1,299</b>
+                        </div>
+                        <div class="mock-prod">
+                          <div class="mock-prod-img p2"></div>
+                          <span>New Drop</span>
+                          <b>₹899</b>
+                        </div>
+                      </div>
+                      <div class="mock-upi-bar">⚡ Instant UPI &amp; WhatsApp Checkout Ready</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="scroll-slide" data-slide-index="2">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">03 / BRANDING &amp; MOTION REELS</span>
+                    <h3>Look like an established brand from Day 1.</h3>
+                    <p>Clean logos, typography &amp; color systems, Instagram launch posts, and sharp motion Reels crafted to make people stop scrolling and remember your business.</p>
+                    <div class="slide-chips">
+                      <span>Logo + Brand Kit</span>
+                      <span>Instagram Launch Grid</span>
+                      <span>1080p Motion Reels</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#quote" class="btn btn-accent btn-sm service-pick-link-inline" data-pick-service="Complete Brand Kit">Pick Branding Service →</a>
+                      <span class="slide-scroll-hint">Keep scrolling ↓</span>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-brand">
+                    <div class="mock-brand-board">
+                      <div class="mock-swatches">
+                        <span style="background:#ff4d00;"></span>
+                        <span style="background:#0a0a0a;"></span>
+                        <span style="background:#10b981;"></span>
+                        <span style="background:#faf9f6;border:1px solid rgba(255,255,255,0.25);"></span>
+                      </div>
+                      <div class="mock-brand-type">
+                        <strong>Aa Bb</strong>
+                        <span>Clean Identity • Packaging • Reels</span>
+                      </div>
+                      <div class="mock-reel-badge">▶ 9:16 HD Reels &amp; Social Kit Included</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article class="scroll-slide" data-slide-index="3">
+                <div class="slide-card">
+                  <div class="slide-copy">
+                    <span class="slide-kicker">04 / FULL-STACK APPS &amp; GROWTH</span>
+                    <h3>Cloud databases, Admin CRMs &amp; SEO built to scale.</h3>
+                    <p>Need user logins, a private admin dashboard to update products and track leads, or Google Maps &amp; Meta Ads growth? We ship complete full-stack systems you 100% own.</p>
+                    <div class="slide-chips">
+                      <span>Cloud DB &amp; Auth</span>
+                      <span>Private Admin CRM</span>
+                      <span>Local SEO &amp; Paid Ads</span>
+                    </div>
+                    <div class="slide-cta-row">
+                      <a href="#work" class="btn btn-accent btn-sm">Explore Live Portfolio →</a>
+                      <a href="#quote" class="btn btn-outline btn-sm service-pick-link-inline" data-pick-service="Custom Web App / Portal">Request Custom App</a>
+                    </div>
+                  </div>
+                  <div class="slide-visual visual-stack">
+                    <div class="mock-crm">
+                      <div class="mock-crm-top">
+                        <span>Live Cloud CRM</span>
+                        <span class="mock-live-dot">● Synced</span>
+                      </div>
+                      <div class="mock-crm-row"><span>New Lead • Aura Clinic</span><b>₹24,000</b></div>
+                      <div class="mock-crm-row"><span>Store Order • Verified UPI</span><b>Paid ✓</b></div>
+                      <div class="mock-crm-row"><span>Google Maps Rank</span><b>Top 3 ↑</b></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Services -->
     <section id="services" class="section">
       <div class="container">

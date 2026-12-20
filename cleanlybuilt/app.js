@@ -40,6 +40,103 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =========================================================
+// 1B. Scroll-Driven Showcase Slideshow (Desktop Sticky Scroll + Mobile Snap)
+// =========================================================
+const showcaseSection = document.getElementById("showcase");
+const showcaseSticky = document.getElementById("scrollSlideshowSticky");
+const stageViewport = document.getElementById("scrollStageViewport");
+const slidesTrack = document.getElementById("scrollSlidesTrack");
+const slideEls = Array.from(document.querySelectorAll(".scroll-slide"));
+const slidePills = Array.from(document.querySelectorAll(".slide-pill"));
+const progressBar = document.getElementById("slideshowProgressBar");
+const slidePrevBtn = document.getElementById("slidePrevBtn");
+const slideNextBtn = document.getElementById("slideNextBtn");
+
+if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEls.length) {
+  const slideCount = slideEls.length;
+  let currentSlideIdx = 0;
+  let scrollTicking = false;
+
+  const isDesktopScrollMode = () => window.innerWidth > 960;
+
+  function setSlideUi(idx, progress) {
+    currentSlideIdx = Math.max(0, Math.min(slideCount - 1, idx));
+    slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentSlideIdx));
+    slidePills.forEach((pill, i) => {
+      const active = i === currentSlideIdx;
+      pill.classList.toggle("active", active);
+      pill.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (progressBar) {
+      const minPct = 100 / slideCount;
+      const pct = minPct + progress * (100 - minPct);
+      progressBar.style.width = `${Math.max(minPct, Math.min(100, pct)).toFixed(2)}%`;
+    }
+  }
+
+  function updateSlideshowFromScroll() {
+    scrollTicking = false;
+    if (!isDesktopScrollMode()) {
+      slidesTrack.style.transform = "none";
+      return;
+    }
+    const rect = showcaseSection.getBoundingClientRect();
+    const stickyTop = 75;
+    const totalScrollable = Math.max(1, showcaseSection.offsetHeight - showcaseSticky.offsetHeight);
+    const scrolled = stickyTop - rect.top;
+    const progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
+
+    const maxShiftPx = (slideCount - 1) * stageViewport.clientWidth;
+    const shiftPx = progress * maxShiftPx;
+    slidesTrack.style.transform = `translate3d(-${shiftPx.toFixed(1)}px, 0, 0)`;
+
+    const activeIdx = Math.round(progress * (slideCount - 1));
+    setSlideUi(activeIdx, progress);
+  }
+
+  function requestScrollUpdate() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateSlideshowFromScroll);
+    }
+  }
+
+  function goToSlide(targetIdx) {
+    const idx = Math.max(0, Math.min(slideCount - 1, targetIdx));
+    if (isDesktopScrollMode()) {
+      const stickyTop = 75;
+      const sectionTop = window.scrollY + showcaseSection.getBoundingClientRect().top;
+      const totalScrollable = Math.max(1, showcaseSection.offsetHeight - showcaseSticky.offsetHeight);
+      const targetY = sectionTop - stickyTop + (idx / (slideCount - 1)) * totalScrollable;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    } else {
+      stageViewport.scrollTo({ left: idx * stageViewport.clientWidth, behavior: "smooth" });
+      setSlideUi(idx, idx / (slideCount - 1));
+    }
+  }
+
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+
+  // Sync mobile horizontal swipe back to pills & progress bar
+  stageViewport.addEventListener("scroll", () => {
+    if (isDesktopScrollMode()) return;
+    const maxScroll = Math.max(1, stageViewport.scrollWidth - stageViewport.clientWidth);
+    const progress = Math.max(0, Math.min(1, stageViewport.scrollLeft / maxScroll));
+    const idx = Math.round(progress * (slideCount - 1));
+    setSlideUi(idx, progress);
+  }, { passive: true });
+
+  slidePills.forEach((pill) => {
+    pill.addEventListener("click", () => goToSlide(Number(pill.dataset.slide || 0)));
+  });
+  if (slidePrevBtn) slidePrevBtn.addEventListener("click", () => goToSlide(currentSlideIdx - 1));
+  if (slideNextBtn) slideNextBtn.addEventListener("click", () => goToSlide(currentSlideIdx + 1));
+
+  updateSlideshowFromScroll();
+}
+
+// =========================================================
 // 2. Portfolio Rendering (Live Supabase DB + Static Fallback)
 // =========================================================
 const portfolioTabs = document.getElementById("portfolioTabs");
