@@ -17,6 +17,72 @@ const supabaseClient =
     : null;
 
 // =========================================================
+// 0. Opening Slideshow Curtain (Logo -> Tagline -> Capabilities -> Reveal)
+// =========================================================
+const introSplash = document.getElementById("introSplash");
+const skipIntroBtn = document.getElementById("skipIntroBtn");
+const introProgressFill = document.getElementById("introProgressFill");
+const introSlides = Array.from(document.querySelectorAll("[data-intro-slide]"));
+const introDots = Array.from(document.querySelectorAll(".intro-dot"));
+
+if (introSplash && introSlides.length) {
+  let introDone = false;
+  const timers = [];
+
+  const finishIntro = () => {
+    if (introDone) return;
+    introDone = true;
+    timers.forEach((id) => clearTimeout(id));
+    document.body.classList.remove("intro-lock");
+    introSplash.classList.add("is-exiting");
+    setTimeout(() => {
+      introSplash.classList.add("is-gone");
+    }, 680);
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    introSplash.classList.add("is-gone");
+  } else {
+    document.body.classList.add("intro-lock");
+
+    const showIntroSlide = (index) => {
+      introSlides.forEach((slide, i) => {
+        slide.classList.toggle("is-visible", i === index);
+        slide.classList.toggle("is-leaving", i < index);
+      });
+      introDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    };
+
+    // Start smooth progress bar on next frame
+    requestAnimationFrame(() => {
+      if (introProgressFill) introProgressFill.classList.add("is-running");
+    });
+
+    // Slide 0 (Logo): 0ms -> 1250ms
+    // Slide 1 (Tagline): 1250ms -> 2550ms
+    // Slide 2 (Capabilities): 2550ms -> 3750ms -> Lift curtain!
+    timers.push(setTimeout(() => showIntroSlide(1), 1250));
+    timers.push(setTimeout(() => showIntroSlide(2), 2550));
+    timers.push(setTimeout(finishIntro, 3750));
+
+    if (skipIntroBtn) {
+      skipIntroBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        finishIntro();
+      });
+    }
+    introSplash.addEventListener("click", finishIntro);
+    document.addEventListener("keydown", (e) => {
+      if (!introDone && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+        finishIntro();
+      }
+    });
+  }
+}
+
+// =========================================================
 // 1. Light / Dark Theme Toggle (Default: Light)
 // =========================================================
 const THEME_KEY = "cleanlybuilt_theme_v1";
