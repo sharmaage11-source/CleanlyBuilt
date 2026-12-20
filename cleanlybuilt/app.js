@@ -40,38 +40,6 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =========================================================
-// 1A. Subtle Ambient Background Mouse & Scroll Parallax
-// =========================================================
-const ambientOrbs = document.getElementById("ambientOrbs");
-if (ambientOrbs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let pointerX = 0;
-  let pointerY = 0;
-  let orbRaf = false;
-
-  const paintAmbient = () => {
-    orbRaf = false;
-    const scrollShift = Math.min(48, (window.scrollY || 0) * 0.025);
-    ambientOrbs.style.transform = `translate3d(${pointerX.toFixed(1)}px, ${(pointerY - scrollShift).toFixed(1)}px, 0)`;
-  };
-
-  window.addEventListener("pointermove", (e) => {
-    pointerX = ((e.clientX / window.innerWidth) - 0.5) * -28;
-    pointerY = ((e.clientY / window.innerHeight) - 0.5) * -22;
-    if (!orbRaf) {
-      orbRaf = true;
-      window.requestAnimationFrame(paintAmbient);
-    }
-  }, { passive: true });
-
-  window.addEventListener("scroll", () => {
-    if (!orbRaf) {
-      orbRaf = true;
-      window.requestAnimationFrame(paintAmbient);
-    }
-  }, { passive: true });
-}
-
-// =========================================================
 // 1B. Scroll-Driven Showcase Slideshow (Desktop Sticky Scroll + Mobile Snap)
 // =========================================================
 const showcaseSection = document.getElementById("showcase");
@@ -86,23 +54,34 @@ const slideNextBtn = document.getElementById("slideNextBtn");
 
 if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEls.length) {
   const slideCount = slideEls.length;
-  let currentSlideIdx = 0;
+  let currentSlideIdx = -1;
   let scrollTicking = false;
+  let metrics = { sectionTop: 0, totalScrollable: 1, viewportWidth: 1 };
 
   const isDesktopScrollMode = () => window.innerWidth > 960;
 
+  function measureShowcase() {
+    const rect = showcaseSection.getBoundingClientRect();
+    metrics.sectionTop = (window.scrollY || window.pageYOffset || 0) + rect.top;
+    metrics.totalScrollable = Math.max(1, showcaseSection.offsetHeight - showcaseSticky.offsetHeight);
+    metrics.viewportWidth = Math.max(1, stageViewport.clientWidth);
+  }
+
   function setSlideUi(idx, progress) {
-    currentSlideIdx = Math.max(0, Math.min(slideCount - 1, idx));
-    slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentSlideIdx));
-    slidePills.forEach((pill, i) => {
-      const active = i === currentSlideIdx;
-      pill.classList.toggle("active", active);
-      pill.setAttribute("aria-selected", active ? "true" : "false");
-    });
+    const clampedIdx = Math.max(0, Math.min(slideCount - 1, idx));
+    if (clampedIdx !== currentSlideIdx) {
+      currentSlideIdx = clampedIdx;
+      slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentSlideIdx));
+      slidePills.forEach((pill, i) => {
+        const active = i === currentSlideIdx;
+        pill.classList.toggle("active", active);
+        pill.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
     if (progressBar) {
-      const minPct = 100 / slideCount;
-      const pct = minPct + progress * (100 - minPct);
-      progressBar.style.width = `${Math.max(minPct, Math.min(100, pct)).toFixed(2)}%`;
+      const minScale = 1 / slideCount;
+      const scale = minScale + progress * (1 - minScale);
+      progressBar.style.transform = `scaleX(${Math.max(minScale, Math.min(1, scale)).toFixed(4)})`;
     }
   }
 
@@ -112,14 +91,12 @@ if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEl
       slidesTrack.style.transform = "none";
       return;
     }
-    const rect = showcaseSection.getBoundingClientRect();
     const stickyTop = 75;
-    const totalScrollable = Math.max(1, showcaseSection.offsetHeight - showcaseSticky.offsetHeight);
-    const scrolled = stickyTop - rect.top;
-    const progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const scrolled = scrollY - (metrics.sectionTop - stickyTop);
+    const progress = Math.max(0, Math.min(1, scrolled / metrics.totalScrollable));
 
-    const maxShiftPx = (slideCount - 1) * stageViewport.clientWidth;
-    const shiftPx = progress * maxShiftPx;
+    const shiftPx = progress * (slideCount - 1) * metrics.viewportWidth;
     slidesTrack.style.transform = `translate3d(-${shiftPx.toFixed(1)}px, 0, 0)`;
 
     const activeIdx = Math.round(progress * (slideCount - 1));
@@ -136,10 +113,9 @@ if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEl
   function goToSlide(targetIdx) {
     const idx = Math.max(0, Math.min(slideCount - 1, targetIdx));
     if (isDesktopScrollMode()) {
+      measureShowcase();
       const stickyTop = 75;
-      const sectionTop = window.scrollY + showcaseSection.getBoundingClientRect().top;
-      const totalScrollable = Math.max(1, showcaseSection.offsetHeight - showcaseSticky.offsetHeight);
-      const targetY = sectionTop - stickyTop + (idx / (slideCount - 1)) * totalScrollable;
+      const targetY = metrics.sectionTop - stickyTop + (idx / (slideCount - 1)) * metrics.totalScrollable;
       window.scrollTo({ top: targetY, behavior: "smooth" });
     } else {
       stageViewport.scrollTo({ left: idx * stageViewport.clientWidth, behavior: "smooth" });
@@ -148,7 +124,14 @@ if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEl
   }
 
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", () => {
+    measureShowcase();
+    requestScrollUpdate();
+  }, { passive: true });
+  window.addEventListener("load", () => {
+    measureShowcase();
+    updateSlideshowFromScroll();
+  });
 
   // Sync mobile horizontal swipe back to pills & progress bar
   stageViewport.addEventListener("scroll", () => {
@@ -165,6 +148,7 @@ if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEl
   if (slidePrevBtn) slidePrevBtn.addEventListener("click", () => goToSlide(currentSlideIdx - 1));
   if (slideNextBtn) slideNextBtn.addEventListener("click", () => goToSlide(currentSlideIdx + 1));
 
+  measureShowcase();
   updateSlideshowFromScroll();
 }
 
