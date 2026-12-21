@@ -551,6 +551,8 @@ if (portfolioTabs) {
 const svcChips = document.querySelectorAll(".svc-chip");
 const selectedCountEl = document.getElementById("selectedCount");
 const selectedServicesTextEl = document.getElementById("selectedServicesText");
+const selectedPillsWrap = document.getElementById("selectedPillsWrap");
+const scopeTimelineEst = document.getElementById("scopeTimelineEst");
 const directWaBtn = document.getElementById("directWaBtn");
 
 function getSelectedServices() {
@@ -560,16 +562,49 @@ function getSelectedServices() {
   return active.length ? active : ["General Project Consultation"];
 }
 
+function estimateScopeTimeline(list) {
+  if (list.some((s) => /Custom Web App/i.test(s))) return "⚡ Typical launch: 2–4 Weeks";
+  if (list.some((s) => /E-Commerce/i.test(s))) return "⚡ Typical launch: 1–3 Weeks";
+  if (list.some((s) => /Multi-Page/i.test(s)) || list.length >= 3) return "⚡ Typical launch: 5–10 Days";
+  if (list.some((s) => /Landing Page|Redesign/i.test(s))) return "⚡ Typical launch: 3–5 Days";
+  return "⚡ Typical delivery: 3–7 Days";
+}
+
 function updateSelectedSummary() {
   const list = getSelectedServices();
   if (selectedCountEl) selectedCountEl.textContent = String(list.length);
   if (selectedServicesTextEl) selectedServicesTextEl.textContent = list.join(" • ");
+  if (scopeTimelineEst) scopeTimelineEst.textContent = estimateScopeTimeline(list);
+  if (selectedPillsWrap) {
+    selectedPillsWrap.innerHTML = list.map((svc) => `
+      <span class="bp-pill">
+        ${escapeHtml(svc)}
+        ${
+          svc !== "General Project Consultation"
+            ? `<button type="button" data-remove-svc="${escapeHtml(svc)}" aria-label="Remove ${escapeHtml(svc)}">×</button>`
+            : ""
+        }
+      </span>
+    `).join("");
+  }
   if (directWaBtn) {
     const msg = encodeURIComponent(
       `Hi CleanlyBuilt! I'd like a custom quote for: ${list.join(", ")}.`
     );
     directWaBtn.href = `https://wa.me/${AGENCY_CONFIG.FOUNDER_WHATSAPP}?text=${msg}`;
   }
+}
+
+if (selectedPillsWrap) {
+  selectedPillsWrap.addEventListener("click", (e) => {
+    const rmBtn = e.target.closest("button[data-remove-svc]");
+    if (!rmBtn) return;
+    const target = rmBtn.dataset.removeSvc;
+    svcChips.forEach((chip) => {
+      if (chip.dataset.service === target) chip.classList.remove("active");
+    });
+    updateSelectedSummary();
+  });
 }
 
 // Plain-English explainer popups for all Website & Tech service options
@@ -698,7 +733,7 @@ const LEGAL_CONTENT = {
       <p><strong>1. Project Scope &amp; Quotes:</strong> Every website, branding, or marketing engagement begins with a written scope summary, timeline, and agreed fee before work starts.</p>
       <p><strong>2. Payment Milestones:</strong> Standard projects follow a 50% advance payment to initiate design &amp; development and the remaining 50% upon approval of the live preview prior to final domain/code handover.</p>
       <p><strong>3. Full Client Ownership:</strong> Upon full payment, clients retain 100% ownership of their custom domain, website code, and brand assets delivered by CleanlyBuilt Studio.</p>
-      <p><strong>4. Post-Launch Support:</strong> Website packages include complimentary bug-fix support during the agreed post-launch window; major new features or redesigns are quoted separately.</p>
+      <p><strong>4. 3 Months Free After-Sale Support:</strong> Every delivered website includes 3 months of complimentary after-sale support for bug fixes, technical checks, and minor text/image tweaks. After 3 months, optional updates or care plans remain budget-friendly and well below typical agency rates; major new pages or redesigns are quoted separately.</p>
     `
   }
 };
@@ -992,7 +1027,7 @@ function initScrollReveal() {
   });
 
   // Staggered grid card cascades (domino slideshow feel as you scroll!)
-  document.querySelectorAll(".stats-bar, .services-grid, .values-grid, .process-grid, .guide-grid, .quote-contact-strip, .faq-list, .footer-grid").forEach((grid) => {
+  document.querySelectorAll(".stats-bar, .services-grid, .values-grid, .process-grid, .visual-timeline, .guide-grid, .quote-contact-strip, .faq-list, .footer-grid").forEach((grid) => {
     Array.from(grid.children).forEach((child, i) => {
       registerReveal(child, Math.min(i * 95, 380));
     });
@@ -1012,3 +1047,57 @@ function initScrollReveal() {
 }
 
 initScrollReveal();
+
+// =========================================================
+// 6. Live Working Analog Clock (Synced to Real-Time IST)
+// =========================================================
+function startLiveStudioClock() {
+  const clocks = Array.from(document.querySelectorAll(".live-clock-svg"));
+  const labels = Array.from(document.querySelectorAll(".live-ist-text"));
+  if (!clocks.length && !labels.length) return;
+
+  const istPartsFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+  const istDisplayFmt = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  });
+
+  const tick = () => {
+    const now = new Date();
+    const parts = istPartsFmt.formatToParts(now);
+    const h = Number(parts.find((p) => p.type === "hour")?.value || now.getHours());
+    const m = Number(parts.find((p) => p.type === "minute")?.value || now.getMinutes());
+    const s = Number(parts.find((p) => p.type === "second")?.value || now.getSeconds());
+
+    const secDeg = s * 6;
+    const minDeg = m * 6 + s * 0.1;
+    const hrDeg = (h % 12) * 30 + m * 0.5;
+
+    clocks.forEach((svg) => {
+      const hr = svg.querySelector(".clock-hour");
+      const mn = svg.querySelector(".clock-min");
+      const sc = svg.querySelector(".clock-sec");
+      if (hr) hr.setAttribute("transform", `rotate(${hrDeg.toFixed(1)} 12 12)`);
+      if (mn) mn.setAttribute("transform", `rotate(${minDeg.toFixed(1)} 12 12)`);
+      if (sc) sc.setAttribute("transform", `rotate(${secDeg.toFixed(1)} 12 12)`);
+    });
+
+    const formatted = istDisplayFmt.format(now).toUpperCase();
+    labels.forEach((el) => {
+      el.textContent = `${formatted} IST`;
+    });
+  };
+
+  tick();
+  setInterval(tick, 1000);
+}
+
+startLiveStudioClock();

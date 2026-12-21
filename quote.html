@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <div class="ambient-bg" id="ambientBg" aria-hidden="true">
@@ -81,52 +81,134 @@
       <div class="container">
         <span class="section-tag">Build Your Scope</span>
         <h1>Pick the services you need &amp; get a <span>custom quote</span>.</h1>
-        <p>Select one or more options below—tap any <strong>Website &amp; Tech</strong> service to see a quick plain-English guide, then send your enquiry in 30 seconds.</p>
+        <p>Select one or more options below—tap any <strong>Website &amp; Tech</strong> option for a quick plain-English guide, then send your enquiry in 30 seconds.</p>
+        <div class="quote-mini-steps" aria-label="How quote works">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            1. Pick Modules
+          </span>
+          <b>→</b>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+            2. Free Sample &amp; Quote in 24h
+          </span>
+          <b>→</b>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            3. Launch + 3 Months Free Support
+          </span>
+        </div>
       </div>
     </section>
 
-    <!-- Interactive Service Picker & Custom Quote Enquiry -->
+    <!-- Interactive Visual Service Picker & Custom Quote Enquiry -->
     <section id="quote" class="section quote-section" style="border-top:none;">
       <div class="container">
         <div class="quote-builder-grid">
-          <!-- Left: Interactive Service Options by Category -->
+          <!-- Left: Interactive Icon-Enhanced Service Selector -->
           <div class="service-selector-panel">
             <div class="selector-group">
-              <div class="selector-group-title">01 / Website &amp; Tech</div>
+              <div class="selector-group-title">
+                <span>01 / Website &amp; Tech</span>
+                <small class="selector-hint">Tap any option for plain-English guide ⓘ</small>
+              </div>
               <div class="service-chips">
-                <button type="button" class="svc-chip active" data-service="Landing Page / 1-Page Site">Landing Page</button>
-                <button type="button" class="svc-chip" data-service="Multi-Page Business Website">Business Website</button>
-                <button type="button" class="svc-chip" data-service="E-Commerce / UPI Store">E-Commerce Store</button>
-                <button type="button" class="svc-chip" data-service="Custom Web App / Portal">Custom Web App</button>
-                <button type="button" class="svc-chip" data-service="Website Redesign">Website Redesign</button>
+                <button type="button" class="svc-chip active" data-service="Landing Page / 1-Page Site">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line></svg>
+                  <span>Landing Page</span>
+                  <i class="chip-info" aria-hidden="true">ⓘ</i>
+                </button>
+                <button type="button" class="svc-chip" data-service="Multi-Page Business Website">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span>Business Website</span>
+                  <i class="chip-info" aria-hidden="true">ⓘ</i>
+                </button>
+                <button type="button" class="svc-chip" data-service="E-Commerce / UPI Store">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>E-Commerce Store</span>
+                  <i class="chip-info" aria-hidden="true">ⓘ</i>
+                </button>
+                <button type="button" class="svc-chip" data-service="Custom Web App / Portal">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  <span>Custom Web App</span>
+                  <i class="chip-info" aria-hidden="true">ⓘ</i>
+                </button>
+                <button type="button" class="svc-chip" data-service="Website Redesign">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                  <span>Website Redesign</span>
+                  <i class="chip-info" aria-hidden="true">ⓘ</i>
+                </button>
               </div>
             </div>
 
             <div class="selector-group">
-              <div class="selector-group-title">02 / Branding &amp; Creative</div>
+              <div class="selector-group-title"><span>02 / Branding &amp; Creative</span></div>
               <div class="service-chips">
-                <button type="button" class="svc-chip" data-service="Logo Design">Logo Design</button>
-                <button type="button" class="svc-chip" data-service="Complete Brand Kit">Complete Brand Kit</button>
-                <button type="button" class="svc-chip" data-service="Instagram Posts &amp; Reels">Instagram Posts &amp; Reels</button>
-                <button type="button" class="svc-chip" data-service="Company Profile / Pitch Deck">Company Profile</button>
-                <button type="button" class="svc-chip" data-service="Packaging / Label Design">Packaging Design</button>
+                <button type="button" class="svc-chip" data-service="Logo Design">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+                  <span>Logo Design</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Complete Brand Kit">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <span>Complete Brand Kit</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Instagram Posts &amp; Reels">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                  <span>Instagram Posts &amp; Reels</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Company Profile / Pitch Deck">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  <span>Company Profile</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Packaging / Label Design">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                  <span>Packaging Design</span>
+                </button>
               </div>
             </div>
 
             <div class="selector-group">
-              <div class="selector-group-title">03 / Digital Marketing &amp; Growth</div>
+              <div class="selector-group-title"><span>03 / Digital Marketing &amp; Growth</span></div>
               <div class="service-chips">
-                <button type="button" class="svc-chip" data-service="Local SEO &amp; Google Maps">Local SEO / Google Maps</button>
-                <button type="button" class="svc-chip" data-service="On-Page &amp; Technical SEO">SEO Optimization</button>
-                <button type="button" class="svc-chip" data-service="Meta (Instagram/FB) Ads">Meta / Instagram Ads</button>
-                <button type="button" class="svc-chip" data-service="Google Search Ads">Google Ads</button>
-                <button type="button" class="svc-chip" data-service="Social Media Management">Social Media Growth</button>
+                <button type="button" class="svc-chip" data-service="Local SEO &amp; Google Maps">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span>Local SEO / Maps</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="On-Page &amp; Technical SEO">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>SEO Optimization</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Meta (Instagram/FB) Ads">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  <span>Meta / Instagram Ads</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Google Search Ads">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                  <span>Google Ads</span>
+                </button>
+                <button type="button" class="svc-chip" data-service="Social Media Management">
+                  <svg class="chip-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+                  <span>Social Media Growth</span>
+                </button>
               </div>
             </div>
 
-            <div class="selected-summary">
-              <span class="selected-label">Selected Services (<strong id="selectedCount">1</strong>):</span>
-              <div id="selectedServicesText" class="selected-text">Landing Page / 1-Page Site</div>
+            <!-- Live Visual Project Blueprint Card -->
+            <div class="scope-blueprint">
+              <div class="blueprint-head">
+                <div>
+                  <span class="selected-label">Your Project Blueprint (<strong id="selectedCount">1</strong>)</span>
+                  <div id="scopeTimelineEst" class="blueprint-time">⚡ Typical launch: 3–5 Days</div>
+                </div>
+                <span class="blueprint-badge">Free Sample Included</span>
+              </div>
+              <div id="selectedPillsWrap" class="blueprint-pills"></div>
+              <div id="selectedServicesText" class="hidden">Landing Page / 1-Page Site</div>
+              <div class="blueprint-perks">
+                <span>✓ 3 Months Free Support</span>
+                <span>✓ 100% Ownership</span>
+                <span>✓ Below-Market Quote</span>
+              </div>
             </div>
 
             <div class="quote-direct-wa">
@@ -141,7 +223,7 @@
           <div class="quote-form-card">
             <form id="contactForm" class="cta-form">
               <h3>Request Custom Quote</h3>
-              <p class="form-sub">Below-market agency pricing. Free sample layout before you commit.</p>
+              <p class="form-sub">Below-market pricing &bull; Free sample first &bull; 3 months free after-sale support.</p>
 
               <div class="field">
                 <label for="clientName">Your Name *</label>
@@ -200,19 +282,34 @@
         <!-- Direct Contact & Hours Strip -->
         <div class="quote-contact-strip">
           <div class="quote-info-box">
-            <span>Direct WhatsApp</span>
+            <span class="quote-clean-icon ic-wa" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.23-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            </span>
+            <span class="info-kicker">Direct WhatsApp</span>
             <strong><a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">+91 87448 82317</a></strong>
-            <p>Fastest replies for urgent website &amp; store launches.</p>
+            <p>Fastest replies for urgent launches.</p>
           </div>
           <div class="quote-info-box">
-            <span>Email Desk</span>
+            <span class="quote-clean-icon ic-mail" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </span>
+            <span class="info-kicker">Email Desk</span>
             <strong><a href="mailto:cleanlybuilt.studio@gmail.com">cleanlybuilt.studio@gmail.com</a></strong>
-            <p>Share briefs, reference links, or brand decks anytime.</p>
+            <p>Share briefs, links, or brand ideas anytime.</p>
           </div>
           <div class="quote-info-box">
-            <span>Studio Hours</span>
+            <span class="quote-clean-icon ic-clock" aria-hidden="true">
+              <svg class="live-clock-svg" width="28" height="28" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <line class="clock-hour" x1="12" y1="12" x2="12" y2="7.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                <line class="clock-min" x1="12" y1="12" x2="12" y2="5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <line class="clock-sec" x1="12" y1="12.8" x2="12" y2="4.6" stroke="#ff4d00" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="1.3" fill="#ff4d00"/>
+              </svg>
+            </span>
+            <span class="info-kicker">Studio Hours &bull; <em class="live-ist-text">Live IST</em></span>
             <strong>Mon – Sat • 10 AM – 7 PM IST</strong>
-            <p>New Delhi, India • Serving India &amp; Global Remote Clients.</p>
+            <p>New Delhi • India &amp; Global Remote Clients.</p>
           </div>
         </div>
       </div>
@@ -237,9 +334,14 @@
           </a>
           <p class="footer-about">A Delhi-based digital studio crafting fast websites, e-commerce stores, brand identities, and high-converting digital growth campaigns for Indian &amp; global businesses.</p>
           <div class="footer-socials">
-            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="https://instagram.com/cleanlybuilt.studio" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://github.com/sharmaage11-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://wa.me/918744882317" target="_blank" rel="noopener noreferrer" class="social-pill social-wa" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.23-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://instagram.com/cleanlybuilt.studio" target="_blank" rel="noopener noreferrer" class="social-pill social-ig" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>Instagram</span>
+            </a>
           </div>
         </div>
 
@@ -274,7 +376,19 @@
             <li><strong>India Studio</strong><span>New Delhi, India &bull; Serving India &amp; Global Remote Clients</span></li>
             <li><strong>Phone / WhatsApp</strong><a href="tel:+918744882317">+91 87448 82317</a></li>
             <li><strong>Email</strong><a href="mailto:cleanlybuilt.studio@gmail.com">cleanlybuilt.studio@gmail.com</a></li>
-            <li><strong>Working Hours</strong><span>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</span></li>
+            <li>
+              <strong>Working Hours</strong>
+              <span class="footer-clock-line">
+                <svg class="live-clock-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <line class="clock-hour" x1="12" y1="12" x2="12" y2="7.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                  <line class="clock-min" x1="12" y1="12" x2="12" y2="5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <line class="clock-sec" x1="12" y1="12.8" x2="12" y2="4.6" stroke="#ff4d00" stroke-width="1.1" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="1.2" fill="#ff4d00"/>
+                </svg>
+                <span>Mon &ndash; Sat: 10 AM &ndash; 7 PM IST &bull; <em class="live-ist-text">Live IST</em></span>
+              </span>
+            </li>
           </ul>
         </div>
       </div>
@@ -355,6 +469,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js?v=8"></script>
   <script src="portfolio.js?v=8"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
