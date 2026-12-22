@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR ATELIER — Interactive Bespoke Perfume Lab | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Live interactive 3D fragrance studio concept crafted by CleanlyBuilt — pour botanical notes, spray volumetric perfume mist, and engrave your bottle live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --panel: rgba(20, 20, 24, 0.76);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f6f4ef;
+      --muted: rgba(246, 244, 239, 0.62);
+      --accent: #ff6b2b;
+      --accent-glow: rgba(255, 107, 43, 0.28);
+      --gold: #d9b166;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .studio-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at 50% 48%, var(--accent-glow), transparent 64%),
+        radial-gradient(900px circle at 18% 85%, rgba(217, 177, 102, 0.08), transparent 60%),
+        radial-gradient(700px circle at 85% 20%, rgba(255, 255, 255, 0.04), transparent 55%);
+      transition: background 0.9s ease;
+      z-index: 0;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.05;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.7px, transparent 0.7px);
+      background-size: 24px 24px;
+    }
+
+    /* Top Minimal Luxury Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      height: 68px;
+      padding: 0 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.88;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cb-quote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 77, 0, 0.45);
+      background: rgba(255, 77, 0, 0.14);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .cb-quote-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 77, 0, 0.28);
+      border-color: #ff4d00;
+    }
+    .cb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4d00;
+      box-shadow: 0 0 10px #ff4d00;
+      flex-shrink: 0;
+    }
+    .bag-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.25s, background 0.25s;
+    }
+    .bag-btn.bump {
+      transform: scale(1.1);
+      border-color: var(--accent);
+      background: rgba(255, 107, 43, 0.26);
+    }
+
+    /* Main 3-Column Interactive Studio Stage */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: calc(100vh - 68px);
+      padding: 20px 34px 28px;
+      display: grid;
+      grid-template-columns: 310px 1fr 310px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .panel h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .note-card:hover {
+      transform: translateX(4px);
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
+    }
+    .note-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 26px rgba(0,0,0,0.35);
+      transform: translateX(5px);
+    }
+    .note-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset -4px -5px 10px rgba(0,0,0,0.45), 0 0 16px var(--orb-glow);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .note-meta { flex: 1; min-width: 0; }
+    .note-name {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .note-desc {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .note-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* Center Interactive Bottle Canvas Container */
+    .center-stage {
+      position: relative;
+      min-height: 580px;
+      height: calc(100vh - 120px);
+      max-height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .bottle-headline {
+      position: absolute;
+      top: 4px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .edition-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .bottle-headline h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 3.2vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+    }
+    .bottle-headline h1 em {
+      font-style: italic;
+      color: var(--accent);
+      transition: color 0.6s ease;
+    }
+
+    #bottleCanvas {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: block;
+    }
+
+    .mist-cta-wrap {
+      position: absolute;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 12;
+    }
+    .mist-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(16, 16, 20, 0.85);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .mist-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px var(--accent-glow);
+    }
+    .mist-btn:active { transform: scale(0.95); }
+
+    /* Right Panel: Live Engraving & Checkout */
+    .engrave-box { margin-bottom: 16px; }
+    .engrave-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .engrave-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .engrave-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .meters {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .meter-row { display: flex; flex-direction: column; gap: 5px; }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .meter-head b { color: #fff; font-weight: 600; }
+    .meter-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s ease;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,0.09);
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      margin-bottom: 14px;
+    }
+    .price-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .price-meta { font-size: 0.74rem; color: var(--muted); }
+
+    .buy-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #ff4d00);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 32px var(--accent-glow);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+    .buy-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .buy-btn:active { transform: scale(0.97); }
+
+    .mini-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.94);
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive Tablet & Mobile Layout */
+    @media (max-width: 1060px) {
+      .topbar { padding: 0 18px; }
+      .brand-sub { display: none; }
+      .stage {
+        grid-template-columns: 1fr;
+        padding: 16px 16px 36px;
+        gap: 16px;
+        height: auto;
+      }
+      .center-stage {
+        order: -1;
+        min-height: 490px;
+        height: 520px;
+      }
+      .notes-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .note-tag { display: none; }
+    }
+    @media (max-width: 560px) {
+      .cb-quote-pill span.hide-xs { display: none; }
+      .notes-list { grid-template-columns: 1fr; }
+      .center-stage { min-height: 450px; height: 470px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-glow"></div>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <a href="../portfolio.html" class="brand" aria-label="Back to CleanlyBuilt Portfolio">
+      <span class="brand-title">NOIR ATELIER</span>
+      <span class="brand-sub">Bespoke Scent Lab</span>
+    </a>
+    <div class="nav-right">
+      <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-quote-pill">
+        <span class="cb-dot"></span>
+        <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+      </a>
+      <button type="button" class="bag-btn" id="bagBtn">Bag (<span id="bagCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Left: Interactive Scent Alchemy Selector -->
+    <section class="panel">
+      <span class="kicker">Step 01 &bull; Blend Notes</span>
+      <h2>Choose Your Essence</h2>
+      <p class="panel-sub">Click any botanical extract to pour live liquid gold into your flacon.</p>
+      <div class="notes-list" id="notesList">
+        <button type="button" class="note-card active" data-scent="saffron">
+          <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffd085, #ff6b2b 58%, #6e1c00); --orb-glow: rgba(255,107,43,0.45);"></span>
+          <span class="note-meta">
+            <span class="note-name">Kashmiri Saffron</span>
+            <span class="note-desc">Warm spice &bull; Smoked amber</span>
+          </span>
+          <span class="note-tag">Hot</span>
+        </button>
+
+        <button type="button" class="note-card" data-scent="oud">
+          <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffe6a8, #c98e32 58%, #472800); --orb-glow: rgba(201,142,50,0.45);"></span>
+          <span class="note-meta">
+            <span class="note-name">Royal Aged Oud</span>
+            <span class="note-desc">Agarwood &bull; Roasted vanilla</span>
+          </span>
+          <span class="note-tag">Bold</span>
+        </button>
+
+        <button type="button" class="note-card" data-scent="rose">
+          <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffb5cb, #e24374 58%, #590a25); --orb-glow: rgba(226,67,116,0.45);"></span>
+          <span class="note-meta">
+            <span class="note-name">Midnight Rose</span>
+            <span class="note-desc">Damascus petals &bull; Soft musk</span>
+          </span>
+          <span class="note-tag">Luxe</span>
+        </button>
+
+        <button type="button" class="note-card" data-scent="vetiver">
+          <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #b8ffea, #2ec997 58%, #074534); --orb-glow: rgba(46,201,151,0.45);"></span>
+          <span class="note-meta">
+            <span class="note-name">Arctic Vetiver</span>
+            <span class="note-desc">Bergamot zest &bull; Sea salt</span>
+          </span>
+          <span class="note-tag">Fresh</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Center: Real-Time 3D Glass Bottle + Liquid Wave Physics + Volumetric Mist -->
+    <section class="center-stage">
+      <div class="bottle-headline">
+        <span class="edition-chip" id="editionChip">EDITION N&deg; 01 &bull; EXTRAIT DE PARFUM</span>
+        <h1>Crafted to <em id="scentMood">Captivate.</em></h1>
+      </div>
+
+      <canvas id="bottleCanvas"></canvas>
+
+      <div class="mist-cta-wrap">
+        <button type="button" class="mist-btn" id="mistBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M18.4 5.6l-2.1 2.1"/><path d="M9 12h6v9H9z"/><path d="M10 9h4v3h-4z"/></svg>
+          Press Atomizer to Mist
+        </button>
+      </div>
+    </section>
+
+    <!-- Right: Live Glass Engraving & Checkout -->
+    <section class="panel">
+      <span class="kicker">Step 02 &bull; Personalize</span>
+      <h2>Engrave Your Bottle</h2>
+      <p class="panel-sub">Watch your custom monogram etch live onto the embossed label.</p>
+
+      <div class="engrave-box">
+        <div class="engrave-label">
+          <span>Custom Monogram</span>
+          <span>Free Engraving</span>
+        </div>
+        <input type="text" id="engraveInput" class="engrave-input" maxlength="12" value="NOIR 01" placeholder="YOUR NAME" />
+      </div>
+
+      <div class="meters">
+        <div class="meter-row">
+          <div class="meter-head"><span>Longevity</span><b id="valLongevity">14 Hours</b></div>
+          <div class="meter-track"><div class="meter-fill" id="barLongevity" style="width:92%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-head"><span>Sillage Trail</span><b id="valSillage">Intense</b></div>
+          <div class="meter-track"><div class="meter-fill" id="barSillage" style="width:88%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-head"><span>Oil Concentration</span><b id="valOil">32% Extrait</b></div>
+          <div class="meter-track"><div class="meter-fill" id="barOil" style="width:95%"></div></div>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <span class="price-val" id="priceVal">₹4,950</span>
+          <div class="price-meta">100ml Hand-Poured Flacon</div>
+        </div>
+        <span class="note-tag" style="background:rgba(255,77,0,0.16); color:#ff8a54;">In Stock</span>
+      </div>
+
+      <button type="button" class="buy-btn" id="buyBtn">Add Bespoke Flacon &rarr;</button>
+      <div class="mini-note">Interactive Concept by <a href="../index.html" style="color:#ff783d; text-decoration:none; font-weight:600;">CleanlyBuilt.in</a></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Added to Bag</div>
+
+  <script>
+    const SCENTS = {
+      saffron: {
+        name: "KASHMIRI SAFFRON",
+        mood: "Captivate.",
+        chip: "EDITION N° 01 • EXTRAIT DE PARFUM",
+        accent: "#ff6b2b",
+        glow: "rgba(255, 107, 43, 0.30)",
+        liquidTop: [255, 184, 92],
+        liquidMid: [232, 92, 28],
+        liquidDeep: [108, 28, 6],
+        mist: [255, 168, 105],
+        longevity: ["14 Hours", 92],
+        sillage: ["Intense", 88],
+        oil: ["32% Extrait", 95],
+        price: "₹4,950"
+      },
+      oud: {
+        name: "ROYAL AGED OUD",
+        mood: "Command.",
+        chip: "EDITION N° 02 • RESERVE OUD",
+        accent: "#d9a043",
+        glow: "rgba(217, 160, 67, 0.28)",
+        liquidTop: [252, 224, 150],
+        liquidMid: [189, 126, 36],
+        liquidDeep: [72, 40, 8],
+        mist: [248, 212, 134],
+        longevity: ["18 Hours", 98],
+        sillage: ["Signature", 96],
+        oil: ["36% Extrait", 98],
+        price: "₹5,850"
+      },
+      rose: {
+        name: "MIDNIGHT ROSE",
+        mood: "Seduce.",
+        chip: "EDITION N° 03 • VELVET PETAL",
+        accent: "#e84a7f",
+        glow: "rgba(232, 74, 127, 0.29)",
+        liquidTop: [255, 178, 206],
+        liquidMid: [214, 52, 108],
+        liquidDeep: [88, 12, 42],
+        mist: [255, 154, 192],
+        longevity: ["12 Hours", 85],
+        sillage: ["Luminous", 84],
+        oil: ["28% Extrait", 88],
+        price: "₹4,650"
+      },
+      vetiver: {
+        name: "ARCTIC VETIVER",
+        mood: "Refresh.",
+        chip: "EDITION N° 04 • MINERAL CITRUS",
+        accent: "#32d19d",
+        glow: "rgba(50, 209, 157, 0.26)",
+        liquidTop: [176, 255, 228],
+        liquidMid: [36, 186, 138],
+        liquidDeep: [9, 68, 52],
+        mist: [152, 255, 222],
+        longevity: ["11 Hours", 82],
+        sillage: ["Crisp", 78],
+        oil: ["26% Extrait", 84],
+        price: "₹4,350"
+      }
+    };
+
+    const canvas = document.getElementById("bottleCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = 600, H = 600, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(300, rect.width);
+      H = Math.max(380, rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let currentKey = "saffron";
+    let engravingText = "NOIR 01";
+    let bagCount = 0;
+
+    let tiltTargetX = 0, tiltTargetY = 0;
+    let tiltX = 0, tiltY = 0;
+    let waveAngle = 0, waveVel = 0.08;
+    let fillLevel = 0.72, fillTarget = 0.74;
+    let pourEnergy = 0;
+    let nozzlePress = 0;
+    let shimmerPhase = 0;
+
+    let cTop = [...SCENTS.saffron.liquidTop];
+    let cMid = [...SCENTS.saffron.liquidMid];
+    let cDeep = [...SCENTS.saffron.liquidDeep];
+    let cMist = [...SCENTS.saffron.mist];
+
+    const mistParticles = [];
+    const pourDroplets = [];
+    const bubbles = Array.from({ length: 20 }, () => ({
+      x: (Math.random() - 0.5) * 165,
+      y: Math.random() * 170,
+      r: 1.4 + Math.random() * 3.1,
+      speed: 0.25 + Math.random() * 0.55,
+      alpha: 0.16 + Math.random() * 0.34
+    }));
+
+    const ambientDust = Array.from({ length: 28 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.8 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.00022,
+      vy: -0.00018 - Math.random() * 0.0003,
+      a: 0.12 + Math.random() * 0.26
+    }));
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerpRGB(cur, tgt, t) {
+      cur[0] = lerp(cur[0], tgt[0], t);
+      cur[1] = lerp(cur[1], tgt[1], t);
+      cur[2] = lerp(cur[2], tgt[2], t);
+    }
+    function rgb(arr, a = 1) {
+      return `rgba(${Math.round(arr[0])},${Math.round(arr[1])},${Math.round(arr[2])},${a})`;
+    }
+    function roundRectPath(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function triggerPour(scentKey) {
+      currentKey = scentKey;
+      const s = SCENTS[scentKey];
+      document.documentElement.style.setProperty("--accent", s.accent);
+      document.documentElement.style.setProperty("--accent-glow", s.glow);
+      document.getElementById("editionChip").textContent = s.chip;
+      document.getElementById("scentMood").textContent = s.mood;
+      document.getElementById("valLongevity").textContent = s.longevity[0];
+      document.getElementById("barLongevity").style.width = s.longevity[1] + "%";
+      document.getElementById("valSillage").textContent = s.sillage[0];
+      document.getElementById("barSillage").style.width = s.sillage[1] + "%";
+      document.getElementById("valOil").textContent = s.oil[0];
+      document.getElementById("barOil").style.width = s.oil[1] + "%";
+      document.getElementById("priceVal").textContent = s.price;
+
+      document.querySelectorAll(".note-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.scent === scentKey);
+      });
+
+      fillLevel = 0.56;
+      fillTarget = 0.78;
+      pourEnergy = 1.0;
+      waveVel += (Math.random() > 0.5 ? 1 : -1) * 0.14;
+      shimmerPhase = 0.85;
+
+      for (let i = 0; i < 24; i++) {
+        pourDroplets.push({
+          x: (Math.random() - 0.5) * 18,
+          y: -145 - Math.random() * 90,
+          vy: 4.5 + Math.random() * 4,
+          r: 2.2 + Math.random() * 3.5
+        });
+      }
+    }
+
+    function triggerMist() {
+      nozzlePress = 1;
+      waveVel += 0.085;
+      const s = SCENTS[currentKey];
+      for (let i = 0; i < 140; i++) {
+        const spread = (Math.random() - 0.5) * 0.95;
+        const speed = 3.2 + Math.random() * 8.4;
+        const dir = -0.35 + spread;
+        mistParticles.push({
+          x: 16,
+          y: -186,
+          vx: Math.cos(dir) * speed,
+          vy: Math.sin(dir) * speed - 0.8,
+          r: 2 + Math.random() * 14,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.014,
+          sparkle: Math.random() > 0.78,
+          col: [...s.mist]
+        });
+      }
+      for (let i = 0; i < 30; i++) {
+        mistParticles.push({
+          x: 10,
+          y: -186,
+          vx: -0.8 - Math.random() * 2.5,
+          vy: -1.2 - Math.random() * 2.8,
+          r: 4 + Math.random() * 12,
+          life: 0.7,
+          decay: 0.016 + Math.random() * 0.012,
+          sparkle: false,
+          col: [...s.mist]
+        });
+      }
+    }
+
+    let lastMouseX = 0;
+    window.addEventListener("mousemove", (e) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      tiltTargetX = nx * 0.24;
+      tiltTargetY = ny * 0.14;
+      const dx = e.clientX - lastMouseX;
+      lastMouseX = e.clientX;
+      waveVel += Math.max(-0.04, Math.min(0.04, -dx * 0.00055));
+    });
+
+    canvas.addEventListener("click", triggerMist);
+    document.querySelectorAll(".note-card").forEach((btn) => {
+      btn.addEventListener("click", () => triggerPour(btn.dataset.scent));
+    });
+    document.getElementById("mistBtn").addEventListener("click", triggerMist);
+
+    const engraveInput = document.getElementById("engraveInput");
+    engraveInput.addEventListener("input", () => {
+      engravingText = (engraveInput.value || "NOIR 01").toUpperCase();
+      shimmerPhase = 1.0;
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      bagCount++;
+      document.getElementById("bagCount").textContent = bagCount;
+      const bagBtn = document.getElementById("bagBtn");
+      bagBtn.classList.add("bump");
+      setTimeout(() => bagBtn.classList.remove("bump"), 360);
+      triggerMist();
+      showToast(`Added ${SCENTS[currentKey].name} ("${engravingText}") • Interactive Concept by CleanlyBuilt`);
+    });
+
+    // Gentle welcoming mist burst on load so preview looks alive immediately!
+    setTimeout(() => { triggerMist(); }, 750);
+
+    let time = 0;
+    function render() {
+      time += 0.016;
+      const s = SCENTS[currentKey];
+
+      lerpRGB(cTop, s.liquidTop, 0.055);
+      lerpRGB(cMid, s.liquidMid, 0.055);
+      lerpRGB(cDeep, s.liquidDeep, 0.055);
+      lerpRGB(cMist, s.mist, 0.08);
+
+      tiltX = lerp(tiltX, tiltTargetX + Math.sin(time * 0.9) * 0.03, 0.07);
+      tiltY = lerp(tiltY, tiltTargetY + Math.cos(time * 0.7) * 0.018, 0.07);
+
+      const spring = (-waveAngle - tiltX * 0.85) * 0.085;
+      waveVel = (waveVel + spring) * 0.915;
+      waveAngle += waveVel;
+
+      fillLevel = lerp(fillLevel, fillTarget, 0.045);
+      pourEnergy = Math.max(0, pourEnergy - 0.018);
+      nozzlePress = lerp(nozzlePress, 0, 0.16);
+      shimmerPhase = Math.max(0, shimmerPhase - 0.018);
+
+      ctx.clearRect(0, 0, W, H);
+
+      for (const d of ambientDust) {
+        d.x = (d.x + d.vx + 1) % 1;
+        d.y = (d.y + d.vy + 1) % 1;
+        ctx.fillStyle = rgb(cTop, d.a * (0.6 + 0.4 * Math.sin(time * 2 + d.x * 20)));
+        ctx.beginPath();
+        ctx.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Scale cleanly on smaller phones
+      const fitScale = Math.min(1, H / 540, W / 360);
+      const cx = W * 0.5;
+      const cy = H * 0.57 + Math.sin(time * 1.4) * 4;
+
+      const shadowGrad = ctx.createRadialGradient(cx, cy + 178 * fitScale, 12, cx, cy + 178 * fitScale, 160 * fitScale);
+      shadowGrad.addColorStop(0, rgb(cMid, 0.36));
+      shadowGrad.addColorStop(0.48, "rgba(0,0,0,0.55)");
+      shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = shadowGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 178 * fitScale, 165 * fitScale, 26 * fitScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(fitScale, fitScale);
+      ctx.rotate(tiltX * 0.42);
+      ctx.scale(1 - Math.abs(tiltX) * 0.06, 1);
+
+      for (let i = mistParticles.length - 1; i >= 0; i--) {
+        const p = mistParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.965;
+        p.vy = p.vy * 0.965 - 0.025;
+        p.r += 0.32;
+        p.life -= p.decay;
+        if (p.life <= 0) { mistParticles.splice(i, 1); continue; }
+        if (p.sparkle) {
+          ctx.fillStyle = `rgba(255,255,255,${p.life * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const mg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          mg.addColorStop(0, rgb(p.col, p.life * 0.24));
+          mg.addColorStop(0.55, rgb(p.col, p.life * 0.09));
+          mg.addColorStop(1, rgb(p.col, 0));
+          ctx.fillStyle = mg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const bw = 204, bh = 248, bx = -bw / 2, by = -96;
+
+      const halo = ctx.createRadialGradient(0, 26, 20, 0, 26, 175);
+      halo.addColorStop(0, rgb(cMid, 0.34));
+      halo.addColorStop(0.6, rgb(cMid, 0.09));
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = halo;
+      ctx.fillRect(-200, -160, 400, 380);
+
+      const neckGrad = ctx.createLinearGradient(-28, 0, 28, 0);
+      neckGrad.addColorStop(0, "#3b2e1b");
+      neckGrad.addColorStop(0.28, "#f3d598");
+      neckGrad.addColorStop(0.55, "#b3873a");
+      neckGrad.addColorStop(0.82, "#fce6b4");
+      neckGrad.addColorStop(1, "#2f2314");
+
+      ctx.fillStyle = neckGrad;
+      roundRectPath(ctx, -34, by - 26, 68, 28, 6);
+      ctx.fill();
+
+      const pressOffset = nozzlePress * 7;
+      ctx.fillStyle = neckGrad;
+      roundRectPath(ctx, -18, by - 58 + pressOffset, 36, 34, 5);
+      ctx.fill();
+
+      ctx.fillStyle = "#181410";
+      ctx.beginPath();
+      ctx.arc(11, by - 46 + pressOffset, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      const capLift = nozzlePress * 18 + pourEnergy * 10;
+      ctx.save();
+      ctx.translate(0, -capLift);
+      const capGrad = ctx.createLinearGradient(-44, 0, 44, 0);
+      capGrad.addColorStop(0, "#0b0b0e");
+      capGrad.addColorStop(0.22, "#2c2c34");
+      capGrad.addColorStop(0.5, "#111116");
+      capGrad.addColorStop(0.84, "#25252d");
+      capGrad.addColorStop(1, "#070709");
+      ctx.fillStyle = capGrad;
+      roundRectPath(ctx, -40, by - 104, 80, 58, 12);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = neckGrad;
+      ctx.fillRect(-39, by - 54, 78, 3.2);
+      ctx.restore();
+
+      const glassGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+      glassGrad.addColorStop(0, "rgba(255,255,255,0.16)");
+      glassGrad.addColorStop(0.45, "rgba(255,255,255,0.04)");
+      glassGrad.addColorStop(1, "rgba(255,255,255,0.12)");
+      ctx.fillStyle = glassGrad;
+      roundRectPath(ctx, bx, by, bw, bh, 26);
+      ctx.fill();
+
+      const wall = 14, bottomThick = 28;
+      const ix = bx + wall, iy = by + 12, iw = bw - wall * 2, ih = bh - 12 - bottomThick;
+
+      ctx.save();
+      roundRectPath(ctx, ix, iy, iw, ih, 16);
+      ctx.clip();
+
+      ctx.fillStyle = "rgba(8, 8, 12, 0.55)";
+      ctx.fillRect(ix, iy, iw, ih);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(0, iy - 14);
+      ctx.quadraticCurveTo(3, iy + ih * 0.55, 10, iy + ih + 6);
+      ctx.stroke();
+
+      if (pourEnergy > 0.04) {
+        const streamGrad = ctx.createLinearGradient(0, iy - 12, 0, iy + ih * 0.5);
+        streamGrad.addColorStop(0, rgb(cTop, pourEnergy * 0.95));
+        streamGrad.addColorStop(1, rgb(cMid, pourEnergy * 0.85));
+        ctx.fillStyle = streamGrad;
+        const sw = 4 + pourEnergy * 8;
+        ctx.fillRect(-sw / 2, iy - 10, sw, ih * (1 - fillLevel) + 28);
+      }
+
+      for (let i = pourDroplets.length - 1; i >= 0; i--) {
+        const d = pourDroplets[i];
+        d.y += d.vy;
+        d.vy += 0.32;
+        if (d.y > iy + ih * (1 - fillLevel) + 12) { pourDroplets.splice(i, 1); continue; }
+        ctx.fillStyle = rgb(cTop, 0.88);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const surfY = iy + ih * (1 - fillLevel);
+      const slope = Math.tan(waveAngle) * (iw * 0.52);
+
+      ctx.beginPath();
+      ctx.moveTo(ix - 10, iy + ih + 10);
+      for (let px = ix - 10; px <= ix + iw + 10; px += 8) {
+        const rel = (px - (ix + iw / 2)) / (iw / 2);
+        const wy = surfY - slope * rel * 0.72 + Math.sin(rel * 3.4 - time * 3.8) * (4.5 + pourEnergy * 8);
+        ctx.lineTo(px, wy);
+      }
+      ctx.lineTo(ix + iw + 10, iy + ih + 10);
+      ctx.closePath();
+      ctx.fillStyle = rgb(cDeep, 0.85);
+      ctx.fill();
+
+      const liqGrad = ctx.createLinearGradient(0, surfY - 25, 0, iy + ih);
+      liqGrad.addColorStop(0, rgb(cTop, 0.94));
+      liqGrad.addColorStop(0.32, rgb(cMid, 0.92));
+      liqGrad.addColorStop(1, rgb(cDeep, 0.96));
+      ctx.beginPath();
+      ctx.moveTo(ix - 10, iy + ih + 10);
+      for (let px = ix - 10; px <= ix + iw + 10; px += 6) {
+        const rel = (px - (ix + iw / 2)) / (iw / 2);
+        const wy = surfY + slope * rel + Math.sin(rel * 2.8 + time * 4.4) * (3.8 + pourEnergy * 10);
+        ctx.lineTo(px, wy);
+      }
+      ctx.lineTo(ix + iw + 10, iy + ih + 10);
+      ctx.closePath();
+      ctx.fillStyle = liqGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let px = ix; px <= ix + iw; px += 6) {
+        const rel = (px - (ix + iw / 2)) / (iw / 2);
+        const wy = surfY + slope * rel + Math.sin(rel * 2.8 + time * 4.4) * (3.8 + pourEnergy * 10);
+        if (px === ix) ctx.moveTo(px, wy);
+        else ctx.lineTo(px, wy);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.62)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      for (const b of bubbles) {
+        b.y -= b.speed + pourEnergy * 1.4;
+        if (b.y < surfY + 8) {
+          b.y = iy + ih - 4;
+          b.x = (Math.random() - 0.5) * (iw - 22);
+        }
+        if (b.y > surfY + 6) {
+          ctx.fillStyle = `rgba(255,255,255,${b.alpha})`;
+          ctx.beginPath();
+          ctx.arc(b.x + Math.sin(time * 2 + b.y * 0.05) * 3, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      const baseRefract = ctx.createLinearGradient(bx, by + bh - bottomThick, bx, by + bh);
+      baseRefract.addColorStop(0, rgb(cTop, 0.34));
+      baseRefract.addColorStop(0.55, rgb(cMid, 0.22));
+      baseRefract.addColorStop(1, "rgba(255,255,255,0.28)");
+      ctx.fillStyle = baseRefract;
+      roundRectPath(ctx, bx + 6, by + bh - bottomThick + 2, bw - 12, bottomThick - 6, 16);
+      ctx.fill();
+
+      const leftHighlight = ctx.createLinearGradient(bx + 6, 0, bx + 26, 0);
+      leftHighlight.addColorStop(0, "rgba(255,255,255,0.42)");
+      leftHighlight.addColorStop(0.45, "rgba(255,255,255,0.12)");
+      leftHighlight.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = leftHighlight;
+      roundRectPath(ctx, bx + 5, by + 12, 22, bh - 24, 10);
+      ctx.fill();
+
+      const rightHighlight = ctx.createLinearGradient(bx + bw - 22, 0, bx + bw - 4, 0);
+      rightHighlight.addColorStop(0, "rgba(255,255,255,0)");
+      rightHighlight.addColorStop(1, "rgba(255,255,255,0.3)");
+      ctx.fillStyle = rightHighlight;
+      roundRectPath(ctx, bx + bw - 22, by + 16, 16, bh - 32, 8);
+      ctx.fill();
+
+      roundRectPath(ctx, bx, by, bw, bh, 26);
+      ctx.strokeStyle = "rgba(255,255,255,0.34)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      const lw = 132, lh = 114, lx = -lw / 2, ly = -22;
+      ctx.fillStyle = "rgba(0,0,0,0.38)";
+      roundRectPath(ctx, lx + 2, ly + 6, lw, lh, 8);
+      ctx.fill();
+
+      const labGrad = ctx.createLinearGradient(lx, ly, lx + lw, ly + lh);
+      labGrad.addColorStop(0, "#faf6ee");
+      labGrad.addColorStop(0.55, "#efe8da");
+      labGrad.addColorStop(1, "#dfd5c3");
+      ctx.fillStyle = labGrad;
+      roundRectPath(ctx, lx, ly, lw, lh, 7);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(180, 138, 66, 0.72)";
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, lx + 6, ly + 6, lw - 12, lh - 12, 4);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#161412";
+      ctx.font = "600 13px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText("NOIR ATELIER", 0, ly + 28);
+
+      ctx.fillStyle = "#8a6d3b";
+      ctx.font = "600 7.5px 'Space Grotesk', sans-serif";
+      ctx.fillText(s.name, 0, ly + 43);
+
+      ctx.strokeStyle = "rgba(22,20,18,0.18)";
+      ctx.beginPath();
+      ctx.moveTo(-36, ly + 53);
+      ctx.lineTo(36, ly + 53);
+      ctx.stroke();
+
+      ctx.fillStyle = shimmerPhase > 0.1 ? s.accent : "#151311";
+      ctx.font = "700 13.5px 'Space Grotesk', sans-serif";
+      ctx.fillText(engravingText.slice(0, 12), 0, ly + 74);
+
+      ctx.fillStyle = "rgba(22,20,18,0.55)";
+      ctx.font = "500 7px 'Inter', sans-serif";
+      ctx.fillText("EXTRAIT DE PARFUM • 100ML", 0, ly + 95);
+
+      if (shimmerPhase > 0.01) {
+        ctx.save();
+        roundRectPath(ctx, lx, ly, lw, lh, 7);
+        ctx.clip();
+        const sx = lx - 40 + (1 - shimmerPhase) * (lw + 100);
+        const sg = ctx.createLinearGradient(sx - 24, ly, sx + 24, ly + lh);
+        sg.addColorStop(0, "rgba(255,255,255,0)");
+        sg.addColorStop(0.5, "rgba(255,232,175,0.65)");
+        sg.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(lx, ly, lw, lh);
+        ctx.restore();
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
+</body>
+</html>

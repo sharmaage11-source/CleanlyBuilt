@@ -16,6 +16,17 @@ const PORTFOLIO_CATEGORIES = [
 
 const PORTFOLIO_PROJECTS = [
   {
+    title: "NOIR ATELIER — Bespoke Perfume Lab",
+    category: "ecommerce",
+    badge: "Interactive Concept • Live",
+    gradient: "linear-gradient(135deg, #ff6b2b, #141418)",
+    description:
+      "Interactive 3D fragrance studio where shoppers pour live botanical notes, spray volumetric perfume mist, and engrave their own bottle in real time.",
+    tags: ["Interactive 3D", "Liquid Physics", "Luxury D2C"],
+    liveUrl: "https://cleanlybuilt.in/demos/noir-atelier.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
     title: "ShopLink India",
     category: "saas",
     badge: "SaaS & Tech • Live",
