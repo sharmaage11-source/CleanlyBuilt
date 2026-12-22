@@ -275,6 +275,8 @@ const portfolioGrid = document.getElementById("portfolioGrid");
 let activeCategory = "all";
 let activeProjectType = "all"; // "all" | "website" | "demo"
 let liveProjects = Array.isArray(PORTFOLIO_PROJECTS) ? [...PORTFOLIO_PROJECTS] : [];
+let activeFrameObserver = null;
+let activeSyncCarousel = null;
 
 function isInteractiveDemoProject(proj) {
   const url = String(proj.live_url !== undefined ? proj.live_url : proj.liveUrl || "");
@@ -394,7 +396,12 @@ function renderPortfolioCards() {
           </div>
           ${
             canPreview
-              ? `<div class="work-preview-frame-wrap">
+              ? `<div class="work-preview-frame-wrap" style="background:${escapeHtml(proj.gradient || "linear-gradient(135deg,#18181b,#27272a)")};">
+                   <div class="work-preview-placeholder" aria-hidden="true">
+                     <span class="work-ph-pill">${escapeHtml(proj.badge)}</span>
+                     <strong>${escapeHtml(proj.title)}</strong>
+                     <small>Loading live interactive preview…</small>
+                   </div>
                    <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
                    <div class="work-frame-overlay">
                      <span>Hover to scroll live site</span>
@@ -447,33 +454,105 @@ function renderPortfolioCards() {
   }
   syncPreviewScales();
 
-  // Gently load live website previews once near viewport (deferred slightly so scrolling stays 60fps!)
-  const loadCardFrame = (card) => {
-    syncPreviewScales();
+  // Viewport-virtualized iframe loader:
+  // 1) Never loads below-the-fold iframes on initial page paint (keeps PageSpeed 98+)
+  // 2) Caps simultaneous active iframes (3 mobile / 5 desktop) and unloads far-offscreen demos so scrolling stays 60fps!
+  if (activeFrameObserver) {
+    activeFrameObserver.disconnect();
+    activeFrameObserver = null;
+  }
+
+  const loadedCards = new Set();
+  const pendingTimers = new WeakMap();
+  const getMaxLiveFrames = () => (window.innerWidth <= 768 ? 3 : 5);
+
+  const isCardInViewportRange = (card, padY = 180, padX = 240) => {
+    const r = card.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return false;
+    return (
+      r.bottom > -padY &&
+      r.top < window.innerHeight + padY &&
+      r.right > -padX &&
+      r.left < window.innerWidth + padX
+    );
+  };
+
+  const unloadCardFrame = (card) => {
+    const t = pendingTimers.get(card);
+    if (t) {
+      clearTimeout(t);
+      pendingTimers.delete(card);
+    }
     const iframe = card.querySelector("iframe[data-src]");
-    if (iframe && !iframe.getAttribute("src")) {
-      iframe.addEventListener("load", () => iframe.classList.add("is-loaded"), { once: true });
-      const startLoad = () => iframe.setAttribute("src", iframe.dataset.src);
-      if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(startLoad, { timeout: 600 });
-      } else {
-        setTimeout(startLoad, 220);
+    if (!iframe) return;
+    if (iframe.getAttribute("src")) {
+      iframe.classList.remove("is-loaded");
+      iframe.removeAttribute("src");
+    }
+    iframe.dataset.queued = "";
+    loadedCards.delete(card);
+  };
+
+  const enforceFrameCap = () => {
+    const cap = getMaxLiveFrames();
+    if (loadedCards.size <= cap) return;
+    for (const oldCard of Array.from(loadedCards)) {
+      if (loadedCards.size <= cap) break;
+      if (!isCardInViewportRange(oldCard, 40, 40)) {
+        unloadCardFrame(oldCard);
       }
+    }
+    // If still over cap, evict the oldest loaded card
+    for (const oldCard of Array.from(loadedCards)) {
+      if (loadedCards.size <= cap) break;
+      unloadCardFrame(oldCard);
     }
   };
 
+  const loadCardFrame = (card) => {
+    syncPreviewScales();
+    const iframe = card.querySelector("iframe[data-src]");
+    if (!iframe) return;
+    if (iframe.getAttribute("src")) {
+      // Refresh recency order
+      loadedCards.delete(card);
+      loadedCards.add(card);
+      return;
+    }
+    if (iframe.dataset.queued === "1") return;
+    iframe.dataset.queued = "1";
+
+    const timer = setTimeout(() => {
+      pendingTimers.delete(card);
+      if (!card.isConnected || !isCardInViewportRange(card, 260, 320)) {
+        iframe.dataset.queued = "";
+        return;
+      }
+      loadedCards.add(card);
+      enforceFrameCap();
+      iframe.addEventListener("load", () => {
+        if (iframe.getAttribute("src")) iframe.classList.add("is-loaded");
+      }, { once: true });
+      iframe.setAttribute("src", iframe.dataset.src);
+    }, 140);
+    pendingTimers.set(card, timer);
+  };
+
   if ("IntersectionObserver" in window) {
-    const frameObserver = new IntersectionObserver((entries, obs) => {
+    activeFrameObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           loadCardFrame(entry.target);
-          obs.unobserve(entry.target);
+        } else if (!isCardInViewportRange(entry.target, 520, 480)) {
+          unloadCardFrame(entry.target);
         }
       });
-    }, { rootMargin: "120px 360px" });
-    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => frameObserver.observe(card));
+    }, { rootMargin: "160px 220px", threshold: 0.01 });
+    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => activeFrameObserver.observe(card));
   } else {
-    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach(loadCardFrame);
+    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card, i) => {
+      if (i < getMaxLiveFrames()) loadCardFrame(card);
+    });
   }
 
   // Homepage Horizontal Peek Carousel Controls (Left/Right Arrows + Dots + Edge Peek Fade)
@@ -511,12 +590,22 @@ function renderPortfolioCards() {
         dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
       }
 
-      // Eagerly load any peeking card coming into horizontal range
+      // Only load cards when carousel is ACTUALLY near vertical viewport too!
+      const gridRect = portfolioGrid.getBoundingClientRect();
+      const carouselNearY = gridRect.top < window.innerHeight + 220 && gridRect.bottom > -220;
+      if (!carouselNearY) return;
+
       liveCards.forEach((card) => {
         const rect = card.getBoundingClientRect();
-        if (rect.left < window.innerWidth + 320) loadCardFrame(card);
+        if (rect.left < window.innerWidth + 240 && rect.right > -140) {
+          loadCardFrame(card);
+        } else if (rect.right < -420 || rect.left > window.innerWidth + 480) {
+          unloadCardFrame(card);
+        }
       });
     };
+
+    activeSyncCarousel = syncCarouselUI;
 
     if (!portfolioGrid.dataset.carouselBound) {
       portfolioGrid.dataset.carouselBound = "1";
@@ -538,10 +627,12 @@ function renderPortfolioCards() {
           portfolioGrid.scrollTo({ left: idx * getStep(), behavior: "smooth" });
         });
       }
-      portfolioGrid.addEventListener("scroll", syncCarouselUI, { passive: true });
+      portfolioGrid.addEventListener("scroll", () => {
+        if (activeSyncCarousel) activeSyncCarousel();
+      }, { passive: true });
       window.addEventListener("resize", () => {
         syncPreviewScales();
-        syncCarouselUI();
+        if (activeSyncCarousel) activeSyncCarousel();
       }, { passive: true });
     }
     requestAnimationFrame(syncCarouselUI);
