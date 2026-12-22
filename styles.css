@@ -1510,16 +1510,42 @@ a { color: inherit; text-decoration: none; }
 .work-card.has-thumb.is-inview .work-preview-thumb {
   animation-play-state: running;
 }
+.work-card.has-thumb.is-running-live .work-preview-thumb {
+  animation-play-state: paused;
+}
+.work-hover-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 1280px;
+  height: 860px;
+  border: 0;
+  transform-origin: top left;
+  transform: scale(var(--preview-scale, 0.36));
+  pointer-events: none;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: hoverLiveScroll 11s ease-in-out infinite alternate;
+}
+.work-hover-iframe.is-loaded {
+  opacity: 1;
+}
+@keyframes hoverLiveScroll {
+  0%, 14% { transform: scale(var(--preview-scale, 0.36)) translateY(0px); }
+  86%, 100% { transform: scale(var(--preview-scale, 0.36)) translateY(-130px); }
+}
 @keyframes thumbLivePan {
   0%   { transform: scale(1.03) translate3d(0%, 0%, 0); }
-  33%  { transform: scale(1.12) translate3d(-2.2%, -2.8%, 0); }
-  66%  { transform: scale(1.10) translate3d(2.2%, 1.8%, 0); }
+  33%  { transform: scale(1.13) translate3d(-2.4%, -3%, 0); }
+  66%  { transform: scale(1.11) translate3d(2.4%, 2%, 0); }
   100% { transform: scale(1.03) translate3d(0%, 0%, 0); }
 }
 @keyframes thumbAutoScroll {
-  0%, 8%   { transform: translate3d(0, 0, 0); }
+  0%, 6%   { transform: translate3d(0, 0, 0); }
   46%, 54% { transform: translate3d(0, calc(-100% + var(--preview-box-h, 270px)), 0); }
-  92%, 100% { transform: translate3d(0, 0, 0); }
+  94%, 100% { transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-preview-thumb,

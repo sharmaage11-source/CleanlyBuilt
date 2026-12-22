@@ -338,23 +338,23 @@ function cleanDisplayHost(url) {
 }
 
 const DEMO_THUMB_MAP = {
-  "noir-atelier.html": "demos/thumbs/noir-atelier.jpg",
-  "1.utsav-hampers.html": "demos/thumbs/1-utsav-hampers.jpg",
-  "2. drape-clothing.html": "demos/thumbs/2-drape-clothing.jpg",
-  "3. tiny-cloud-kids.html": "demos/thumbs/3-tiny-cloud-kids.jpg",
-  "4. atelier-vastu-interiors.html": "demos/thumbs/4-atelier-vastu-interiors.jpg",
-  "5. grand-aurelia-hotel.html": "demos/thumbs/5-grand-aurelia-hotel.jpg",
-  "6. ocular-studio-eyewear.html": "demos/thumbs/6-ocular-studio-eyewear.jpg",
-  "7. velvet-crumb-bakery-6.html": "demos/thumbs/7-velvet-crumb-bakery-6.jpg",
-  "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg",
-  "9. roast-lab-coffee.html": "demos/thumbs/9-roast-lab-coffee.jpg",
-  "10. packcraft-packaging-4.html": "demos/thumbs/10-packcraft-packaging-4.jpg",
-  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg"
+  "noir-atelier.html": "demos/thumbs/noir-atelier.jpg?v=2",
+  "1.utsav-hampers.html": "demos/thumbs/1-utsav-hampers.jpg?v=2",
+  "2. drape-clothing.html": "demos/thumbs/2-drape-clothing.jpg?v=2",
+  "3. tiny-cloud-kids.html": "demos/thumbs/3-tiny-cloud-kids.jpg?v=2",
+  "4. atelier-vastu-interiors.html": "demos/thumbs/4-atelier-vastu-interiors.jpg?v=2",
+  "5. grand-aurelia-hotel.html": "demos/thumbs/5-grand-aurelia-hotel.jpg?v=2",
+  "6. ocular-studio-eyewear.html": "demos/thumbs/6-ocular-studio-eyewear.jpg?v=2",
+  "7. velvet-crumb-bakery-6.html": "demos/thumbs/7-velvet-crumb-bakery-6.jpg?v=2",
+  "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg?v=2",
+  "9. roast-lab-coffee.html": "demos/thumbs/9-roast-lab-coffee.jpg?v=2",
+  "10. packcraft-packaging-4.html": "demos/thumbs/10-packcraft-packaging-4.jpg?v=2",
+  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg?v=2"
 };
 
 const HOST_THUMB_MAP = {
-  "shoplink-india.netlify.app": "demos/thumbs/shoplink-india.jpg",
-  "baskea.com": "demos/thumbs/baskea.jpg"
+  "shoplink-india.netlify.app": "demos/thumbs/shoplink-india.jpg?v=2",
+  "baskea.com": "demos/thumbs/baskea.jpg?v=2"
 };
 
 let thumbsPreloaded = false;
@@ -511,9 +511,9 @@ function renderPortfolioCards() {
     `;
   }).join("");
 
-  // Dynamically scale always-visible mini-browser iframes to exact frame width
+  // Dynamically scale mini-browser iframes (including single-hover live previews) to exact frame width
   function syncPreviewScales() {
-    portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => {
+    portfolioGrid.querySelectorAll(".work-card.has-preview, .work-card.has-thumb").forEach((card) => {
       const wrap = card.querySelector(".work-preview-frame-wrap");
       const w = (wrap && wrap.clientWidth) || card.clientWidth || 480;
       card.style.setProperty("--preview-scale", (w / 1280).toFixed(4));
@@ -728,10 +728,66 @@ function renderPortfolioCards() {
       entries.forEach((entry) => {
         entry.target.classList.toggle("is-inview", entry.isIntersecting);
       });
-    }, { rootMargin: "80px 120px", threshold: 0.01 });
-    portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card) => activeThumbObserver.observe(card));
+    }, { rootMargin: "120px 180px", threshold: 0.01 });
+    portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card, i) => {
+      if (i < 4) card.classList.add("is-inview");
+      activeThumbObserver.observe(card);
+    });
   } else {
     portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card) => card.classList.add("is-inview"));
+  }
+
+  // Hover-to-Run Real Live Website/Demo INSIDE the hovered card (Max 1 active iframe at a time -> ZERO lag!)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let activeHoverCard = null;
+    let hoverMountTimer = null;
+
+    const clearHoverLive = (card) => {
+      if (hoverMountTimer) {
+        clearTimeout(hoverMountTimer);
+        hoverMountTimer = null;
+      }
+      if (!card) return;
+      const liveFrame = card.querySelector(".work-hover-iframe");
+      if (liveFrame) liveFrame.remove();
+      const pill = card.querySelector(".work-live-pill");
+      if (pill) pill.textContent = "● Live";
+      card.classList.remove("is-running-live");
+      if (activeHoverCard === card) activeHoverCard = null;
+    };
+
+    portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card) => {
+      const url = card.dataset.previewUrl;
+      const wrap = card.querySelector(".work-preview-frame-wrap");
+      if (!url || !wrap) return;
+
+      card.addEventListener("mouseenter", () => {
+        if (activeHoverCard && activeHoverCard !== card) clearHoverLive(activeHoverCard);
+        if (hoverMountTimer) clearTimeout(hoverMountTimer);
+        hoverMountTimer = setTimeout(() => {
+          if (!card.matches(":hover")) return;
+          syncPreviewScales();
+          const iframe = document.createElement("iframe");
+          iframe.className = "work-hover-iframe";
+          iframe.tabIndex = -1;
+          iframe.title = "Running live preview";
+          iframe.addEventListener("load", () => {
+            if (!iframe.isConnected) return;
+            iframe.classList.add("is-loaded");
+            card.classList.add("is-running-live");
+            const pill = card.querySelector(".work-live-pill");
+            if (pill) pill.textContent = "● Running Live";
+          }, { once: true });
+          iframe.src = url;
+          wrap.appendChild(iframe);
+          activeHoverCard = card;
+        }, 100);
+      });
+
+      card.addEventListener("mouseleave", () => {
+        clearHoverLive(card);
+      });
+    });
   }
 
   // Pure-CSS hover lift replaces heavy JS pointermove 3D tilt for locked 60-120fps scrolling!
