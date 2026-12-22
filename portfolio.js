@@ -14,7 +14,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "NOIR ATELIER — Bespoke Perfume Lab",
     category: "ecommerce",
-    badge: "Interactive Concept • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #ff6b2b, #141418)",
     description:
       "Interactive 3D fragrance studio where shoppers pour botanical notes, spray volumetric perfume mist, and engrave their own bottle live.",
@@ -25,7 +25,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "Utsav Royale — Gift Hampers Builder",
     category: "ecommerce",
-    badge: "Hampers Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #e8b85a, #420f20)",
     description:
       "Interactive wedding & corporate hamper composer where items fly into a 6-slot velvet gift box with silk ribbon tie animation.",
@@ -36,7 +36,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "DRAPE STUDIO — Boutique Apparel Rack",
     category: "ecommerce",
-    badge: "Clothing Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #a8462a, #1c1d22)",
     description:
       "Interactive streetwear & clothing store featuring a live swinging boutique garment rail with real pendulum physics and fit specs.",
@@ -47,7 +47,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "Tiny Cloud — Organic Kids Outfit Lab",
     category: "ecommerce",
-    badge: "Kids Wear Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #ff6b4a, #38bdf8)",
     description:
       "Playful mix-and-match organic kids clothing builder where parents snap graphic tees and comfy bottoms together by age size.",
@@ -58,7 +58,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "ATELIER VASTU — Architecture & Interiors",
     category: "business",
-    badge: "Interiors Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #b46936, #1c1917)",
     description:
       "Interactive day-to-night interior showcase where dragging the Sun-to-Moon slider lights up cove LEDs & swaps marble and walnut surfaces live.",
@@ -69,7 +69,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "THE GRAND AURELIA — Luxury Hotel & Resort",
     category: "business",
-    badge: "Hotel & Resort Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #e6bf73, #1e1b4b)",
     description:
       "Panoramic arched lakeview suite experience switching Morning Mist, Golden Sunset, and Starry Bonfire Night with a live direct-booking rate bar.",
@@ -80,7 +80,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "OCULAR STUDIO — Polarized Eyewear Lab",
     category: "ecommerce",
-    badge: "Eyewear Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #f59e0b, #0c0d11)",
     description:
       "Interactive look-through-the-lens sunglasses studio where dragging frames across sunlit ocean glare reveals real-time polarized optical tints.",
@@ -91,7 +91,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "Velvet Crumb — Patisserie Conveyor & Box",
     category: "ecommerce",
-    badge: "Bakery Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #e35d7a, #2b1810)",
     description:
       "Warm cream patisserie website with a live moving pastry conveyor belt, drop-into-pink-box physics, ribbon lid & vintage bakery receipt.",
@@ -102,7 +102,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "ZARI & LOOM — Virtual Saree Model Studio",
     category: "ecommerce",
-    badge: "Ethnic Wear Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #6e1022, #c9963b)",
     description:
       "Interactive silk saree try-on featuring a live model wearing handloom silks with height & hairstyle switcher, zari borders & curved silk rail.",
@@ -113,7 +113,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "ROAST LAB — Latte Art & Cup Studio",
     category: "ecommerce",
-    badge: "Cafe & Coffee Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #e09145, #16100c)",
     description:
       "Interactive cafe roastery where visitors switch 5 live barista latte art designs, 4 ceramic/glass cup styles & roast intensity with rising steam.",
@@ -124,7 +124,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "PACKCRAFT — Live 3D Packaging Conveyor",
     category: "business",
-    badge: "Packaging Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #c49363, #121318)",
     description:
       "Swiss Bento-Grid packaging studio starring a live isometric factory conveyor line that foil-stamps your typed brand name onto custom boxes.",
@@ -135,7 +135,7 @@ const PORTFOLIO_PROJECTS = [
   {
     title: "APEX GLOSS — Car Detailing & PPF Showroom",
     category: "business",
-    badge: "Auto Studio Demo • Live",
+    badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #ff4d00, #0d0f15)",
     description:
       "Interactive showroom configurator with GT Coupe, SUV & Sedan models, 9H Ceramic vs Satin PPF, forged alloys, LED beams & wipe-to-polish buffing.",

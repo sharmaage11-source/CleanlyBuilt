@@ -336,6 +336,31 @@ function cleanDisplayHost(url) {
   }
 }
 
+const DEMO_THUMB_MAP = {
+  "1.utsav-hampers.html": "demos/thumbs/1-utsav-hampers.jpg",
+  "2. drape-clothing.html": "demos/thumbs/2-drape-clothing.jpg",
+  "3. tiny-cloud-kids.html": "demos/thumbs/3-tiny-cloud-kids.jpg",
+  "4. atelier-vastu-interiors.html": "demos/thumbs/4-atelier-vastu-interiors.jpg",
+  "5. grand-aurelia-hotel.html": "demos/thumbs/5-grand-aurelia-hotel.jpg",
+  "6. ocular-studio-eyewear.html": "demos/thumbs/6-ocular-studio-eyewear.jpg",
+  "7. velvet-crumb-bakery-6.html": "demos/thumbs/7-velvet-crumb-bakery-6.jpg",
+  "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg",
+  "9. roast-lab-coffee.html": "demos/thumbs/9-roast-lab-coffee.jpg",
+  "10. packcraft-packaging-4.html": "demos/thumbs/10-packcraft-packaging-4.jpg",
+  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg"
+};
+
+function getFastThumbPath(url) {
+  if (!url) return "";
+  try {
+    const pathname = decodeURIComponent(new URL(url, window.location.href).pathname);
+    const file = pathname.split("/").pop() || "";
+    return DEMO_THUMB_MAP[file] || "";
+  } catch {
+    return "";
+  }
+}
+
 function renderPortfolioCards() {
   if (!portfolioGrid) return;
   const maxLimit = Number(portfolioGrid.dataset.limit || 0);
@@ -381,13 +406,15 @@ function renderPortfolioCards() {
 
   portfolioGrid.innerHTML = filtered.map((proj) => {
     const url = proj.live_url !== undefined ? proj.live_url : proj.liveUrl;
-    const cta = proj.cta_label || proj.ctaLabel || "Visit Live Site →";
+    const isDemo = isInteractiveDemoProject(proj);
+    const displayBadge = isDemo ? "Interactive Demo • Live" : proj.badge;
+    const cta = isDemo ? "Try Live Demo →" : (proj.cta_label || proj.ctaLabel || "Visit Live Site →");
     const tags = Array.isArray(proj.tags) ? proj.tags : [];
     const canPreview = isEmbeddableSite(url);
+    const thumbPath = canPreview ? getFastThumbPath(url) : "";
     const hostLabel = url ? cleanDisplayHost(url) : "cleanlybuilt.in/preview";
     return `
-      <article class="work-card ${canPreview ? "has-preview" : ""}" data-preview-url="${canPreview ? escapeHtml(url) : ""}">
-        <div class="work-spotlight" aria-hidden="true"></div>
+      <article class="work-card ${canPreview ? (thumbPath ? "has-thumb" : "has-preview") : ""}" data-preview-url="${canPreview ? escapeHtml(url) : ""}">
         <div class="work-browser">
           <div class="work-preview-bar">
             <span class="work-preview-dots"><i></i><i></i><i></i></span>
@@ -395,21 +422,29 @@ function renderPortfolioCards() {
             <span class="work-live-pill">${canPreview ? "● Live" : "Studio"}</span>
           </div>
           ${
-            canPreview
+            canPreview && thumbPath
+              ? `<div class="work-preview-frame-wrap is-thumb-card" style="background:${escapeHtml(proj.gradient || "linear-gradient(135deg,#18181b,#27272a)")};" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">
+                   <img class="work-preview-thumb" src="${escapeHtml(thumbPath)}" alt="${escapeHtml(proj.title)} live preview" loading="lazy" decoding="async" />
+                   <div class="work-frame-overlay">
+                     <span>Click to try interactive demo</span>
+                     <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Live Preview</button>
+                   </div>
+                 </div>`
+              : canPreview
               ? `<div class="work-preview-frame-wrap" style="background:${escapeHtml(proj.gradient || "linear-gradient(135deg,#18181b,#27272a)")};">
                    <div class="work-preview-placeholder" aria-hidden="true">
-                     <span class="work-ph-pill">${escapeHtml(proj.badge)}</span>
+                     <span class="work-ph-pill">${escapeHtml(displayBadge)}</span>
                      <strong>${escapeHtml(proj.title)}</strong>
-                     <small>Loading live interactive preview…</small>
+                     <small>Loading live preview…</small>
                    </div>
                    <iframe class="work-preview-iframe" data-src="${escapeHtml(url)}" loading="lazy" tabindex="-1" title="${escapeHtml(proj.title)} live preview"></iframe>
                    <div class="work-frame-overlay">
-                     <span>Hover to scroll live site</span>
-                     <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Expand</button>
+                     <span>${isDemo ? "Click Expand to try live demo" : "Hover to scroll live site"}</span>
+                     <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Live Preview</button>
                    </div>
                  </div>`
               : `<div class="work-wireframe-stage" style="background:${proj.gradient || "linear-gradient(135deg,#18181b,#3f3f46)"}">
-                   <span class="work-pill">${escapeHtml(proj.badge)}</span>
+                   <span class="work-pill">${escapeHtml(displayBadge)}</span>
                    <div class="work-wireframe-mock">
                      <div class="wf-bar-lg"></div>
                      <div class="wf-bar-sm"></div>
@@ -421,7 +456,7 @@ function renderPortfolioCards() {
         <div class="work-body" style="position:relative;z-index:2;padding:6px 8px 8px;">
           <div class="work-card-head">
             <h3>${escapeHtml(proj.title)}</h3>
-            <span class="work-cat-chip">${escapeHtml(proj.badge)}</span>
+            <span class="work-cat-chip">${escapeHtml(displayBadge)}</span>
           </div>
           <p>${escapeHtml(proj.description)}</p>
           <div class="work-tags">
@@ -464,7 +499,7 @@ function renderPortfolioCards() {
 
   const loadedCards = new Set();
   const pendingTimers = new WeakMap();
-  const getMaxLiveFrames = () => (window.innerWidth <= 768 ? 3 : 5);
+  const getMaxLiveFrames = () => (window.innerWidth <= 768 ? 1 : 2);
 
   const isCardInViewportRange = (card, padY = 180, padX = 240) => {
     const r = card.getBoundingClientRect();
@@ -638,45 +673,7 @@ function renderPortfolioCards() {
     requestAnimationFrame(syncCarouselUI);
   }
 
-  // Option 3: Smooth 3D Card Tilt + Cursor Spotlight (Only active on hover, zero scroll overhead!)
-  const canHoverTilt =
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (canHoverTilt) {
-    portfolioGrid.querySelectorAll(".work-card").forEach((card) => {
-      const glow = card.querySelector(".work-spotlight");
-      let tiltRaf = false;
-      let latestX = 0.5;
-      let latestY = 0.5;
-
-      const applyTilt = () => {
-        tiltRaf = false;
-        const rotY = (latestX - 0.5) * 9;
-        const rotX = (0.5 - latestY) * 7;
-        card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
-        if (glow) {
-          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-          const glowColor = isDark ? "rgba(16, 185, 129, 0.16)" : "rgba(255, 77, 0, 0.14)";
-          glow.style.background = `radial-gradient(280px circle at ${(latestX * 100).toFixed(1)}% ${(latestY * 100).toFixed(1)}%, ${glowColor}, transparent 65%)`;
-        }
-      };
-
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        latestX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        latestY = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-        if (!tiltRaf) {
-          tiltRaf = true;
-          window.requestAnimationFrame(applyTilt);
-        }
-      });
-
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
+  // Pure-CSS hover lift replaces heavy JS pointermove 3D tilt for locked 60-120fps scrolling!
 }
 
 window.addEventListener("resize", () => {
@@ -704,10 +701,11 @@ function closeLivePreview() {
 
 if (portfolioGrid && previewModal) {
   portfolioGrid.addEventListener("click", (e) => {
-    const btn = e.target.closest(".preview-btn-mini");
-    if (!btn) return;
-    const url = btn.dataset.modalUrl;
-    previewModalTitle.textContent = btn.dataset.modalTitle + " — Live Preview";
+    const trigger = e.target.closest(".preview-btn-mini, .work-preview-frame-wrap.is-thumb-card");
+    if (!trigger) return;
+    const url = trigger.dataset.modalUrl;
+    if (!url) return;
+    previewModalTitle.textContent = trigger.dataset.modalTitle + " — Live Preview";
     previewModalUrl.textContent = url;
     previewModalOpenLink.href = url;
     previewModalIframe.setAttribute("src", url);

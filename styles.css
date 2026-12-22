@@ -1484,6 +1484,21 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.72rem;
   opacity: 0.78;
 }
+.work-preview-frame-wrap.is-thumb-card {
+  cursor: pointer;
+}
+.work-preview-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.work-card.has-thumb:hover .work-preview-thumb {
+  transform: scale(1.045);
+}
 .work-preview-iframe {
   position: relative;
   z-index: 2;
