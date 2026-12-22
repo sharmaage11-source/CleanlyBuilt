@@ -337,6 +337,7 @@ function cleanDisplayHost(url) {
 }
 
 const DEMO_THUMB_MAP = {
+  "noir-atelier.html": "demos/thumbs/noir-atelier.jpg",
   "1.utsav-hampers.html": "demos/thumbs/1-utsav-hampers.jpg",
   "2. drape-clothing.html": "demos/thumbs/2-drape-clothing.jpg",
   "3. tiny-cloud-kids.html": "demos/thumbs/3-tiny-cloud-kids.jpg",
@@ -350,10 +351,37 @@ const DEMO_THUMB_MAP = {
   "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg"
 };
 
+const HOST_THUMB_MAP = {
+  "shoplink-india.netlify.app": "demos/thumbs/shoplink-india.jpg",
+  "baskea.com": "demos/thumbs/baskea.jpg"
+};
+
+let thumbsPreloaded = false;
+function warmThumbCache() {
+  if (thumbsPreloaded) return;
+  thumbsPreloaded = true;
+  const all = [...Object.values(DEMO_THUMB_MAP), ...Object.values(HOST_THUMB_MAP)];
+  const run = () => {
+    all.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    });
+  };
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    setTimeout(run, 350);
+  }
+}
+
 function getFastThumbPath(url) {
   if (!url) return "";
   try {
-    const pathname = decodeURIComponent(new URL(url, window.location.href).pathname);
+    const parsed = new URL(url, window.location.href);
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    if (HOST_THUMB_MAP[host]) return HOST_THUMB_MAP[host];
+    const pathname = decodeURIComponent(parsed.pathname);
     const file = pathname.split("/").pop() || "";
     return DEMO_THUMB_MAP[file] || "";
   } catch {
@@ -404,7 +432,7 @@ function renderPortfolioCards() {
     return;
   }
 
-  portfolioGrid.innerHTML = filtered.map((proj) => {
+  portfolioGrid.innerHTML = filtered.map((proj, idx) => {
     const url = proj.live_url !== undefined ? proj.live_url : proj.liveUrl;
     const isDemo = isInteractiveDemoProject(proj);
     const displayBadge = isDemo ? "Interactive Demo • Live" : proj.badge;
@@ -413,6 +441,8 @@ function renderPortfolioCards() {
     const canPreview = isEmbeddableSite(url);
     const thumbPath = canPreview ? getFastThumbPath(url) : "";
     const hostLabel = url ? cleanDisplayHost(url) : "cleanlybuilt.in/preview";
+    const imgLoading = idx < 6 ? "eager" : "lazy";
+    const imgPriority = idx < 3 ? ' fetchpriority="high"' : "";
     return `
       <article class="work-card ${canPreview ? (thumbPath ? "has-thumb" : "has-preview") : ""}" data-preview-url="${canPreview ? escapeHtml(url) : ""}">
         <div class="work-browser">
@@ -423,10 +453,10 @@ function renderPortfolioCards() {
           </div>
           ${
             canPreview && thumbPath
-              ? `<div class="work-preview-frame-wrap is-thumb-card" style="background:${escapeHtml(proj.gradient || "linear-gradient(135deg,#18181b,#27272a)")};" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">
-                   <img class="work-preview-thumb" src="${escapeHtml(thumbPath)}" alt="${escapeHtml(proj.title)} live preview" loading="lazy" decoding="async" />
+              ? `<div class="work-preview-frame-wrap is-thumb-card" style="background:#0e0e11;" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">
+                   <img class="work-preview-thumb" src="${escapeHtml(thumbPath)}" alt="${escapeHtml(proj.title)} live preview" loading="${imgLoading}"${imgPriority} decoding="async" />
                    <div class="work-frame-overlay">
-                     <span>Click to try interactive demo</span>
+                     <span>${isDemo ? "Click to try interactive demo" : "Click to preview live website"}</span>
                      <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Live Preview</button>
                    </div>
                  </div>`
@@ -675,6 +705,7 @@ function renderPortfolioCards() {
   }
 
   // Pure-CSS hover lift replaces heavy JS pointermove 3D tilt for locked 60-120fps scrolling!
+  warmThumbCache();
 }
 
 window.addEventListener("resize", () => {
