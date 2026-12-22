@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTSAV ROYALE — Luxury Gift Hampers Builder | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Interactive luxury corporate & wedding gift hamper composer by CleanlyBuilt — click gourmet treats & watch them fly into your royal velvet hamper box live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #14090d;
+      --panel: rgba(34, 15, 22, 0.8);
+      --border: rgba(246, 211, 142, 0.16);
+      --text: #fff8f1;
+      --muted: rgba(255, 240, 226, 0.65);
+      --accent: #e8b85a;
+      --accent-glow: rgba(232, 184, 90, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .glow-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(660px circle at 50% 48%, var(--accent-glow), transparent 64%);
+    }
+    .topbar {
+      position: sticky; top: 0; height: 66px; padding: 0 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border); background: rgba(20, 9, 13, 0.82); backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+    .brand-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.12em; color: #fce3a8; }
+    .brand-sub { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 77, 0, 0.45); background: rgba(255, 77, 0, 0.18);
+      color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 600;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; box-shadow: 0 0 10px #ff4d00; }
+
+    .stage {
+      position: relative; z-index: 5; width: 100%; min-height: calc(100vh - 66px);
+      padding: 20px 30px 30px; display: grid; grid-template-columns: 315px 1fr 295px; gap: 22px; align-items: center;
+    }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .kicker { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 5px; }
+    .panel h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.62rem; margin-bottom: 5px; }
+    .panel-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-bottom: 13px; }
+
+    .items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .item-btn {
+      padding: 10px 9px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04); color: #fff; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px; transition: transform 0.18s, border-color 0.2s, background 0.2s;
+    }
+    .item-btn:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(255,255,255,0.08); }
+    .item-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; }
+    .item-price { font-size: 0.68rem; color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+    .item-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; }
+
+    .center-stage {
+      position: relative; min-height: 540px; height: calc(100vh - 120px); max-height: 670px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .headline { position: absolute; top: 4px; text-align: center; pointer-events: none; z-index: 6; }
+    .chip {
+      display: inline-block; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    .headline h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 3vw, 2.85rem); line-height: 1.04; }
+    .headline h1 em { font-style: italic; color: var(--accent); }
+    #hamperCanvas { width: 100%; height: 100%; display: block; }
+    .box-controls { position: absolute; bottom: 10px; display: flex; gap: 8px; z-index: 12; }
+    .ctl-btn {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(26, 12, 17, 0.88); color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .ctl-btn:hover { border-color: var(--accent); }
+
+    .box-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .box-col-btn {
+      padding: 9px 6px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .box-col-btn.active { border-color: var(--accent); color: #fff; background: rgba(255,255,255,0.1); }
+    .note-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem; outline: none; margin-bottom: 14px;
+    }
+    .slot-bar { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .slot-bar b { color: var(--accent); }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .price-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; }
+    .buy-btn {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #e8b85a, #c78122); color: #1a0d04;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 700; text-transform: uppercase; cursor: pointer;
+    }
+    .mini-note { margin-top: 9px; text-align: center; font-size: 0.71rem; color: var(--muted); }
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px;
+      background: rgba(28, 12, 18, 0.95); border: 1px solid var(--accent); color: #fff; font-size: 0.79rem; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .topbar { padding: 0 16px; }
+      .brand-sub, .hide-xs { display: none; }
+      .stage { grid-template-columns: 1fr; padding: 14px 16px 32px; gap: 15px; height: auto; }
+      .center-stage { order: -1; min-height: 430px; height: 450px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <header class="topbar">
+    <a href="../portfolio.html" class="brand">
+      <span class="brand-title">UTSAV ROYALE</span>
+      <span class="brand-sub">Bespoke Gift Hampers</span>
+    </a>
+    <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <span class="kicker">Step 01 &bull; Fill 6 Slots</span>
+      <h2>Build Your Hamper</h2>
+      <p class="panel-sub">Tap gourmet gifts below to watch them drop into your royal velvet hamper box.</p>
+      <div class="items-grid" id="itemsGrid">
+        <button type="button" class="item-btn" data-id="candle"><span class="item-top">🕯️<span class="item-price">₹450</span></span><span class="item-name">Oud Soy Candle</span></button>
+        <button type="button" class="item-btn" data-id="truffle"><span class="item-top">🍫<span class="item-price">₹380</span></span><span class="item-name">Artisan Truffles</span></button>
+        <button type="button" class="item-btn" data-id="tea"><span class="item-top">🍵<span class="item-price">₹420</span></span><span class="item-name">Kashmiri Kahwa</span></button>
+        <button type="button" class="item-btn" data-id="almonds"><span class="item-top">🌰<span class="item-price">₹340</span></span><span class="item-name">Saffron Almonds</span></button>
+        <button type="button" class="item-btn" data-id="honey"><span class="item-top">🍯<span class="item-price">₹390</span></span><span class="item-name">Forest Honey</span></button>
+        <button type="button" class="item-btn" data-id="coffee"><span class="item-top">☕<span class="item-price">₹460</span></span><span class="item-name">Estate Coffee</span></button>
+      </div>
+    </section>
+
+    <section class="center-stage">
+      <div class="headline">
+        <span class="chip">CORPORATE &bull; WEDDING &bull; FESTIVE GIFTING</span>
+        <h1>Curate Your <em>Royal Box.</em></h1>
+      </div>
+      <canvas id="hamperCanvas"></canvas>
+      <div class="box-controls">
+        <button type="button" class="ctl-btn" id="tieRibbonBtn">🎀 Tie Silk Ribbon</button>
+        <button type="button" class="ctl-btn" id="clearBoxBtn">↺ Clear Box</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="kicker">Step 02 &bull; Box &amp; Ribbon</span>
+      <h2>Personalize Gift</h2>
+      <p class="panel-sub">Switch velvet box finish and print your brand or celebration greeting card.</p>
+
+      <div class="box-colors">
+        <button type="button" class="box-col-btn active" data-box="maroon">Maroon</button>
+        <button type="button" class="box-col-btn" data-box="emerald">Emerald</button>
+        <button type="button" class="box-col-btn" data-box="ivory">Ivory Gold</button>
+      </div>
+
+      <input type="text" id="cardNote" class="note-input" maxlength="22" value="WITH WARM WISHES" placeholder="GIFT CARD MESSAGE" />
+
+      <div class="slot-bar"><span>Hamper Slots Filled</span><b id="slotCount">3 / 6</b></div>
+
+      <div class="price-row">
+        <div>
+          <span class="price-val" id="priceVal">₹1,750</span>
+          <div style="font-size:0.72rem;color:var(--muted);">Includes Rigid Box + Ribbon</div>
+        </div>
+      </div>
+
+      <button type="button" class="buy-btn" id="buyBtn">Request Bulk / Single Order &rarr;</button>
+      <div class="mini-note">Interactive Concept by <a href="../index.html" style="color:#ff783d;text-decoration:none;font-weight:600;">CleanlyBuilt.in</a></div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Hamper Ready</div>
+
+  <script>
+    const ITEMS = {
+      candle: { label: "Oud Candle", icon: "🕯️", price: 450, col: "#f2a65a" },
+      truffle: { label: "Truffles", icon: "🍫", price: 380, col: "#8c4a2f" },
+      tea: { label: "Kahwa Tin", icon: "🍵", price: 420, col: "#5da66b" },
+      almonds: { label: "Almonds", icon: "🌰", price: 340, col: "#d9924c" },
+      honey: { label: "Raw Honey", icon: "🍯", price: 390, col: "#e8b93c" },
+      coffee: { label: "Coffee Jar", icon: "☕", price: 460, col: "#a66c49" }
+    };
+    const BOXES = {
+      maroon: { outer: "#5c1428", inner: "#360a16", rim: "#e8b85a", ribbon: "#e8b85a" },
+      emerald: { outer: "#114736", inner: "#08291f", rim: "#e8b85a", ribbon: "#f5d78e" },
+      ivory: { outer: "#ebe0cf", inner: "#cfc0a8", rim: "#b88933", ribbon: "#b52840" }
+    };
+
+    const canvas = document.getElementById("hamperCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 540, H = 540, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(360, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let boxTheme = "maroon", cardMsg = "WITH WARM WISHES", ribbonTied = false, ribbonAnim = 0;
+    const slots = [
+      { id: "candle", bounce: 0 },
+      { id: "truffle", bounce: 0 },
+      { id: "tea", bounce: 0 },
+      null, null, null
+    ];
+    const flying = [];
+    const goldConfetti = [];
+
+    function updateSummary() {
+      const filled = slots.filter(Boolean);
+      const total = 500 + filled.reduce((s, it) => s + ITEMS[it.id].price, 0);
+      document.getElementById("slotCount").textContent = `${filled.length} / 6`;
+      document.getElementById("priceVal").textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function addHamperItem(id) {
+      ribbonTied = false;
+      const idx = slots.findIndex(s => !s);
+      const targetSlot = idx === -1 ? 5 : idx;
+      if (idx === -1) slots[5] = null;
+      flying.push({ id, targetSlot, progress: 0 });
+    }
+
+    document.querySelectorAll(".item-btn").forEach(btn => {
+      btn.addEventListener("click", () => addHamperItem(btn.dataset.id));
+    });
+    document.querySelectorAll(".box-col-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        boxTheme = btn.dataset.box;
+        document.querySelectorAll(".box-col-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+    document.getElementById("cardNote").addEventListener("input", e => { cardMsg = (e.target.value || "UTSAV ROYALE").toUpperCase(); });
+    document.getElementById("clearBoxBtn").addEventListener("click", () => {
+      for (let i = 0; i < 6; i++) slots[i] = null;
+      ribbonTied = false; updateSummary();
+    });
+    document.getElementById("tieRibbonBtn").addEventListener("click", () => {
+      ribbonTied = !ribbonTied;
+      if (ribbonTied) {
+        for (let i = 0; i < 36; i++) {
+          goldConfetti.push({ x: (Math.random()-0.5)*220, y: -20, vx: (Math.random()-0.5)*5, vy: -3 - Math.random()*4, life: 1, r: 2.5 + Math.random()*3 });
+        }
+      }
+    });
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      ribbonTied = true;
+      toast.textContent = `Custom ${slots.filter(Boolean).length}-Item Hamper Ready • Interactive Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    updateSummary();
+    setTimeout(() => addHamperItem("honey"), 850);
+
+    function rr(x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+      ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+      ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+    }
+
+    function slotCenter(i) {
+      const col = i % 3, row = Math.floor(i / 3);
+      return { x: -102 + col * 102, y: -42 + row * 100 };
+    }
+
+    function render() {
+      ribbonAnim += ((ribbonTied ? 1 : 0) - ribbonAnim) * 0.1;
+      ctx.clearRect(0, 0, W, H);
+      const b = BOXES[boxTheme];
+      const sc = Math.min(1, H / 480, W / 390);
+      ctx.save(); ctx.translate(W / 2, H * 0.56); ctx.scale(sc, sc);
+
+      // Soft shadow
+      const sh = ctx.createRadialGradient(0, 128, 20, 0, 128, 210);
+      sh.addColorStop(0, "rgba(0,0,0,0.62)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 128, 210, 32, 0, 0, Math.PI*2); ctx.fill();
+
+      // Rigid Luxury Box Outer Frame
+      rr(-174, -118, 348, 236, 22);
+      ctx.fillStyle = b.outer; ctx.fill();
+      ctx.strokeStyle = b.rim; ctx.lineWidth = 3; ctx.stroke();
+
+      // Velvet Compartments (3x2)
+      for (let i = 0; i < 6; i++) {
+        const c = slotCenter(i);
+        rr(c.x - 45, c.y - 42, 90, 86, 12);
+        ctx.fillStyle = b.inner; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1.2; ctx.stroke();
+
+        const it = slots[i];
+        if (it) {
+          it.bounce *= 0.85;
+          const meta = ITEMS[it.id];
+          ctx.save();
+          ctx.translate(c.x, c.y - it.bounce);
+          rr(-35, -32, 70, 64, 11);
+          ctx.fillStyle = meta.col; ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.32)"; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.textAlign = "center";
+          ctx.font = "28px 'Segoe UI Emoji', sans-serif";
+          ctx.fillText(meta.icon, 0, 4);
+          ctx.fillStyle = "#fff";
+          ctx.font = "700 9.5px 'Space Grotesk', sans-serif";
+          ctx.fillText(meta.label, 0, 23);
+          ctx.restore();
+        } else {
+          ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.22)";
+          ctx.font = "600 10px 'Space Grotesk', sans-serif";
+          ctx.fillText("+ SLOT " + (i + 1), c.x, c.y + 4);
+        }
+      }
+
+      // Flying Items arcing smoothly into box slots!
+      for (let i = flying.length - 1; i >= 0; i--) {
+        const f = flying[i];
+        f.progress += 0.065;
+        const dst = slotCenter(f.targetSlot);
+        const t = Math.min(1, f.progress);
+        const x = -220 * (1 - t) + dst.x * t;
+        const arc = Math.sin(t * Math.PI) * 110;
+        const y = -160 * (1 - t) + dst.y * t - arc;
+        const meta = ITEMS[f.id];
+        ctx.save(); ctx.translate(x, y); ctx.scale(1 + Math.sin(t * Math.PI) * 0.25, 1 + Math.sin(t * Math.PI) * 0.25);
+        rr(-35, -32, 70, 64, 11); ctx.fillStyle = meta.col; ctx.fill();
+        ctx.textAlign = "center"; ctx.font = "28px 'Segoe UI Emoji', sans-serif"; ctx.fillText(meta.icon, 0, 6);
+        ctx.restore();
+        if (t >= 1) {
+          slots[f.targetSlot] = { id: f.id, bounce: 16 };
+          flying.splice(i, 1);
+          updateSummary();
+        }
+      }
+
+      // Silk Ribbon Wrap Animation when tied!
+      if (ribbonAnim > 0.02) {
+        ctx.save(); ctx.globalAlpha = ribbonAnim;
+        ctx.fillStyle = b.ribbon;
+        ctx.fillRect(-174, -16, 348 * ribbonAnim, 32);
+        ctx.fillRect(-16, -118, 32, 236 * ribbonAnim);
+        // Center bow loops
+        ctx.beginPath(); ctx.ellipse(-28, -8, 28, 16, -0.35, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(28, -8, 28, 16, 0.35, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#fff3d1"; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+
+      // Embossed Greeting Card below box
+      rr(-118, 134, 236, 44, 10);
+      ctx.fillStyle = "#faf3e6"; ctx.fill();
+      ctx.strokeStyle = b.rim; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#2b1610";
+      ctx.font = "700 12px 'Space Grotesk', sans-serif";
+      ctx.fillText(cardMsg.slice(0, 22), 0, 161);
+
+      for (let i = goldConfetti.length - 1; i >= 0; i--) {
+        const p = goldConfetti[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.02;
+        if (p.life <= 0) { goldConfetti.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life; ctx.fillStyle = "#fce092";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

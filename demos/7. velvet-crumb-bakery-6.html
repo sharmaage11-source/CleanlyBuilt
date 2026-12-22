@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET CRUMB — Interactive Patisserie Conveyor & Box Studio | CleanlyBuilt</title>
+  <meta name="description" content="Creative patisserie website concept by CleanlyBuilt — click pastries off a live moving bakery conveyor belt and watch them drop into your ribbon gift box with a live vintage receipt." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf5ec;
+      --espresso: #2b1810;
+      --rose: #e35d7a;
+      --caramel: #d97736;
+      --paper: #fffdf9;
+      --line: rgba(43, 24, 16, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100%; background: var(--cream); color: var(--espresso);
+      font-family: 'Inter', sans-serif; overflow-x: hidden;
+    }
+
+    /* Editorial Top Bar */
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 36px; background: rgba(251, 245, 236, 0.88);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: 'Fraunces', serif; font-size: 1.55rem; font-weight: 800; color: var(--espresso); text-decoration: none; letter-spacing: -0.02em; }
+    .logo span { color: var(--rose); font-style: italic; font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px;
+      background: var(--espresso); color: #fff; text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    /* Giant Editorial Magazine Header */
+    .hero-banner {
+      max-width: 1220px; margin: 0 auto; padding: 28px 36px 14px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-banner h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      line-height: 0.98; letter-spacing: -0.03em; max-width: 720px;
+    }
+    .hero-banner h1 em { color: var(--rose); font-style: italic; font-weight: 600; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line); font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem; font-weight: 700; color: var(--caramel); margin-bottom: 10px;
+    }
+    .hero-hint { max-width: 310px; font-size: 0.86rem; color: rgba(43,24,16,0.68); line-height: 1.5; }
+
+    /* Full-Width Animated Patisserie Conveyor Belt */
+    .belt-wrap {
+      position: relative; width: 100%; overflow: hidden;
+      padding: 20px 0 26px; margin-top: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(227,93,122,0.06) 50%, rgba(43,24,16,0.06) 100%);
+      border-top: 1px dashed var(--line); border-bottom: 2px solid var(--espresso);
+    }
+    .belt-track {
+      display: flex; gap: 18px; width: max-content;
+      animation: conveyor 24s linear infinite;
+      padding: 6px 0;
+    }
+    .belt-wrap:hover .belt-track { animation-play-state: paused; }
+    @keyframes conveyor {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .pastry-plate {
+      width: 196px; flex-shrink: 0; background: var(--paper); border: 1.5px solid var(--line);
+      border-radius: 22px; padding: 14px; cursor: pointer; text-align: center;
+      box-shadow: 0 10px 24px rgba(43,24,16,0.06);
+      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), border-color 0.2s, box-shadow 0.2s;
+    }
+    .pastry-plate:hover {
+      transform: translateY(-10px) rotate(-1.5deg);
+      border-color: var(--rose);
+      box-shadow: 0 18px 34px rgba(227,93,122,0.2);
+    }
+    .pastry-plate:active { transform: scale(0.95); }
+    .pastry-svg { width: 88px; height: 74px; margin: 0 auto 8px; display: block; }
+    .pastry-name { font-family: 'Fraunces', serif; font-size: 0.98rem; font-weight: 700; display: block; }
+    .pastry-meta { font-size: 0.72rem; color: rgba(43,24,16,0.58); display: block; margin: 2px 0 8px; }
+    .pastry-add {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      background: #fde8ed; color: #b92b4c; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+    }
+
+    /* Lower Split Stage: Live Interactive Gift Box Canvas + Vintage Bakery Receipt */
+    .lower-stage {
+      max-width: 1220px; margin: 0 auto; padding: 26px 36px 46px;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: stretch;
+    }
+    .box-stage-card {
+      position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 28px;
+      padding: 18px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(43,24,16,0.06);
+    }
+    .box-stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .box-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; }
+    .box-pills { display: flex; gap: 7px; }
+    .mini-btn {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--cream); color: var(--espresso); font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn.accent { background: var(--rose); border-color: var(--rose); color: #fff; }
+    #boxCanvas { width: 100%; height: 290px; display: block; }
+
+    /* Vintage Thermal Bakery Receipt Card */
+    .receipt-card {
+      background: #fffdf8; border: 1.5px solid var(--line); border-radius: 24px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; position: relative;
+      box-shadow: 0 20px 50px rgba(43,24,16,0.06);
+    }
+    .rcp-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed rgba(43,24,16,0.22); margin-bottom: 12px; }
+    .rcp-head strong { display: block; font-size: 0.96rem; letter-spacing: 0.08em; }
+    .rcp-head span { font-size: 0.68rem; color: rgba(43,24,16,0.58); }
+    .rcp-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 0.78rem; }
+    .rcp-row { display: flex; justify-content: space-between; gap: 8px; }
+    .rcp-total {
+      border-top: 1.5px dashed rgba(43,24,16,0.25); padding-top: 12px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 700;
+    }
+    .rcp-cta {
+      width: 100%; padding: 14px; border-radius: 14px; border: none;
+      background: var(--espresso); color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+    }
+    .rcp-cta:hover { background: var(--rose); }
+    .rcp-foot { text-align: center; font-size: 0.68rem; color: rgba(43,24,16,0.55); margin-top: 9px; font-family: 'Inter', sans-serif; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--espresso); color: #fff; font-size: 0.82rem; font-weight: 600; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav, .hero-banner, .lower-stage { padding-left: 16px; padding-right: 16px; }
+      .lower-stage { grid-template-columns: 1fr; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">Velvet <span>Crumb</span></a>
+    <div class="nav-right">
+      <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+        <span class="cb-dot"></span>
+        <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div>
+      <span class="hero-tag">✦ FRESH OUT OF THE OVEN • CLICK ANY PASTRY TO BOX IT</span>
+      <h1>Pick off the belt. <em>Build your pastry box.</em></h1>
+    </div>
+    <p class="hero-hint">Hover the live patisserie conveyor belt to pause, tap any dessert to watch it fly into your pink ribbon box, and check out via UPI in 1 tap.</p>
+  </section>
+
+  <!-- Full-Bleed Animated Bakery Conveyor Belt -->
+  <div class="belt-wrap">
+    <div class="belt-track" id="beltTrack"></div>
+  </div>
+
+  <!-- Lower Interactive Gift Box + Vintage Receipt -->
+  <section class="lower-stage">
+    <div class="box-stage-card">
+      <div class="box-stage-top">
+        <span class="box-title">Your Pink Patisserie Box (<span id="slotTxt">2 / 6</span>)</span>
+        <div class="box-pills">
+          <button type="button" class="mini-btn accent" id="lidBtn">🎀 Close &amp; Tie Lid</button>
+          <button type="button" class="mini-btn" id="clearBtn">↺ Empty Box</button>
+        </div>
+      </div>
+      <canvas id="boxCanvas"></canvas>
+    </div>
+
+    <aside class="receipt-card">
+      <div>
+        <div class="rcp-head">
+          <strong>VELVET CRUMB PATISSERIE</strong>
+          <span>FRESH BOX RECEIPT • 100% EGGLESS</span>
+        </div>
+        <div class="rcp-lines" id="rcpLines"></div>
+      </div>
+      <div>
+        <div class="rcp-total"><span>TOTAL</span><span id="rcpTotal">₹420</span></div>
+        <button type="button" class="rcp-cta" id="orderBtn">Send Box Order via WhatsApp / UPI &rarr;</button>
+        <div class="rcp-foot">Interactive Bakery Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a></div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="toast" id="toast">Box ready!</div>
+
+  <script>
+    const PASTRIES = [
+      { id: "truffle", name: "Dark Truffle Tart", meta: "70% Belgian Cocoa", price: 220, col: "#4a2013", accent: "#f59e0b", shape: "tart" },
+      { id: "berry", name: "Berry Macaron", meta: "Fresh Raspberry Cream", price: 180, col: "#ec4899", accent: "#fce7f3", shape: "macaron" },
+      { id: "pista", name: "Pistachio Croissant", meta: "Iranian Pista Glaze", price: 240, col: "#d99b43", accent: "#65a30d", shape: "croissant" },
+      { id: "biscoff", name: "Lotus Cheesecake", meta: "Warm Caramel Drip", price: 260, col: "#e09f5a", accent: "#9a3412", shape: "cupcake" },
+      { id: "matcha", name: "Matcha Tiramisu", meta: "Ceremonial Mascarpone", price: 250, col: "#84cc16", accent: "#fef9c3", shape: "tart" },
+      { id: "red", name: "Red Velvet Cupcake", meta: "Cream Cheese Swirl", price: 190, col: "#be123c", accent: "#fff1f2", shape: "cupcake" }
+    ];
+
+    function pastryThumbSvg(p) {
+      if (p.shape === "macaron") {
+        return `<svg class="pastry-svg" viewBox="0 0 100 80"><ellipse cx="50" cy="54" rx="34" ry="12" fill="${p.col}"/><rect x="18" y="42" width="64" height="11" rx="5" fill="${p.accent}"/><ellipse cx="50" cy="36" rx="34" ry="14" fill="${p.col}"/><ellipse cx="42" cy="31" rx="14" ry="4" fill="rgba(255,255,255,0.35)"/></svg>`;
+      }
+      if (p.shape === "croissant") {
+        return `<svg class="pastry-svg" viewBox="0 0 100 80"><path d="M16 54 Q50 14 84 54 Q70 64 50 58 Q30 64 16 54 Z" fill="${p.col}"/><path d="M34 38 Q50 28 66 38" stroke="${p.accent}" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="44" cy="36" r="3" fill="#fff"/><circle cx="56" cy="38" r="3" fill="#fff"/></svg>`;
+      }
+      if (p.shape === "cupcake") {
+        return `<svg class="pastry-svg" viewBox="0 0 100 80"><path d="M28 46 L72 46 L65 72 L35 72 Z" fill="#f3d5b5"/><path d="M24 46 Q50 12 76 46 Z" fill="${p.col}"/><circle cx="50" cy="24" r="7" fill="${p.accent}"/></svg>`;
+      }
+      return `<svg class="pastry-svg" viewBox="0 0 100 80"><rect x="20" y="34" width="60" height="32" rx="10" fill="${p.col}"/><rect x="20" y="28" width="60" height="12" rx="6" fill="${p.accent}"/><circle cx="50" cy="24" r="6" fill="#e11d48"/></svg>`;
+    }
+
+    const beltTrack = document.getElementById("beltTrack");
+    const cardsMarkup = [...PASTRIES, ...PASTRIES].map(p => `
+      <button type="button" class="pastry-plate" data-id="${p.id}">
+        ${pastryThumbSvg(p)}
+        <span class="pastry-name">${p.name}</span>
+        <span class="pastry-meta">${p.meta}</span>
+        <span class="pastry-add">+ Add ₹${p.price}</span>
+      </button>
+    `).join("");
+    beltTrack.innerHTML = cardsMarkup;
+
+    const canvas = document.getElementById("boxCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 600, H = 290, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(280, r.width); H = Math.max(240, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    const slots = [
+      { id: "truffle", bounce: 0 },
+      { id: "berry", bounce: 0 },
+      null, null, null, null
+    ];
+    const flying = [];
+    let lidClosed = false, lidAnim = 0;
+
+    function updateReceipt() {
+      const filled = slots.filter(Boolean);
+      document.getElementById("slotTxt").textContent = `${filled.length} / 6`;
+      const rcpLines = document.getElementById("rcpLines");
+      if (!filled.length) {
+        rcpLines.innerHTML = `<div style="color:rgba(43,24,16,0.45);text-align:center;padding:24px 0;">Tap any pastry on the belt above!</div>`;
+        document.getElementById("rcpTotal").textContent = "₹0";
+        return;
+      }
+      let total = 0;
+      rcpLines.innerHTML = filled.map((s, i) => {
+        const p = PASTRIES.find(x => x.id === s.id);
+        total += p.price;
+        return `<div class="rcp-row"><span>0${i + 1}. ${p.name}</span><b>₹${p.price}</b></div>`;
+      }).join("");
+      document.getElementById("rcpTotal").textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function addPastry(id) {
+      lidClosed = false;
+      const idx = slots.findIndex(s => !s);
+      const target = idx === -1 ? 5 : idx;
+      if (idx === -1) slots[5] = null;
+      flying.push({ id, target, t: 0 });
+    }
+
+    beltTrack.addEventListener("click", e => {
+      const btn = e.target.closest(".pastry-plate");
+      if (btn) addPastry(btn.dataset.id);
+    });
+    document.getElementById("lidBtn").addEventListener("click", () => { lidClosed = !lidClosed; });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      for (let i = 0; i < 6; i++) slots[i] = null;
+      lidClosed = false; updateReceipt();
+    });
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("orderBtn").addEventListener("click", () => {
+      lidClosed = true;
+      toast.textContent = `Patisserie Box (${slots.filter(Boolean).length} pastries) Ready • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    updateReceipt();
+    setTimeout(() => addPastry("pista"), 900);
+
+    function slotCenter(i) {
+      const col = i % 3, row = Math.floor(i / 3);
+      return { x: -110 + col * 110, y: -42 + row * 86 };
+    }
+    function drawPastryIcon(x, y, p) {
+      ctx.save(); ctx.translate(x, y);
+      ctx.fillStyle = "rgba(43,24,16,0.14)";
+      ctx.beginPath(); ctx.ellipse(0, 18, 30, 10, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.roundRect(-28, -16, 56, 32, 12); ctx.fill();
+      ctx.fillStyle = p.accent;
+      ctx.beginPath(); ctx.roundRect(-24, -22, 48, 13, 7); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(-10, -16, 3, 0, Math.PI*2); ctx.arc(8, -15, 2.5, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    function render() {
+      lidAnim += ((lidClosed ? 1 : 0) - lidAnim) * 0.1;
+      ctx.clearRect(0, 0, W, H);
+      const sc = Math.min(1, W / 420, H / 260);
+      ctx.save(); ctx.translate(W / 2, H / 2 + 4); ctx.scale(sc, sc);
+
+      // Blush Pink Patisserie Box
+      ctx.fillStyle = "#f9cfd9";
+      ctx.beginPath(); ctx.roundRect(-186, -104, 372, 208, 22); ctx.fill();
+      ctx.strokeStyle = "#e35d7a"; ctx.lineWidth = 3; ctx.stroke();
+
+      // 6 Parchment Cupcake Liners
+      for (let i = 0; i < 6; i++) {
+        const c = slotCenter(i);
+        ctx.fillStyle = "#fff9f4";
+        ctx.beginPath(); ctx.roundRect(c.x - 46, c.y - 34, 92, 72, 14); ctx.fill();
+        ctx.strokeStyle = "rgba(227,93,122,0.22)"; ctx.lineWidth = 1.5; ctx.stroke();
+        const it = slots[i];
+        if (it) {
+          it.bounce *= 0.82;
+          const p = PASTRIES.find(x => x.id === it.id);
+          drawPastryIcon(c.x, c.y - it.bounce, p);
+        } else {
+          ctx.textAlign = "center"; ctx.fillStyle = "rgba(43,24,16,0.25)";
+          ctx.font = "700 10px 'Space Grotesk', sans-serif";
+          ctx.fillText("SLOT " + (i + 1), c.x, c.y + 4);
+        }
+      }
+
+      // Flying Pastries Dropping from Conveyor Belt Above!
+      for (let i = flying.length - 1; i >= 0; i--) {
+        const f = flying[i];
+        f.t += 0.075;
+        const t = Math.min(1, f.t);
+        const dst = slotCenter(f.target);
+        const x = dst.x * t;
+        const y = -165 * (1 - t) + dst.y * t - Math.sin(t * Math.PI) * 35;
+        const p = PASTRIES.find(x => x.id === f.id);
+        drawPastryIcon(x, y, p);
+        if (t >= 1) {
+          slots[f.target] = { id: f.id, bounce: 18 };
+          flying.splice(i, 1);
+          updateReceipt();
+        }
+      }
+
+      // Sliding Pink Ribbon Lid
+      if (lidAnim > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, lidAnim * 1.2);
+        const slideY = -220 * (1 - lidAnim);
+        ctx.translate(0, slideY);
+        ctx.fillStyle = "#f4b4c4";
+        ctx.beginPath(); ctx.roundRect(-188, -106, 376, 212, 22); ctx.fill();
+        ctx.fillStyle = "#e35d7a";
+        ctx.fillRect(-188, -15, 376, 30);
+        ctx.fillRect(-15, -106, 30, 212);
+        ctx.fillStyle = "#fffdf9";
+        ctx.beginPath(); ctx.roundRect(-78, -28, 156, 56, 12); ctx.fill();
+        ctx.textAlign = "center"; ctx.fillStyle = "#2b1810";
+        ctx.font = "700 17px 'Fraunces', serif";
+        ctx.fillText("Velvet Crumb", 0, 5);
+        ctx.restore();
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCULAR STUDIO — Live Look-Through-Lens Eyewear Lab | CleanlyBuilt</title>
+  <meta name="description" content="Interactive designer sunglasses & eyewear studio built by CleanlyBuilt — move the frames across the bright sunlit coast to experience live polarized lens tint filters inside the glass." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0d11;
+      --ink: #f8fafc;
+      --accent: #f59e0b;
+      --line: rgba(255,255,255,0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; padding: 14px 34px;
+      background: rgba(12, 13, 17, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.16em; color: #fff; text-decoration: none; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,77,0,0.18); border: 1px solid rgba(255,77,0,0.45); color: #fff;
+      text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 34px 42px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .kicker { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 700; display: block; margin-bottom: 5px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 3.8vw, 3.1rem); letter-spacing: -0.03em; line-height: 1.03; }
+    h1 em { font-style: normal; color: var(--accent); }
+
+    /* Interactive Look-Through-The-Lens Stage */
+    .lens-stage {
+      position: relative; width: 100%; height: 450px; border-radius: 28px; overflow: hidden;
+      border: 1.5px solid var(--line); cursor: none; touch-action: none;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+    }
+    #lensCanvas { width: 100%; height: 100%; display: block; }
+    .lens-hint {
+      position: absolute; top: 16px; left: 18px; pointer-events: none;
+      padding: 7px 14px; border-radius: 999px; background: rgba(12,13,17,0.75); border: 1px solid var(--line);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 700;
+    }
+
+    /* Bottom Tint Switcher & Buy Dock */
+    .tint-bar {
+      margin-top: 18px; padding: 16px 22px; border-radius: 22px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .tint-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tint-btn {
+      padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.78);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .tint-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.12); color: #fff; }
+    .buy-group { display: flex; align-items: center; gap: 14px; }
+    .price { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; }
+    .buy-btn {
+      padding: 11px 20px; border-radius: 14px; border: none; background: var(--accent); color: #140c02;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--accent); color: #140c02; font-size: 0.82rem; font-weight: 700; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+      .lens-stage { height: 320px; cursor: grab; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">OCULAR</a>
+    <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <div class="top-bar">
+      <div>
+        <span class="kicker">UV400 Japanese Polarized Optics</span>
+        <h1>Look <em>through the lens</em> live.</h1>
+      </div>
+      <div style="font-size:0.84rem;color:rgba(248,250,252,0.62);max-width:340px;">Move the designer sunglasses across the blazing sunlit ocean to test real-time polarized glare elimination inside the lenses.</div>
+    </div>
+
+    <div class="lens-stage">
+      <canvas id="lensCanvas"></canvas>
+      <span class="lens-hint">🕶️ Move cursor / drag frames across the sun to test polarized glare cut</span>
+    </div>
+
+    <div class="tint-bar">
+      <div class="tint-pills">
+        <button type="button" class="tint-btn active" data-tint="amber">Polarized Amber</button>
+        <button type="button" class="tint-btn" data-tint="emerald">G-15 Emerald</button>
+        <button type="button" class="tint-btn" data-tint="rose">Sunset Rose</button>
+        <button type="button" class="tint-btn" data-tint="night">Cobalt Glare-Cut</button>
+      </div>
+      <div class="buy-group">
+        <span class="price">₹2,950</span>
+        <button type="button" class="buy-btn" id="buyBtn">Add Frames to Bag &rarr;</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;font-size:0.74rem;color:rgba(255,255,255,0.5);">
+      Eyewear &amp; Optical Brand Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a>
+    </div>
+  </main>
+  <div class="toast" id="toast">Added!</div>
+
+  <script>
+    const TINTS = {
+      amber: { name: "Polarized Amber", overlay: "rgba(180, 92, 14, 0.42)", accent: "#f59e0b", frame: "#181512" },
+      emerald: { name: "G-15 Emerald", overlay: "rgba(12, 96, 68, 0.46)", accent: "#10b981", frame: "#d4a853" },
+      rose: { name: "Sunset Rose", overlay: "rgba(185, 38, 94, 0.36)", accent: "#f43f5e", frame: "#24191e" },
+      night: { name: "Cobalt Glare-Cut", overlay: "rgba(24, 62, 148, 0.44)", accent: "#38bdf8", frame: "#cbd5e1" }
+    };
+
+    const canvas = document.getElementById("lensCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 900, H = 450, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(260, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let curTint = "amber", gx = 0.5, gy = 0.5, tx = 0.5, ty = 0.48, t = 0;
+
+    canvas.addEventListener("pointermove", e => {
+      const r = canvas.getBoundingClientRect();
+      tx = Math.max(0.18, Math.min(0.82, (e.clientX - r.left) / r.width));
+      ty = Math.max(0.24, Math.min(0.76, (e.clientY - r.top) / r.height));
+    });
+    document.querySelectorAll(".tint-btn").forEach(btn => btn.addEventListener("click", () => {
+      curTint = btn.dataset.tint;
+      document.documentElement.style.setProperty("--accent", TINTS[curTint].accent);
+      document.querySelectorAll(".tint-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      toast.textContent = `${TINTS[curTint].name} Frames Added • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2300);
+    });
+
+    function drawWorld(polarized) {
+      // Bright harsh sunlit coast (unpolarized has blinding glare; polarized cuts glare to crisp rich contrast!)
+      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+      if (polarized) {
+        sky.addColorStop(0, "#0284c7"); sky.addColorStop(0.6, "#38bdf8"); sky.addColorStop(1, "#fde68a");
+      } else {
+        sky.addColorStop(0, "#bae6fd"); sky.addColorStop(0.55, "#f0f9ff"); sky.addColorStop(1, "#fffbeb");
+      }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * 0.62);
+
+      // Blazing Sun
+      const sunX = W * 0.52, sunY = H * 0.36;
+      const glareR = polarized ? 72 : 240;
+      const sg = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, glareR);
+      sg.addColorStop(0, "#ffffff");
+      sg.addColorStop(0.35, polarized ? "rgba(254,240,138,0.65)" : "rgba(255,255,255,0.92)");
+      sg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sunX, sunY, glareR, 0, Math.PI*2); ctx.fill();
+
+      // Distant Coastal Mountain Ridge (Crisp through polarized lenses!)
+      ctx.fillStyle = polarized ? "#1e3a5f" : "rgba(148, 163, 184, 0.45)";
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.62);
+      ctx.lineTo(W * 0.22, H * 0.44); ctx.lineTo(W * 0.44, H * 0.58);
+      ctx.lineTo(W * 0.72, H * 0.40); ctx.lineTo(W, H * 0.56); ctx.lineTo(W, H * 0.62);
+      ctx.closePath(); ctx.fill();
+
+      // Shimmering Ocean Horizon
+      const sea = ctx.createLinearGradient(0, H * 0.62, 0, H);
+      if (polarized) {
+        sea.addColorStop(0, "#0369a1"); sea.addColorStop(1, "#082f49");
+      } else {
+        sea.addColorStop(0, "#e0f2fe"); sea.addColorStop(1, "#7dd3fc");
+      }
+      ctx.fillStyle = sea; ctx.fillRect(0, H * 0.62, W, H * 0.38);
+
+      // Ocean waves / sun shimmer
+      ctx.fillStyle = polarized ? "rgba(254, 240, 138, 0.32)" : "rgba(255,255,255,0.8)";
+      for (let i = 0; i < 16; i++) {
+        const wy = H * 0.65 + i * 9;
+        const ww = (polarized ? 90 : 280) - i * 4 + Math.sin(t * 2 + i) * 18;
+        ctx.fillRect(sunX - ww / 2, wy, Math.max(20, ww), 3);
+      }
+    }
+
+    function lensPaths(cx, cy, sc) {
+      const lw = 112 * sc, lh = 84 * sc, gap = 22 * sc;
+      const p = new Path2D();
+      p.roundRect(cx - gap / 2 - lw, cy - lh / 2, lw, lh, [26 * sc, 26 * sc, 44 * sc, 44 * sc]);
+      p.roundRect(cx + gap / 2, cy - lh / 2, lw, lh, [26 * sc, 26 * sc, 44 * sc, 44 * sc]);
+      return p;
+    }
+
+    function render() {
+      t += 0.025;
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Draw Harsh Glare Unpolarized World
+      drawWorld(false);
+
+      // 2. Clip inside the 2 Sculpted Sunglasses Lenses -> Draw Polarized Crystal-Clear World + Optical Tint!
+      const cx = gx * W, cy = gy * H;
+      const sc = Math.min(1.1, W / 560);
+      const lp = lensPaths(cx, cy, sc);
+      const tint = TINTS[curTint];
+
+      ctx.save();
+      ctx.clip(lp);
+      drawWorld(true);
+      ctx.fillStyle = tint.overlay;
+      ctx.fillRect(0, 0, W, H);
+      // Subtle diagonal glass specular reflection
+      ctx.strokeStyle = "rgba(255,255,255,0.32)"; ctx.lineWidth = 10 * sc;
+      ctx.beginPath();
+      ctx.moveTo(cx - 110 * sc, cy - 55 * sc); ctx.lineTo(cx - 55 * sc, cy + 55 * sc);
+      ctx.moveTo(cx + 35 * sc, cy - 55 * sc); ctx.lineTo(cx + 90 * sc, cy + 55 * sc);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Draw Sleek Acetate / Titanium Frame Bridge & Rims
+      ctx.strokeStyle = tint.frame;
+      ctx.lineWidth = 9 * sc;
+      ctx.stroke(lp);
+      // Center nose bridge
+      ctx.beginPath();
+      ctx.moveTo(cx - 12 * sc, cy - 16 * sc);
+      ctx.quadraticCurveTo(cx, cy - 26 * sc, cx + 12 * sc, cy - 16 * sc);
+      ctx.stroke();
+
+      // Label floating under glasses
+      ctx.fillStyle = "rgba(12,13,17,0.78)";
+      ctx.beginPath(); ctx.roundRect(cx - 95 * sc, cy + 54 * sc, 190 * sc, 28 * sc, 14 * sc); ctx.fill();
+      ctx.textAlign = "center"; ctx.fillStyle = "#fff";
+      ctx.font = `700 ${Math.round(11 * sc)}px 'Space Grotesk', sans-serif`;
+      ctx.fillText(`UV400 • ${tint.name.toUpperCase()}`, cx, cy + 72 * sc);
+
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

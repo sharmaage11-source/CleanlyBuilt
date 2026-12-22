@@ -1,5 +1,5 @@
 /* =========================================================
-   CleanlyBuilt — Modular Portfolio Data (By Category Head)
+   CleanlyBuilt — Modular Portfolio Data (Synced to Finalized Demos)
    ========================================================= */
 
 const PORTFOLIO_CATEGORIES = [
@@ -23,28 +23,6 @@ const PORTFOLIO_PROJECTS = [
     ctaLabel: "Try Live Demo →"
   },
   {
-    title: "Velvet Crumb — Artisan Cake Studio",
-    category: "ecommerce",
-    badge: "Bakery Demo • Live",
-    gradient: "linear-gradient(135deg, #f28b50, #2a140c)",
-    description:
-      "Interactive bakery website where customers pick cake flavors, pour warm glossy ganache drips, select tiers, and customize gold toppers live.",
-    tags: ["Bakery", "Interactive Cake", "UPI & WhatsApp"],
-    liveUrl: "https://cleanlybuilt.in/demos/velvet-crumb-bakery.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "AUREA — Fine Jewellery Studio",
-    category: "ecommerce",
-    badge: "Jewellery Demo • Live",
-    gradient: "linear-gradient(135deg, #e0ba6c, #0f1118)",
-    description:
-      "Interactive diamond & gemstone ring studio with live brilliance flares, 22K Gold/Rose/Platinum metal switching, and carat calculator.",
-    tags: ["Fine Jewellery", "Live Carat Pricing", "Luxury"],
-    liveUrl: "https://cleanlybuilt.in/demos/aurea-jewels.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
     title: "Utsav Royale — Gift Hampers Builder",
     category: "ecommerce",
     badge: "Hampers Demo • Live",
@@ -52,29 +30,7 @@ const PORTFOLIO_PROJECTS = [
     description:
       "Interactive wedding & corporate hamper composer where items fly into a 6-slot velvet gift box with silk ribbon tie animation.",
     tags: ["Gift Hampers", "Interactive Box", "Bulk Orders"],
-    liveUrl: "https://cleanlybuilt.in/demos/utsav-hampers.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "STRIDE LAB — Sneaker Studio",
-    category: "ecommerce",
-    badge: "Footwear Demo • Live",
-    gradient: "linear-gradient(135deg, #ff4d00, #12151e)",
-    description:
-      "Interactive footwear store with live colorway morphing, visible air-sole bounce physics, shockwave rings, and UK size selector.",
-    tags: ["Footwear", "3D Bounce Physics", "D2C Store"],
-    liveUrl: "https://cleanlybuilt.in/demos/stride-lab-footwear.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "PACKCRAFT — Custom 3D Packaging",
-    category: "business",
-    badge: "Packaging Demo • Live",
-    gradient: "linear-gradient(135deg, #c99a6b, #14161c)",
-    description:
-      "Interactive 3D custom rigid mailer unboxer with live lid angle slider, paper stock switch, brand printing, and MOQ unit calculator.",
-    tags: ["Packaging", "3D Unboxing", "B2B Quote"],
-    liveUrl: "https://cleanlybuilt.in/demos/packcraft-packaging.html",
+    liveUrl: "https://cleanlybuilt.in/demos/1.utsav-hampers.html",
     ctaLabel: "Try Live Demo →"
   },
   {
@@ -85,7 +41,7 @@ const PORTFOLIO_PROJECTS = [
     description:
       "Interactive streetwear & clothing store featuring a live swinging boutique garment rail with real pendulum physics and fit specs.",
     tags: ["Clothing Brand", "Physics Rail", "Lookbook"],
-    liveUrl: "https://cleanlybuilt.in/demos/drape-clothing.html",
+    liveUrl: "https://cleanlybuilt.in/demos/2.%20drape-clothing.html",
     ctaLabel: "Try Live Demo →"
   },
   {
@@ -96,18 +52,95 @@ const PORTFOLIO_PROJECTS = [
     description:
       "Playful mix-and-match organic kids clothing builder where parents snap graphic tees and comfy bottoms together by age size.",
     tags: ["Kids Clothing", "Mix & Match", "Playful UI"],
-    liveUrl: "https://cleanlybuilt.in/demos/tiny-cloud-kids.html",
+    liveUrl: "https://cleanlybuilt.in/demos/3.%20tiny-cloud-kids.html",
     ctaLabel: "Try Live Demo →"
   },
   {
-    title: "Kesar Mahal — Heritage Sweet Shop",
-    category: "ecommerce",
-    badge: "Sweet Shop Demo • Live",
-    gradient: "linear-gradient(135deg, #f59e0b, #431407)",
+    title: "ATELIER VASTU — Architecture & Interiors",
+    category: "business",
+    badge: "Interiors Demo • Live",
+    gradient: "linear-gradient(135deg, #b46936, #1c1917)",
     description:
-      "Interactive Indian mithai counter where customers drop fresh kaju katli, motichoor laddoo & kesar barfi onto a royal brass thali.",
-    tags: ["Sweet Shop", "Assorted Mithai", "UPI Order"],
-    liveUrl: "https://cleanlybuilt.in/demos/kesar-mahal-sweets.html",
+      "Interactive day-to-night interior showcase where dragging the Sun-to-Moon slider lights up cove LEDs & swaps marble and walnut surfaces live.",
+    tags: ["Interior Design", "Day-to-Night", "3D Walkthrough"],
+    liveUrl: "https://cleanlybuilt.in/demos/4.%20atelier-vastu-interiors.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "THE GRAND AURELIA — Luxury Hotel & Resort",
+    category: "business",
+    badge: "Hotel & Resort Demo • Live",
+    gradient: "linear-gradient(135deg, #e6bf73, #1e1b4b)",
+    description:
+      "Panoramic arched lakeview suite experience switching Morning Mist, Golden Sunset, and Starry Bonfire Night with a live direct-booking rate bar.",
+    tags: ["Luxury Hotel", "Direct Booking", "Live Ambience"],
+    liveUrl: "https://cleanlybuilt.in/demos/5.%20grand-aurelia-hotel.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "OCULAR STUDIO — Polarized Eyewear Lab",
+    category: "ecommerce",
+    badge: "Eyewear Demo • Live",
+    gradient: "linear-gradient(135deg, #f59e0b, #0c0d11)",
+    description:
+      "Interactive look-through-the-lens sunglasses studio where dragging frames across sunlit ocean glare reveals real-time polarized optical tints.",
+    tags: ["Eyewear Brand", "Live Lens Filter", "D2C Store"],
+    liveUrl: "https://cleanlybuilt.in/demos/6.%20ocular-studio-eyewear.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "Velvet Crumb — Patisserie Conveyor & Box",
+    category: "ecommerce",
+    badge: "Bakery Demo • Live",
+    gradient: "linear-gradient(135deg, #e35d7a, #2b1810)",
+    description:
+      "Warm cream patisserie website with a live moving pastry conveyor belt, drop-into-pink-box physics, ribbon lid & vintage bakery receipt.",
+    tags: ["Bakery", "Conveyor Box", "UPI & WhatsApp"],
+    liveUrl: "https://cleanlybuilt.in/demos/7.%20velvet-crumb-bakery-6.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "ZARI & LOOM — Virtual Saree Model Studio",
+    category: "ecommerce",
+    badge: "Ethnic Wear Demo • Live",
+    gradient: "linear-gradient(135deg, #6e1022, #c9963b)",
+    description:
+      "Interactive silk saree try-on featuring a live model wearing handloom silks with height & hairstyle switcher, zari borders & curved silk rail.",
+    tags: ["Ethnic Boutique", "Virtual Model", "UPI & Global"],
+    liveUrl: "https://cleanlybuilt.in/demos/8.%20zari-loom-ethnic.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "ROAST LAB — Latte Art & Cup Studio",
+    category: "ecommerce",
+    badge: "Cafe & Coffee Demo • Live",
+    gradient: "linear-gradient(135deg, #e09145, #16100c)",
+    description:
+      "Interactive cafe roastery where visitors switch 5 live barista latte art designs, 4 ceramic/glass cup styles & roast intensity with rising steam.",
+    tags: ["Cafe & Roastery", "Latte Art", "Custom Cups"],
+    liveUrl: "https://cleanlybuilt.in/demos/9.%20roast-lab-coffee.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "PACKCRAFT — Live 3D Packaging Conveyor",
+    category: "business",
+    badge: "Packaging Demo • Live",
+    gradient: "linear-gradient(135deg, #c49363, #121318)",
+    description:
+      "Swiss Bento-Grid packaging studio starring a live isometric factory conveyor line that foil-stamps your typed brand name onto custom boxes.",
+    tags: ["Packaging", "Live Conveyor", "B2B Quote"],
+    liveUrl: "https://cleanlybuilt.in/demos/10.%20packcraft-packaging-4.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "APEX GLOSS — Car Detailing & PPF Showroom",
+    category: "business",
+    badge: "Auto Studio Demo • Live",
+    gradient: "linear-gradient(135deg, #ff4d00, #0d0f15)",
+    description:
+      "Interactive showroom configurator with GT Coupe, SUV & Sedan models, 9H Ceramic vs Satin PPF, forged alloys, LED beams & wipe-to-polish buffing.",
+    tags: ["Car Detailing", "Wipe-to-Polish", "PPF Configurator"],
+    liveUrl: "https://cleanlybuilt.in/demos/11.%20apex-gloss-detailing.html",
     ctaLabel: "Try Live Demo →"
   },
   {

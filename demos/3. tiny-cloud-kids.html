@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TINY CLOUD — Interactive Kids Outfit Studio | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Playful mix-and-match organic kids clothing studio built by CleanlyBuilt — swap tops, bottoms & caps live with soft pastel pops and age selector." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --panel: rgba(255, 255, 255, 0.92);
+      --border: rgba(30, 41, 59, 0.1);
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #ff6b4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .topbar {
+      position: sticky; top: 0; height: 66px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border); background: rgba(255, 250, 242, 0.88); backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+    .brand-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; font-weight: 700; color: #1e293b; }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+      background: #141418; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 600;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .stage {
+      width: 100%; min-height: calc(100vh - 66px);
+      padding: 20px 32px 30px; display: grid; grid-template-columns: 300px 1fr 295px; gap: 22px; align-items: center;
+    }
+    .panel {
+      background: var(--panel); border: 1.5px solid var(--border); border-radius: 24px;
+      padding: 20px; box-shadow: 0 18px 42px rgba(255, 107, 74, 0.08);
+    }
+    .kicker { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 5px; font-weight: 700; }
+    .panel h2 { font-family: 'Fredoka', sans-serif; font-size: 1.48rem; margin-bottom: 5px; }
+    .panel-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+
+    .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .pick-btn {
+      padding: 10px 9px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--text); text-align: left; cursor: pointer; transition: 0.18s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pick-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .pick-btn.active { border-color: var(--accent); background: #fff4f0; box-shadow: 0 0 0 1px var(--accent); }
+    .pick-icon { font-size: 1.2rem; }
+    .pick-label { font-family: 'Fredoka', sans-serif; font-size: 0.85rem; font-weight: 600; }
+
+    .center-stage {
+      position: relative; min-height: 530px; height: calc(100vh - 120px); max-height: 650px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .headline { position: absolute; top: 2px; text-align: center; pointer-events: none; z-index: 6; }
+    .chip { display: inline-block; padding: 5px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #0ea5e9; margin-bottom: 6px; }
+    .headline h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(2rem, 3.2vw, 2.95rem); line-height: 1.04; }
+    .headline h1 em { font-style: normal; color: var(--accent); }
+    #kidsCanvas { width: 100%; height: 100%; cursor: pointer; display: block; }
+    .shuffle-btn {
+      position: absolute; bottom: 10px; padding: 11px 22px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: #fff; color: #1e293b;
+      font-family: 'Fredoka', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    .age-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+    .age-btn { padding: 9px 6px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-family: 'Fredoka', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .age-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .perk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .perk-tags span { font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; background: #ecfdf5; color: #047857; font-weight: 600; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .price-val { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; font-weight: 700; }
+    .buy-btn {
+      width: 100%; padding: 13px 16px; border-radius: 15px; border: none;
+      background: linear-gradient(135deg, #ff6b4a, #ff4d00); color: #fff;
+      font-family: 'Fredoka', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    .mini-note { margin-top: 9px; text-align: center; font-size: 0.71rem; color: var(--muted); }
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px;
+      background: #1e293b; color: #fff; font-size: 0.79rem; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .topbar { padding: 0 16px; }
+      .brand-sub, .hide-xs { display: none; }
+      .stage { grid-template-columns: 1fr; padding: 14px 16px 32px; gap: 15px; height: auto; }
+      .center-stage { order: -1; min-height: 420px; height: 440px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../portfolio.html" class="brand">
+      <span class="brand-title">Tiny Cloud</span>
+      <span class="brand-sub">Organic Kids Wear</span>
+    </a>
+    <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <span class="kicker">Step 01 &bull; Mix &amp; Match</span>
+      <h2>Build Cute Outfit</h2>
+      <p class="panel-sub">Tap tees &amp; bottoms to snap together an instant organic cotton combo!</p>
+
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Graphic Tees</div>
+      <div class="pick-grid">
+        <button type="button" class="pick-btn active" data-top="sun"><span class="pick-icon">☀️</span><span class="pick-label">Sunny Yellow</span></button>
+        <button type="button" class="pick-btn" data-top="sky"><span class="pick-icon">🚀</span><span class="pick-label">Sky Rocket</span></button>
+        <button type="button" class="pick-btn" data-top="mint"><span class="pick-icon">🦕</span><span class="pick-label">Mint Dino</span></button>
+        <button type="button" class="pick-btn" data-top="berry"><span class="pick-icon">🌈</span><span class="pick-label">Peach Cloud</span></button>
+      </div>
+
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Comfy Bottoms</div>
+      <div class="pick-grid" style="margin-bottom:0;">
+        <button type="button" class="pick-btn active" data-bot="denim"><span class="pick-icon">👖</span><span class="pick-label">Soft Denim</span></button>
+        <button type="button" class="pick-btn" data-bot="olive"><span class="pick-icon">🩳</span><span class="pick-label">Sage Shorts</span></button>
+      </div>
+    </section>
+
+    <section class="center-stage">
+      <div class="headline">
+        <span class="chip">100% GOTS ORGANIC COTTON &bull; ZERO ITCH TAGS</span>
+        <h1>Playful <em>Mix &amp; Match!</em></h1>
+      </div>
+      <canvas id="kidsCanvas"></canvas>
+      <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 Surprise Outfit Combo</button>
+    </section>
+
+    <section class="panel">
+      <span class="kicker">Step 02 &bull; Kid's Age</span>
+      <h2>Choose Age Size</h2>
+      <p class="panel-sub">Breathable, ultra-soft combed cotton built for all-day play.</p>
+
+      <div class="age-grid">
+        <button type="button" class="age-btn">1–2 Y</button>
+        <button type="button" class="age-btn active">3–4 Y</button>
+        <button type="button" class="age-btn">5–6 Y</button>
+        <button type="button" class="age-btn">7–8 Y</button>
+        <button type="button" class="age-btn">9–10 Y</button>
+        <button type="button" class="age-btn">Gift Set</button>
+      </div>
+
+      <div class="perk-tags">
+        <span>100% Organic Cotton</span>
+        <span>Skin-Safe Dyes</span>
+        <span>Easy Exchange</span>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <span class="price-val">₹1,199</span>
+          <div style="font-size:0.72rem;color:var(--muted);">2-Piece Co-Ord Set (Tee + Bottom)</div>
+        </div>
+      </div>
+
+      <button type="button" class="buy-btn" id="buyBtn">Add Outfit Set to Bag &rarr;</button>
+      <div class="mini-note">Interactive Concept by <a href="../index.html" style="color:#ff4d00;text-decoration:none;font-weight:700;">CleanlyBuilt.in</a></div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Added!</div>
+
+  <script>
+    const TOPS = {
+      sun: { col: "#fbbf24", trim: "#f59e0b", icon: "☀️", label: "Sunny Tee" },
+      sky: { col: "#38bdf8", trim: "#0284c7", icon: "🚀", label: "Sky Rocket" },
+      mint: { col: "#34d399", trim: "#059669", icon: "🦕", label: "Mint Dino" },
+      berry: { col: "#fb7185", trim: "#e11d48", icon: "🌈", label: "Peach Cloud" }
+    };
+    const BOTS = {
+      denim: { col: "#3b82f6", trim: "#1d4ed8", label: "Soft Denim" },
+      olive: { col: "#65a30d", trim: "#4d7c0f", label: "Sage Shorts" }
+    };
+
+    const canvas = document.getElementById("kidsCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 540, H = 540, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(360, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let curTop = "sun", curBot = "denim", curAge = "3–4 Y", popScale = 1, popVel = 0, time = 0;
+    const stars = [];
+
+    function burstPop() {
+      popVel = 0.14;
+      const cols = ["#fbbf24", "#38bdf8", "#fb7185", "#34d399", "#a78bfa"];
+      for (let i = 0; i < 24; i++) {
+        const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5;
+        stars.push({ x: 0, y: 0, vx: Math.cos(a)*s, vy: Math.sin(a)*s - 2, r: 4 + Math.random()*5, col: cols[i % cols.length], life: 1 });
+      }
+    }
+
+    document.querySelectorAll("[data-top]").forEach(btn => btn.addEventListener("click", () => {
+      curTop = btn.dataset.top;
+      document.querySelectorAll("[data-top]").forEach(b => b.classList.toggle("active", b === btn));
+      burstPop();
+    }));
+    document.querySelectorAll("[data-bot]").forEach(btn => btn.addEventListener("click", () => {
+      curBot = btn.dataset.bot;
+      document.querySelectorAll("[data-bot]").forEach(b => b.classList.toggle("active", b === btn));
+      burstPop();
+    }));
+    document.querySelectorAll(".age-btn").forEach(btn => btn.addEventListener("click", () => {
+      curAge = btn.textContent;
+      document.querySelectorAll(".age-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+
+    function shuffle() {
+      const tk = Object.keys(TOPS), bk = Object.keys(BOTS);
+      curTop = tk[(tk.indexOf(curTop) + 1) % tk.length];
+      curBot = bk[(bk.indexOf(curBot) + 1) % bk.length];
+      document.querySelectorAll("[data-top]").forEach(b => b.classList.toggle("active", b.dataset.top === curTop));
+      document.querySelectorAll("[data-bot]").forEach(b => b.classList.toggle("active", b.dataset.bot === curBot));
+      burstPop();
+    }
+    document.getElementById("shuffleBtn").addEventListener("click", shuffle);
+    canvas.addEventListener("click", shuffle);
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      burstPop();
+      toast.textContent = `Added ${TOPS[curTop].label} + ${BOTS[curBot].label} (${curAge}) • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    setTimeout(burstPop, 650);
+
+    function render() {
+      time += 0.025;
+      popVel += (1 - popScale) * 0.22;
+      popVel *= 0.72;
+      popScale += popVel;
+
+      ctx.clearRect(0, 0, W, H);
+      const t = TOPS[curTop], b = BOTS[curBot];
+      const sc = Math.min(1, H / 470, W / 380);
+      ctx.save(); ctx.translate(W / 2, H * 0.56 + Math.sin(time * 1.8) * 6); ctx.scale(sc * popScale, sc * popScale);
+
+      // Soft pastel cloud aura behind outfit
+      ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+      ctx.beginPath(); ctx.arc(-70, -20, 90, 0, Math.PI*2); ctx.arc(60, -10, 100, 0, Math.PI*2); ctx.arc(0, -65, 95, 0, Math.PI*2); ctx.fill();
+
+      // Cute Kids T-Shirt
+      ctx.fillStyle = t.col;
+      ctx.beginPath();
+      ctx.moveTo(-30, -135); ctx.quadraticCurveTo(0, -118, 30, -135);
+      ctx.lineTo(74, -122); ctx.lineTo(106, -54); ctx.lineTo(68, -36); ctx.lineTo(54, -76);
+      ctx.lineTo(56, 26); ctx.lineTo(-56, 26); ctx.lineTo(-54, -76); ctx.lineTo(-68, -36); ctx.lineTo(-106, -54); ctx.lineTo(-74, -122);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = t.trim; ctx.lineWidth = 4; ctx.stroke();
+
+      // Graphic print on chest
+      ctx.textAlign = "center";
+      ctx.font = "54px 'Segoe UI Emoji', sans-serif";
+      ctx.fillText(t.icon, 0, -40);
+
+      // Cute Comfy Shorts / Dungaree Bottom
+      ctx.fillStyle = b.col;
+      ctx.beginPath();
+      ctx.moveTo(-54, 38); ctx.lineTo(54, 38);
+      ctx.lineTo(64, 140); ctx.lineTo(14, 140); ctx.lineTo(0, 90);
+      ctx.lineTo(-14, 140); ctx.lineTo(-64, 140);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = b.trim; ctx.lineWidth = 4; ctx.stroke();
+
+      // Cute stitched pockets
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(-34, 62, 14, 0, Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(34, 62, 14, 0, Math.PI); ctx.stroke();
+
+      // Playful pastel confetti stars
+      for (let i = stars.length - 1; i >= 0; i--) {
+        const s = stars[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.14; s.life -= 0.022;
+        if (s.life <= 0) { stars.splice(i, 1); continue; }
+        ctx.globalAlpha = s.life; ctx.fillStyle = s.col;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

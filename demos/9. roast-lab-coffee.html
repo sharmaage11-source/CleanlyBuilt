@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAST LAB — Interactive Latte Art &amp; Cup Studio | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Interactive specialty coffee roastery concept by CleanlyBuilt — switch latte art designs (Rosetta, Swan, Bear, Heart, Mocha Web), customize ceramic & glass cups, and dial roast depth live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #16100c;
+      --card: rgba(34, 24, 18, 0.86);
+      --ink: #faf3e8;
+      --muted: rgba(250, 243, 232, 0.64);
+      --accent: #e09145;
+      --line: rgba(250, 243, 232, 0.13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; padding: 14px 34px;
+      background: rgba(22, 16, 12, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: 'Fraunces', serif; font-size: 1.55rem; font-weight: 700; color: #faf3e8; text-decoration: none; }
+    .logo span { color: var(--accent); font-style: italic; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,77,0,0.18); border: 1px solid rgba(255,77,0,0.45); color: #fff;
+      text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .split {
+      max-width: 1200px; margin: 0 auto; padding: 24px 34px 44px;
+      display: grid; grid-template-columns: 1fr 1.08fr; gap: 30px; align-items: center;
+    }
+    .cup-stage {
+      position: relative; border-radius: 28px; overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, #302016 0%, #110b08 100%);
+      border: 1.5px solid var(--line); height: 540px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.52);
+    }
+    #coffeeCanvas { width: 100%; height: 100%; cursor: pointer; display: block; }
+    .cup-label-pill {
+      position: absolute; top: 18px; left: 18px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(18, 12, 9, 0.78); border: 1px solid var(--line);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 700; color: #f6c48a;
+    }
+    .pour-btn {
+      position: absolute; bottom: 20px; padding: 11px 22px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(22,16,12,0.92); color: #fff;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .pour-btn:hover { border-color: var(--accent); }
+
+    .controls-col { display: flex; flex-direction: column; gap: 15px; }
+    .kicker { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.02; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .sub { font-size: 0.84rem; color: var(--muted); line-height: 1.48; }
+
+    .group-card {
+      padding: 15px 17px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
+    }
+    .group-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px;
+    }
+    .group-title b { color: var(--accent); }
+
+    .art-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .art-btn {
+      padding: 9px 4px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.2s;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 700;
+    }
+    .art-btn span.ic { font-size: 1.15rem; }
+    .art-btn:hover { border-color: rgba(255,255,255,0.28); color: #fff; }
+    .art-btn.active { border-color: var(--accent); background: rgba(224,145,69,0.2); color: #fff; box-shadow: 0 0 0 1px var(--accent); }
+
+    .cup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cup-btn {
+      padding: 9px 7px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.73rem; font-weight: 700;
+    }
+    .cup-btn.active { border-color: var(--accent); background: rgba(224,145,69,0.2); color: #fff; }
+    .cup-sw { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4); flex-shrink: 0; }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .notes-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    .note-pill { padding: 4px 10px; border-radius: 999px; background: rgba(224,145,69,0.14); color: #f6c48a; font-size: 0.7rem; font-weight: 600; }
+
+    .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .price { font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; font-weight: 700; }
+    .buy-btn {
+      padding: 13px 22px; border-radius: 14px; border: none; background: var(--accent); color: #1b1008;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--accent); color: #1b1008; font-size: 0.82rem; font-weight: 700; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav, .split { padding-left: 16px; padding-right: 16px; }
+      .split { grid-template-columns: 1fr; }
+      .cup-stage { height: 390px; }
+      .art-grid { grid-template-columns: repeat(3, 1fr); }
+      .cup-grid { grid-template-columns: repeat(2, 1fr); }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">Roast <span>Lab</span></a>
+    <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="split">
+    <div class="cup-stage">
+      <span class="cup-label-pill" id="cupBadge">ROSETTA ART &bull; IVORY CERAMIC</span>
+      <canvas id="coffeeCanvas"></canvas>
+      <button type="button" class="pour-btn" id="pourBtn">☕ Re-Pour Fresh Latte Art</button>
+    </div>
+
+    <section class="controls-col">
+      <span class="kicker">Artisanal Cafe &amp; Roastery Studio</span>
+      <h1>Craft your <em>Signature Cup.</em></h1>
+      <p class="sub">Pick your barista latte art design, switch sculpted ceramic or glass cups, and slide the roast dial to watch crema deepen live.</p>
+
+      <!-- 5 Interactive Coffee Latte Art Designs -->
+      <div class="group-card">
+        <div class="group-title"><span>01 / Coffee Art Design</span><b id="artName">Rosetta Fern</b></div>
+        <div class="art-grid">
+          <button type="button" class="art-btn active" data-art="rosetta"><span class="ic">🌿</span>Rosetta</button>
+          <button type="button" class="art-btn" data-art="heart"><span class="ic">🤍</span>Heart</button>
+          <button type="button" class="art-btn" data-art="swan"><span class="ic">🦢</span>Swan</button>
+          <button type="button" class="art-btn" data-art="bear"><span class="ic">🐻</span>Bear</button>
+          <button type="button" class="art-btn" data-art="mocha"><span class="ic">✦</span>Mocha Web</button>
+        </div>
+      </div>
+
+      <!-- 4 Designer Cup Styles -->
+      <div class="group-card">
+        <div class="group-title"><span>02 / Choose Cup Design</span><b id="cupName">Ivory Ceramic</b></div>
+        <div class="cup-grid">
+          <button type="button" class="cup-btn active" data-cup="ivory"><span class="cup-sw" style="background:#f5efe4;"></span>Ivory</button>
+          <button type="button" class="cup-btn" data-cup="obsidian"><span class="cup-sw" style="background:#1c1d22;border-color:#ff4d00;"></span>Obsidian</button>
+          <button type="button" class="cup-btn" data-cup="emerald"><span class="cup-sw" style="background:#0f5132;border-color:#f5d48e;"></span>Royal Gold</button>
+          <button type="button" class="cup-btn" data-cup="glass"><span class="cup-sw" style="background:rgba(186,230,253,0.45);"></span>Glass Cup</button>
+        </div>
+      </div>
+
+      <!-- Live Roast Intensity Dial -->
+      <div class="group-card">
+        <div class="group-title"><span>03 / Roast Intensity</span><b id="roastLabel">Medium — Balanced</b></div>
+        <input type="range" id="roastRange" min="0" max="100" value="54" />
+        <div class="notes-row" id="notesRow">
+          <span class="note-pill">Roasted Hazelnut</span>
+          <span class="note-pill">Milk Chocolate</span>
+          <span class="note-pill">Caramel</span>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <div>
+          <span class="price" id="priceVal">₹295</span>
+          <div style="font-size:0.72rem;color:var(--muted);">Table Serve or Express Takeaway • UPI</div>
+        </div>
+        <button type="button" class="buy-btn" id="buyBtn">Order This Cup &rarr;</button>
+      </div>
+
+      <div style="font-size:0.74rem;color:var(--muted);">
+        Cafe &amp; Coffee Roastery Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Ordered!</div>
+
+  <script>
+    const CUPS = {
+      ivory: { name: "Ivory Ceramic", saucer1: "#f5eee4", saucer2: "#c7bbac", cup: "#faf5ee", rim: "#e5dacb", handle: "#f2eae0", innerRing: "rgba(180,150,120,0.22)", speckled: true, glass: false },
+      obsidian: { name: "Matte Obsidian", saucer1: "#25262e", saucer2: "#101116", cup: "#1c1d24", rim: "#ff4d00", handle: "#272933", innerRing: "rgba(255,77,0,0.4)", speckled: false, glass: false },
+      emerald: { name: "Royal Emerald Gold", saucer1: "#145339", saucer2: "#07291b", cup: "#0f4730", rim: "#f5d48e", handle: "#e8c068", innerRing: "rgba(245,212,142,0.55)", speckled: false, glass: false },
+      glass: { name: "Double-Wall Glass", saucer1: "rgba(226,242,255,0.2)", saucer2: "rgba(148,195,226,0.12)", cup: "rgba(226,244,255,0.22)", rim: "rgba(255,255,255,0.65)", handle: "rgba(226,244,255,0.45)", innerRing: "rgba(255,255,255,0.4)", speckled: false, glass: true }
+    };
+    const ART_LABELS = {
+      rosetta: "Rosetta Fern",
+      heart: "Layered Tulip Heart",
+      swan: "Graceful Swan",
+      bear: "3D Cafe Bear",
+      mocha: "Caramel Mocha Web"
+    };
+
+    const canvas = document.getElementById("coffeeCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 500, H = 540, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(280, r.width); H = Math.max(320, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let curArt = "rosetta", curCup = "ivory", roast = 0.54, targetRoast = 0.54, pourProg = 0.05, t = 0;
+    const steam = Array.from({ length: 18 }, (_, i) => ({ x: (i % 5 - 2) * 20, y: Math.random() * 140, r: 10 + Math.random() * 15, spd: 0.42 + Math.random() * 0.45 }));
+
+    function syncBadge() {
+      document.getElementById("cupBadge").textContent = `${ART_LABELS[curArt].toUpperCase()} • ${CUPS[curCup].name.toUpperCase()}`;
+      document.getElementById("artName").textContent = ART_LABELS[curArt];
+      document.getElementById("cupName").textContent = CUPS[curCup].name;
+    }
+
+    document.querySelectorAll(".art-btn").forEach(btn => btn.addEventListener("click", () => {
+      curArt = btn.dataset.art; pourProg = 0.04;
+      document.querySelectorAll(".art-btn").forEach(b => b.classList.toggle("active", b === btn));
+      syncBadge();
+    }));
+    document.querySelectorAll(".cup-btn").forEach(btn => btn.addEventListener("click", () => {
+      curCup = btn.dataset.cup;
+      document.querySelectorAll(".cup-btn").forEach(b => b.classList.toggle("active", b === btn));
+      syncBadge();
+    }));
+    document.getElementById("roastRange").addEventListener("input", e => {
+      const v = Number(e.target.value); targetRoast = v / 100;
+      const lbl = document.getElementById("roastLabel"), nr = document.getElementById("notesRow");
+      if (v < 34) {
+        lbl.textContent = "Light — Floral & Citrus";
+        nr.innerHTML = `<span class="note-pill">Jasmine</span><span class="note-pill">Sweet Orange</span><span class="note-pill">Raw Honey</span>`;
+      } else if (v < 68) {
+        lbl.textContent = "Medium — Balanced";
+        nr.innerHTML = `<span class="note-pill">Hazelnut</span><span class="note-pill">Milk Chocolate</span><span class="note-pill">Caramel</span>`;
+      } else {
+        lbl.textContent = "Dark Espresso — Bold";
+        nr.innerHTML = `<span class="note-pill">Dark Cocoa</span><span class="note-pill">Toasted Almond</span><span class="note-pill">Smoky</span>`;
+      }
+    });
+    document.getElementById("pourBtn").addEventListener("click", () => { pourProg = 0.03; });
+    canvas.addEventListener("click", () => { pourProg = 0.03; });
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      pourProg = 0.04;
+      toast.textContent = `${ART_LABELS[curArt]} in ${CUPS[curCup].name} Ordered • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    function drawLatteArt(art, darkRGB) {
+      ctx.fillStyle = "rgba(255, 248, 236, 0.94)";
+      ctx.strokeStyle = "rgba(255, 248, 236, 0.94)";
+
+      if (art === "rosetta") {
+        for (let i = 0; i < 6; i++) {
+          const y = 42 - i * 15, w = 44 - i * 5;
+          ctx.beginPath(); ctx.ellipse(-w * 0.45, y, w * 0.55, 10, -0.35, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(w * 0.45, y, w * 0.55, 10, 0.35, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.beginPath(); ctx.moveTo(0, -54); ctx.bezierCurveTo(22, -72, 34, -36, 0, -18); ctx.bezierCurveTo(-34, -36, -22, -72, 0, -54); ctx.fill();
+        ctx.strokeStyle = darkRGB; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(0, 50); ctx.stroke();
+      } else if (art === "heart") {
+        // Triple Layered Tulip Hearts
+        [1, 0.72, 0.44].forEach((sc, idx) => {
+          ctx.save(); ctx.translate(0, idx * 8 - 8); ctx.scale(sc, sc);
+          ctx.fillStyle = idx % 2 === 0 ? "rgba(255,248,236,0.95)" : darkRGB;
+          ctx.beginPath();
+          ctx.moveTo(0, -34); ctx.bezierCurveTo(56, -78, 88, 6, 0, 56);
+          ctx.bezierCurveTo(-88, 6, -56, -78, 0, -34); ctx.fill();
+          ctx.restore();
+        });
+      } else if (art === "swan") {
+        // Feathered Wing Base
+        for (let i = 0; i < 5; i++) {
+          ctx.beginPath(); ctx.ellipse(10 + i * 5, 34 - i * 11, 30 - i * 3, 9, -0.4, 0, Math.PI * 2); ctx.fill();
+        }
+        // Graceful S-Curve Swan Neck & Head
+        ctx.lineWidth = 8; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-2, 38); ctx.bezierCurveTo(-48, 22, -46, -42, -14, -52); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(-6, -50, 12, 8, 0.3, 0, Math.PI * 2); ctx.fill();
+        // Delicate beak
+        ctx.beginPath(); ctx.moveTo(4, -49); ctx.lineTo(18, -44); ctx.lineTo(4, -43); ctx.fill();
+      } else if (art === "bear") {
+        // Cute 3D Foam Bear!
+        ctx.beginPath(); ctx.arc(-40, -34, 18, 0, Math.PI * 2); ctx.arc(40, -34, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 2, 50, 0, Math.PI * 2); ctx.fill();
+        // Inner caramel ears
+        ctx.fillStyle = darkRGB;
+        ctx.beginPath(); ctx.arc(-40, -34, 9, 0, Math.PI * 2); ctx.arc(40, -34, 9, 0, Math.PI * 2); ctx.fill();
+        // Snout highlight
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.ellipse(0, 14, 20, 15, 0, 0, Math.PI * 2); ctx.fill();
+        // Cocoa eyes, nose & smile
+        ctx.fillStyle = "#2b160c";
+        ctx.beginPath(); ctx.arc(-18, -8, 5.5, 0, Math.PI * 2); ctx.arc(18, -8, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(0, 10, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#2b160c"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(-6, 18, 6, 0.1, Math.PI * 0.85); ctx.stroke();
+        ctx.beginPath(); ctx.arc(6, 18, 6, Math.PI * 0.15, Math.PI * 0.9); ctx.stroke();
+      } else {
+        // Caramel Mocha Geometric Starburst Web
+        ctx.lineWidth = 3.5;
+        [24, 46, 68].forEach(rad => {
+          ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+        });
+        ctx.strokeStyle = "#3b1c0e"; ctx.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 76, Math.sin(a) * 76); ctx.stroke();
+        }
+        ctx.fillStyle = "#faf3e8"; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function render() {
+      t += 0.024;
+      roast += (targetRoast - roast) * 0.08;
+      pourProg += (1 - pourProg) * 0.055;
+      ctx.clearRect(0, 0, W, H);
+
+      const cup = CUPS[curCup];
+      const cx = W / 2, cy = H * 0.5;
+      const sc = Math.min(1, W / 390, H / 410);
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
+
+      // Soft Table Shadow
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.beginPath(); ctx.arc(10, 14, 152, 0, Math.PI*2); ctx.fill();
+
+      // Designer Saucer
+      const sauG = ctx.createRadialGradient(-34, -34, 16, 0, 0, 150);
+      sauG.addColorStop(0, cup.saucer1); sauG.addColorStop(1, cup.saucer2);
+      ctx.fillStyle = sauG;
+      ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = cup.rim; ctx.lineWidth = 2.5; ctx.stroke();
+
+      // Speckled Artisan Ceramic Texture (Ivory)
+      if (cup.speckled) {
+        ctx.fillStyle = "rgba(92, 68, 48, 0.22)";
+        for (let i = 0; i < 24; i++) {
+          const ang = i * 2.4, rad = 114 + (i % 5) * 6;
+          ctx.beginPath(); ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 1.8, 0, Math.PI*2); ctx.fill();
+        }
+      }
+
+      // Cup Handle
+      ctx.strokeStyle = cup.handle; ctx.lineWidth = 19; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(112, 0, 28, -Math.PI * 0.44, Math.PI * 0.44); ctx.stroke();
+      ctx.strokeStyle = cup.rim; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(112, 0, 35, -Math.PI * 0.38, Math.PI * 0.38); ctx.stroke();
+
+      // Outer Cup Rim
+      ctx.fillStyle = cup.cup;
+      ctx.beginPath(); ctx.arc(0, 0, 114, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = cup.rim; ctx.lineWidth = 4; ctx.stroke();
+
+      // Crema Espresso Liquid
+      const rCol = Math.round(172 - roast * 116);
+      const gCol = Math.round(102 - roast * 70);
+      const bCol = Math.round(50 - roast * 36);
+      const darkRGB = `rgb(${rCol},${gCol},${bCol})`;
+      const liqG = ctx.createRadialGradient(-24, -24, 14, 0, 0, 99);
+      liqG.addColorStop(0, `rgb(${rCol + 45},${gCol + 28},${bCol + 16})`);
+      liqG.addColorStop(1, darkRGB);
+      ctx.fillStyle = liqG;
+      ctx.beginPath(); ctx.arc(0, 0, 99, 0, Math.PI*2); ctx.fill();
+
+      // Inner Rim Glint
+      ctx.strokeStyle = cup.innerRing; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI*2); ctx.stroke();
+
+      // Animated Latte Art Design!
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, 94, 0, Math.PI*2); ctx.clip();
+      ctx.rotate(Math.sin(t * 0.7) * 0.035);
+      ctx.scale(pourProg, pourProg);
+      drawLatteArt(curArt, darkRGB);
+      ctx.restore();
+
+      // Glass Specular Crescent Reflection (Double-Wall Glass Cup)
+      if (cup.glass) {
+        ctx.strokeStyle = "rgba(255,255,255,0.42)"; ctx.lineWidth = 6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(0, 0, 106, Math.PI * 1.15, Math.PI * 1.55); ctx.stroke();
+      }
+
+      // Rising Animated Steam Wisps
+      for (const s of steam) {
+        s.y += s.spd;
+        if (s.y > 150) s.y = 0;
+        const alpha = Math.sin((s.y / 150) * Math.PI) * 0.16;
+        const sx = s.x + Math.sin(t * 1.4 + s.y * 0.04) * 16;
+        const sy = -12 - s.y;
+        const sg = ctx.createRadialGradient(sx, sy, 2, sx, sy, s.r + s.y * 0.16);
+        sg.addColorStop(0, `rgba(255,248,238,${alpha})`);
+        sg.addColorStop(1, "rgba(255,248,238,0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(sx, sy, s.r + s.y * 0.16, 0, Math.PI*2); ctx.fill();
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+    syncBadge();
+    render();
+  </script>
+</body>
+</html>

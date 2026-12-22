@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER VASTU — Day-to-Night Interior Architecture Studio | CleanlyBuilt</title>
+  <meta name="description" content="Interactive luxury interior design & architecture studio by CleanlyBuilt — drag the Sun-to-Moon lighting arc to watch cove LEDs glow at night and swap marble or teak surfaces live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --ink: #1c1917;
+      --accent: #b46936;
+      --line: rgba(28, 25, 23, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; padding: 14px 34px;
+      background: rgba(244, 239, 232, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); text-decoration: none; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      background: var(--ink); color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 34px 44px; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .kicker { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 700; display: block; margin-bottom: 5px; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1; }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .room-frame {
+      position: relative; width: 100%; height: 460px; border-radius: 28px; overflow: hidden;
+      border: 1.5px solid var(--line); box-shadow: 0 28px 65px rgba(28,25,23,0.15);
+    }
+    #roomCanvas { width: 100%; height: 100%; display: block; }
+
+    /* Floating Architectural Controls Overlay Bar */
+    .arch-dock {
+      margin-top: 18px; padding: 16px 22px; border-radius: 22px; background: #fff; border: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(28,25,23,0.06);
+    }
+    .sun-ctrl { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
+    .sun-ctrl label { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+    .sun-ctrl input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .mat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mat-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .mat-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .consult-btn {
+      padding: 11px 20px; border-radius: 14px; border: none; background: var(--accent); color: #fff;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+      .room-frame { height: 320px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">ATELIER VASTU</a>
+    <a href="../quote.html?service=Multi-Page%20Business%20Website" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="kicker">Bespoke Architecture &amp; Turnkey Interiors</span>
+        <h1>Spaces that breathe from <em>Dawn to Dusk.</em></h1>
+      </div>
+      <div style="font-size:0.84rem;color:rgba(28,25,23,0.65);max-width:320px;">Drag the Sun-to-Moon slider below to experience daylight shadows shifting into warm cove LED mood lighting live.</div>
+    </div>
+
+    <div class="room-frame">
+      <canvas id="roomCanvas"></canvas>
+    </div>
+
+    <div class="arch-dock">
+      <div class="sun-ctrl">
+        <label for="timeSlider">☀️ Day &rarr; 🌙 Night (<span id="timeLabel">5:30 PM</span>)</label>
+        <input type="range" id="timeSlider" min="0" max="100" value="62" />
+      </div>
+      <div class="mat-pills">
+        <button type="button" class="mat-btn active" data-mat="travertine">Travertine</button>
+        <button type="button" class="mat-btn" data-mat="walnut">Warm Walnut</button>
+        <button type="button" class="mat-btn" data-mat="marble">Italian Marble</button>
+      </div>
+      <button type="button" class="consult-btn" id="bookBtn">Book 3D Site Visit &rarr;</button>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;font-size:0.74rem;color:rgba(28,25,23,0.58);">
+      Interior Design &amp; Architecture Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a>
+    </div>
+  </main>
+  <div class="toast" id="toast">Scheduled!</div>
+
+  <script>
+    const SURFACES = {
+      travertine: { wall: [232, 221, 206], floor: [189, 171, 149], sofa: "#f5efe6" },
+      walnut: { wall: [158, 118, 88], floor: [110, 74, 48], sofa: "#e7ddd0" },
+      marble: { wall: [236, 238, 242], floor: [204, 210, 219], sofa: "#2e3138" }
+    };
+
+    const canvas = document.getElementById("roomCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 900, H = 460, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(280, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let nightTarget = 0.62, night = 0.1, curMat = "travertine";
+    const slider = document.getElementById("timeSlider");
+    function updateTimeText(v) {
+      const hour = 8 + Math.round((v / 100) * 14);
+      const disp = hour > 12 ? `${hour - 12}:00 PM` : `${hour}:00 AM`;
+      document.getElementById("timeLabel").textContent = disp;
+    }
+    slider.addEventListener("input", e => { nightTarget = Number(e.target.value) / 100; updateTimeText(Number(e.target.value)); });
+    document.querySelectorAll(".mat-btn").forEach(btn => btn.addEventListener("click", () => {
+      curMat = btn.dataset.mat;
+      document.querySelectorAll(".mat-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("bookBtn").addEventListener("click", () => {
+      toast.textContent = "3D Architectural Walkthrough Consultation Ready • Concept by CleanlyBuilt";
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+    updateTimeText(62);
+
+    function mixCol(rgb, darkFactor) {
+      const r = Math.round(rgb[0] * (1 - darkFactor * 0.72));
+      const g = Math.round(rgb[1] * (1 - darkFactor * 0.75));
+      const b = Math.round(rgb[2] * (1 - darkFactor * 0.68));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function render() {
+      night += (nightTarget - night) * 0.08;
+      const s = SURFACES[curMat];
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Back Wall & Floor Perspective
+      ctx.fillStyle = mixCol(s.wall, night);
+      ctx.fillRect(0, 0, W, H * 0.72);
+      ctx.fillStyle = mixCol(s.floor, night);
+      ctx.fillRect(0, H * 0.72, W, H * 0.28);
+
+      // Subtle Fluted Architectural Wall Slats on Right
+      ctx.fillStyle = `rgba(0,0,0,${0.08 + night * 0.14})`;
+      for (let sx = W * 0.72; sx < W - 20; sx += 14) {
+        ctx.fillRect(sx, H * 0.12, 6, H * 0.6);
+      }
+
+      // 2. Giant Panoramic Floor-to-Ceiling Window (Left)
+      const wx = W * 0.07, wy = H * 0.12, ww = W * 0.42, wh = H * 0.56;
+      const skyG = ctx.createLinearGradient(0, wy, 0, wy + wh);
+      if (night < 0.5) {
+        skyG.addColorStop(0, "#7dd3fc"); skyG.addColorStop(1, "#fef3c7");
+      } else {
+        skyG.addColorStop(0, "#0f172a"); skyG.addColorStop(0.6, "#1e1b4b"); skyG.addColorStop(1, "#451a03");
+      }
+      ctx.fillStyle = skyG; ctx.fillRect(wx, wy, ww, wh);
+
+      // Orbiting Sun / Moon visible outside window!
+      const orbX = wx + ww * (0.18 + night * 0.64);
+      const orbY = wy + wh * (0.65 - Math.sin(night * Math.PI) * 0.48);
+      ctx.fillStyle = night < 0.55 ? "#fde047" : "#f8fafc";
+      ctx.shadowColor = night < 0.55 ? "#fbbf24" : "#93c5fd";
+      ctx.shadowBlur = 24;
+      ctx.beginPath(); ctx.arc(orbX, orbY, night < 0.55 ? 24 : 18, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Window Mullions
+      ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 7; ctx.strokeRect(wx, wy, ww, wh);
+      ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.stroke();
+
+      // Slanted Daylight Sunbeam across Room Floor (fades out at night!)
+      if (night < 0.65) {
+        const beamA = (0.65 - night) * 0.34;
+        ctx.fillStyle = `rgba(255, 244, 200, ${beamA})`;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy + wh); ctx.lineTo(wx + ww, wy + wh);
+        ctx.lineTo(wx + ww + 120, H); ctx.lineTo(wx + 70, H); ctx.closePath(); ctx.fill();
+      }
+
+      // 3. Recessed Warm Ceiling Cove LED Strip (Glows ON smoothly as Night falls!)
+      const ledGlow = Math.max(0, (night - 0.25) / 0.75);
+      if (ledGlow > 0.02) {
+        const cove = ctx.createLinearGradient(0, H * 0.08, 0, H * 0.46);
+        cove.addColorStop(0, `rgba(255, 186, 98, ${ledGlow * 0.65})`);
+        cove.addColorStop(1, "rgba(255, 186, 98, 0)");
+        ctx.fillStyle = cove;
+        ctx.fillRect(W * 0.06, H * 0.08, W * 0.88, H * 0.38);
+
+        ctx.fillStyle = `rgba(255, 224, 166, ${ledGlow})`;
+        ctx.fillRect(W * 0.08, H * 0.08, W * 0.84, 5);
+      }
+
+      // 4. Sculpted Minimalist Designer Sofa & Floor Lamp
+      const sofaX = W * 0.38, sofaY = H * 0.62;
+      // Floor Lamp (Right of sofa) glows warm amber at night!
+      ctx.strokeStyle = "#292524"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(W * 0.82, H * 0.76); ctx.lineTo(W * 0.82, H * 0.34); ctx.stroke();
+      if (ledGlow > 0.02) {
+        const lg = ctx.createRadialGradient(W * 0.82, H * 0.34, 8, W * 0.82, H * 0.34, 150);
+        lg.addColorStop(0, `rgba(255, 198, 112, ${ledGlow * 0.75})`);
+        lg.addColorStop(1, "rgba(255, 198, 112, 0)");
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(W * 0.82, H * 0.34, 150, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle = ledGlow > 0.2 ? "#fff2cc" : "#e7e5e4";
+      ctx.beginPath(); ctx.arc(W * 0.82, H * 0.34, 22, 0, Math.PI * 2); ctx.fill();
+
+      // Low-profile Boucle Sofa
+      ctx.fillStyle = s.sofa;
+      ctx.beginPath(); ctx.roundRect(sofaX, sofaY, W * 0.34, H * 0.16, 18); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.08)";
+      ctx.beginPath(); ctx.roundRect(sofaX + 10, sofaY + H * 0.07, W * 0.34 - 20, H * 0.09, 12); ctx.fill();
+
+      // Minimal Marble Coffee Table
+      ctx.fillStyle = mixCol([245, 242, 236], night * 0.6);
+      ctx.beginPath(); ctx.roundRect(sofaX + 34, H * 0.81, W * 0.24, 18, 8); ctx.fill();
+
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

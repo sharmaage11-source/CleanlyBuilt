@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAPE STUDIO — Interactive Apparel Rack | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Interactive boutique clothing & streetwear garment rail built by CleanlyBuilt — sway hanging garments with real physics, switch colorways & GSM weight live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --panel: rgba(255, 255, 255, 0.86);
+      --border: rgba(20, 20, 24, 0.1);
+      --text: #141418;
+      --muted: rgba(20, 20, 24, 0.58);
+      --accent: #ff4d00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .topbar {
+      position: sticky; top: 0; height: 66px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border); background: rgba(246, 243, 238, 0.86); backdrop-filter: blur(12px); z-index: 20;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+    .brand-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; color: #141418; }
+    .brand-sub { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+      background: #141418; color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 600;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .stage {
+      width: 100%; min-height: calc(100vh - 66px);
+      padding: 20px 32px 30px; display: grid; grid-template-columns: 295px 1fr 295px; gap: 22px; align-items: center;
+    }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; box-shadow: 0 18px 45px rgba(20,20,24,0.06);
+    }
+    .kicker { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 5px; font-weight: 700; }
+    .panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.38rem; margin-bottom: 5px; }
+    .panel-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+
+    .col-list { display: flex; flex-direction: column; gap: 8px; }
+    .col-btn {
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); cursor: pointer; transition: 0.2s;
+    }
+    .col-btn:hover { transform: translateX(4px); }
+    .col-btn.active { border-color: #141418; box-shadow: 0 0 0 1.5px #141418; }
+    .sw { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.16); }
+    .col-name { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; }
+    .col-sub { display: block; font-size: 0.7rem; color: var(--muted); }
+
+    .center-stage {
+      position: relative; min-height: 530px; height: calc(100vh - 120px); max-height: 650px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .headline { position: absolute; top: 2px; text-align: center; pointer-events: none; z-index: 6; }
+    .chip { display: inline-block; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .headline h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 3.1vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.04; }
+    .headline h1 em { font-style: normal; color: var(--accent); }
+    #rackCanvas { width: 100%; height: 100%; cursor: pointer; display: block; }
+    .sway-btn {
+      position: absolute; bottom: 10px; padding: 10px 20px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: #141418;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    .size-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+    .sz-btn { padding: 9px 4px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .sz-btn.active { background: #141418; color: #fff; border-color: #141418; }
+    .spec-line { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 7px 0; color: var(--muted); border-bottom: 1px dashed var(--border); }
+    .spec-line b { color: #141418; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; }
+    .price-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; }
+    .buy-btn {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: none;
+      background: #141418; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; cursor: pointer;
+    }
+    .buy-btn:hover { background: #ff4d00; }
+    .mini-note { margin-top: 9px; text-align: center; font-size: 0.71rem; color: var(--muted); }
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px;
+      background: #141418; color: #fff; font-size: 0.79rem; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .topbar { padding: 0 16px; }
+      .brand-sub, .hide-xs { display: none; }
+      .stage { grid-template-columns: 1fr; padding: 14px 16px 32px; gap: 15px; height: auto; }
+      .center-stage { order: -1; min-height: 420px; height: 440px; }
+      .col-list { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../portfolio.html" class="brand">
+      <span class="brand-title">DRAPE STUDIO</span>
+      <span class="brand-sub">Heavyweight Apparel</span>
+    </a>
+    <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <span class="kicker">Step 01 &bull; Drop 04</span>
+      <h2>Pick Your Piece</h2>
+      <p class="panel-sub">Click a piece on the rack or move your cursor to feel the live garment sway.</p>
+      <div class="col-list">
+        <button type="button" class="col-btn active" data-idx="0">
+          <span class="sw" style="background:#1c1d22;"></span>
+          <span><span class="col-name">Obsidian Boxy Hoodie</span><span class="col-sub">420 GSM French Terry</span></span>
+        </button>
+        <button type="button" class="col-btn" data-idx="1">
+          <span class="sw" style="background:#d6c7b2;"></span>
+          <span><span class="col-name">Sandstone Overshirt</span><span class="col-sub">Brushed Heavy Twill</span></span>
+        </button>
+        <button type="button" class="col-btn" data-idx="2">
+          <span class="sw" style="background:#2d4a3a;"></span>
+          <span><span class="col-name">Forest Drop-Shoulder</span><span class="col-sub">380 GSM Combed Cotton</span></span>
+        </button>
+        <button type="button" class="col-btn" data-idx="3">
+          <span class="sw" style="background:#a8462a;"></span>
+          <span><span class="col-name">Terracotta Zip Jacket</span><span class="col-sub">Washed Canvas Utility</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="center-stage">
+      <div class="headline">
+        <span class="chip">WINTER / SPRING CAPSULE &bull; INTERACTIVE RAIL</span>
+        <h1>Feel the <em>Silhouette.</em></h1>
+      </div>
+      <canvas id="rackCanvas"></canvas>
+      <button type="button" class="sway-btn" id="swayBtn">↔ Sway Boutique Rail</button>
+    </section>
+
+    <section class="panel">
+      <span class="kicker">Step 02 &bull; Fit &amp; Fabric</span>
+      <h2 id="itemTitle">Obsidian Boxy Hoodie</h2>
+      <p class="panel-sub">Pre-shrunk heavyweight cotton crafted for structured street drape.</p>
+
+      <div class="size-row">
+        <button type="button" class="sz-btn">S</button>
+        <button type="button" class="sz-btn active">M</button>
+        <button type="button" class="sz-btn">L</button>
+        <button type="button" class="sz-btn">XL</button>
+        <button type="button" class="sz-btn">XXL</button>
+      </div>
+
+      <div class="spec-line"><span>Fabric Weight</span><b id="gsmVal">420 GSM Terry</b></div>
+      <div class="spec-line"><span>Silhouette</span><b>Relaxed Drop Fit</b></div>
+      <div class="spec-line"><span>Exchange</span><b>Free 7-Day Swap</b></div>
+
+      <div class="price-row">
+        <span class="price-val" id="priceVal">₹2,490</span>
+        <span style="font-size:0.74rem;color:var(--muted);">UPI / COD Ready</span>
+      </div>
+
+      <button type="button" class="buy-btn" id="buyBtn">Add to Wardrobe Bag &rarr;</button>
+      <div class="mini-note">Interactive Concept by <a href="../index.html" style="color:#ff4d00;text-decoration:none;font-weight:700;">CleanlyBuilt.in</a></div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Added</div>
+
+  <script>
+    const GARMENTS = [
+      { title: "Obsidian Boxy Hoodie", gsm: "420 GSM Terry", price: "₹2,490", body: "#1c1d22", shade: "#0d0e11", tag: "01" },
+      { title: "Sandstone Overshirt", gsm: "Brushed Twill", price: "₹2,290", body: "#d6c7b2", shade: "#b3a188", tag: "02" },
+      { title: "Forest Drop-Shoulder", gsm: "380 GSM Cotton", price: "₹1,990", body: "#2d4a3a", shade: "#1b2e23", tag: "03" },
+      { title: "Terracotta Zip Jacket", gsm: "Washed Canvas", price: "₹2,890", body: "#a8462a", shade: "#752b17", tag: "04" }
+    ];
+
+    const canvas = document.getElementById("rackCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 560, H = 540, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(360, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let activeIdx = 0, selSize = "M";
+    const swings = GARMENTS.map(() => ({ a: 0, v: 0 }));
+
+    function kickAll(power = 0.14) {
+      swings.forEach((s, i) => { s.v += (i % 2 === 0 ? 1 : -1) * power * (0.8 + i * 0.12); });
+    }
+    function selectGarment(idx) {
+      activeIdx = idx;
+      const g = GARMENTS[idx];
+      document.getElementById("itemTitle").textContent = g.title;
+      document.getElementById("gsmVal").textContent = g.gsm;
+      document.getElementById("priceVal").textContent = g.price;
+      document.querySelectorAll(".col-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      swings[idx].v += 0.22;
+    }
+
+    document.querySelectorAll(".col-btn").forEach(btn => btn.addEventListener("click", () => selectGarment(Number(btn.dataset.idx))));
+    document.querySelectorAll(".sz-btn").forEach(btn => btn.addEventListener("click", () => {
+      selSize = btn.textContent;
+      document.querySelectorAll(".sz-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("swayBtn").addEventListener("click", () => kickAll(0.18));
+    canvas.addEventListener("click", () => selectGarment((activeIdx + 1) % GARMENTS.length));
+
+    let lastX = 0;
+    window.addEventListener("mousemove", e => {
+      const dx = e.clientX - lastX; lastX = e.clientX;
+      const imp = Math.max(-0.028, Math.min(0.028, dx * 0.0006));
+      swings.forEach((s, i) => s.v += imp * (i === activeIdx ? 1.4 : 0.7));
+    });
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      kickAll(0.14);
+      toast.textContent = `Added ${GARMENTS[activeIdx].title} (${selSize}) • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    setTimeout(() => kickAll(0.16), 600);
+
+    function drawGarment(x, railY, g, swing, isActive) {
+      ctx.save();
+      ctx.translate(x, railY);
+      ctx.rotate(swing);
+      const scale = isActive ? 1.15 : 0.86;
+      ctx.scale(scale, scale);
+
+      // Matte Black Metal Hanger Hook & Bar
+      ctx.strokeStyle = "#18181b"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(0, 10, 9, Math.PI, 0); ctx.lineTo(0, 28); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-56, 54); ctx.lineTo(56, 54); ctx.closePath(); ctx.stroke();
+
+      // Tailored Heavyweight Hoodie / Jacket Silhouette
+      const gr = ctx.createLinearGradient(-70, 50, 70, 230);
+      gr.addColorStop(0, g.body); gr.addColorStop(1, g.shade);
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.moveTo(-24, 48);
+      ctx.quadraticCurveTo(0, 62, 24, 48);
+      ctx.lineTo(58, 56);
+      ctx.lineTo(80, 186); ctx.lineTo(52, 192); ctx.lineTo(44, 118); // Right sleeve
+      ctx.lineTo(44, 214); ctx.lineTo(-44, 214);                    // Torso hem
+      ctx.lineTo(-44, 118); ctx.lineTo(-52, 192); ctx.lineTo(-80, 186); // Left sleeve
+      ctx.lineTo(-58, 56);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle pocket & stitch highlight
+      ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(-26, 152, 52, 34);
+
+      // Minimal woven hang-tag
+      ctx.fillStyle = isActive ? "#ff4d00" : "#ffffff";
+      ctx.fillRect(-13, 68, 26, 16);
+      ctx.fillStyle = isActive ? "#ffffff" : "#141418";
+      ctx.textAlign = "center";
+      ctx.font = "700 9px 'Space Grotesk', sans-serif";
+      ctx.fillText(g.tag, 0, 79);
+
+      ctx.restore();
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      swings.forEach(s => {
+        s.v += -s.a * 0.08;
+        s.v *= 0.93;
+        s.a += s.v;
+      });
+
+      const sc = Math.min(1, H / 480, W / 460);
+      ctx.save(); ctx.translate(W / 2, H * 0.3); ctx.scale(sc, sc);
+
+      // Minimalist Boutique Steel Garment Rail
+      ctx.strokeStyle = "#1c1d22"; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-215, 0); ctx.lineTo(215, 0); ctx.stroke();
+      ctx.strokeStyle = "rgba(20,20,24,0.18)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-205, 0); ctx.lineTo(-205, 290); ctx.moveTo(205, 0); ctx.lineTo(205, 290); ctx.stroke();
+
+      // Draw inactive garments first, then active garment on top so it pops cleanly!
+      const xs = [-145, -48, 48, 145];
+      GARMENTS.forEach((g, i) => {
+        if (i !== activeIdx) drawGarment(xs[i], 0, g, swings[i].a, false);
+      });
+      drawGarment(xs[activeIdx], 0, GARMENTS[activeIdx], swings[activeIdx].a, true);
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>

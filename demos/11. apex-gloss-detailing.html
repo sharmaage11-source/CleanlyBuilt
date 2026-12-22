@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX GLOSS — Interactive Car Detailing, Ceramic &amp; PPF Configurator | CleanlyBuilt</title>
+  <meta name="description" content="Showroom-grade car detailing, 9H ceramic & PPF studio concept by CleanlyBuilt — switch GT Coupe, Luxury SUV & Sedan, pick paint, Satin PPF vs Mirror Ceramic, rims, calipers, headlights, and wipe to polish live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: rgba(18, 20, 27, 0.88);
+      --ink: #f5f7fb;
+      --muted: rgba(245, 247, 251, 0.62);
+      --accent: #ff4d00;
+      --cyan: #38bdf8;
+      --line: rgba(255, 255, 255, 0.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 32px; background: rgba(8, 9, 12, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.38rem; font-weight: 700; letter-spacing: 0.14em; color: #fff; text-decoration: none; }
+    .brand b { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,77,0,0.18); border: 1px solid rgba(255,77,0,0.45); color: #fff;
+      text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 30px 44px; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--cyan); letter-spacing: 0.16em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.02; letter-spacing: -0.03em; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      padding: 8px 14px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    }
+    .stat-pill b { color: var(--cyan); font-size: 0.94rem; }
+
+    /* Main Showroom Stage + Configurator Grid */
+    .showroom-grid {
+      display: grid; grid-template-columns: 1.48fr 0.72fr; gap: 20px; align-items: stretch;
+    }
+    .stage-box {
+      position: relative; width: 100%; min-height: 490px; border-radius: 26px; overflow: hidden;
+      border: 1.5px solid var(--line); background: #0d0f15; cursor: crosshair; touch-action: none;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.62);
+    }
+    #carCanvas, #dustCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .wipe-tip {
+      position: absolute; top: 16px; left: 16px; z-index: 10; pointer-events: none;
+      padding: 7px 14px; border-radius: 999px; background: rgba(8,9,12,0.8); border: 1px solid var(--line);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .stage-tools {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 12;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .tool-group { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tool-btn {
+      padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(10,12,18,0.86); color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.73rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); transition: 0.2s;
+    }
+    .tool-btn:hover { border-color: #fff; }
+    .tool-btn.active { background: var(--cyan); color: #041524; border-color: var(--cyan); }
+    .tool-btn.warn { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Right Interactive Detailing Configurator Panel */
+    .cfg-panel {
+      background: var(--panel); border: 1.5px solid var(--line); border-radius: 24px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 13px;
+    }
+    .cfg-sec { display: flex; flex-direction: column; gap: 7px; }
+    .cfg-label {
+      display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+    }
+    .cfg-label b { color: #fff; }
+
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg-btn {
+      padding: 9px 6px; border-radius: 11px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: 0.18s;
+    }
+    .seg-btn:hover { color: #fff; border-color: rgba(255,255,255,0.26); }
+    .seg-btn.active { background: rgba(255,77,0,0.2); border-color: var(--accent); color: #fff; }
+
+    .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sw-dot {
+      width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22);
+      cursor: pointer; transition: transform 0.18s;
+    }
+    .sw-dot.active { transform: scale(1.18); border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+    .price-box {
+      padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .price-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .price-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; font-weight: 700; color: #fff; }
+    .price-sub { font-size: 0.72rem; color: var(--muted); }
+    .book-btn {
+      width: 100%; padding: 13px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #ff6b2b, #ff4d00); color: #fff;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 700; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+      .showroom-grid { grid-template-columns: 1fr; }
+      .stage-box { min-height: 360px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="brand">APEX<b>GLOSS</b></a>
+    <div class="nav-right">
+      <a href="../quote.html?service=Multi-Page%20Business%20Website" class="cb-pill">
+        <span class="cb-dot"></span>
+        <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="kicker">Interactive Showroom • 9H Ceramic &amp; Self-Healing PPF</span>
+        <h1>Configure &amp; <em>Wipe to Polish.</em></h1>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">POLISH REVEALED: <b id="pctTxt">32%</b></div>
+        <div class="stat-pill">WARRANTY: <b id="warTxt">5 YRS</b></div>
+      </div>
+    </div>
+
+    <div class="showroom-grid">
+      <!-- Left: Showroom Car Canvas + Dust Wipe Layer -->
+      <div class="stage-box" id="stageBox">
+        <canvas id="carCanvas"></canvas>
+        <canvas id="dustCanvas"></canvas>
+        <span class="wipe-tip">✨ Rub / drag over the car to buff away swirl marks &amp; mud</span>
+        <div class="stage-tools">
+          <div class="tool-group">
+            <button type="button" class="tool-btn active" id="rainBtn">💧 Water Beading</button>
+            <button type="button" class="tool-btn active" id="lightsBtn">💡 LED Lights</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" class="tool-btn warn" id="fullPolishBtn">✨ Polish 100%</button>
+            <button type="button" class="tool-btn" id="resetDustBtn">↺ Add Dust</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Full Interactive Detailing Configurator -->
+      <aside class="cfg-panel">
+        <div class="cfg-sec">
+          <div class="cfg-label"><span>01 / Vehicle Type</span><b id="vehLabel">GT Sports Coupe</b></div>
+          <div class="seg-3">
+            <button type="button" class="seg-btn active" data-veh="coupe">🏎️ Coupe</button>
+            <button type="button" class="seg-btn" data-veh="suv">🚙 SUV</button>
+            <button type="button" class="seg-btn" data-veh="sedan">🚘 Sedan</button>
+          </div>
+        </div>
+
+        <div class="cfg-sec">
+          <div class="cfg-label"><span>02 / Paint / Wrap Color</span><b id="paintLabel">Rosso Corsa</b></div>
+          <div class="swatch-row">
+            <button type="button" class="sw-dot active" data-paint="red" style="background:#dc2626;" title="Rosso Corsa"></button>
+            <button type="button" class="sw-dot" data-paint="blue" style="background:#0284c7;" title="Miami Blue"></button>
+            <button type="button" class="sw-dot" data-paint="nardo" style="background:#717a86;" title="Nardo Grey"></button>
+            <button type="button" class="sw-dot" data-paint="green" style="background:#047857;" title="British Racing Green"></button>
+            <button type="button" class="sw-dot" data-paint="orange" style="background:#ea580c;" title="Papaya Orange"></button>
+            <button type="button" class="sw-dot" data-paint="black" style="background:#18191e;" title="Jet Obsidian"></button>
+          </div>
+        </div>
+
+        <div class="cfg-sec">
+          <div class="cfg-label"><span>03 / Protection Package</span><b id="coatLabel">9H Mirror Ceramic</b></div>
+          <div class="seg-3">
+            <button type="button" class="seg-btn active" data-coat="ceramic">9H Ceramic</button>
+            <button type="button" class="seg-btn" data-coat="satin">Satin PPF</button>
+            <button type="button" class="seg-btn" data-coat="glossPpf">Gloss PPF</button>
+          </div>
+        </div>
+
+        <div class="cfg-sec">
+          <div class="cfg-label"><span>04 / Forged Alloys &amp; Caliper</span><b id="rimLabel">Machined Silver</b></div>
+          <div class="seg-3">
+            <button type="button" class="seg-btn active" data-rim="silver">Silver</button>
+            <button type="button" class="seg-btn" data-rim="black">Stealth</button>
+            <button type="button" class="seg-btn" data-rim="bronze">Gold Bronze</button>
+          </div>
+        </div>
+
+        <div class="price-box">
+          <div class="price-top">
+            <div>
+              <span class="price-num" id="priceNum">₹22,500</span>
+              <div class="price-sub" id="pkgSummary">GT Coupe • 9H Ceramic • 5-Yr Warranty</div>
+            </div>
+          </div>
+          <button type="button" class="book-btn" id="bookBtn">Book Studio Bay Slot &rarr;</button>
+          <div style="text-align:center;font-size:0.71rem;color:var(--muted);">
+            Auto Detailing Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Booked!</div>
+
+  <script>
+    const PAINTS = {
+      red: { name: "Rosso Corsa", hi: "#ff5c5c", mid: "#c81e1e", low: "#5e0909", cal: "#facc15" },
+      blue: { name: "Miami Blue", hi: "#38bdf8", mid: "#0284c7", low: "#073554", cal: "#ff4d00" },
+      nardo: { name: "Nardo Grey", hi: "#b0b8c4", mid: "#6c7582", low: "#2c313a", cal: "#ef4444" },
+      green: { name: "Racing Green", hi: "#34d399", mid: "#057a55", low: "#043324", cal: "#facc15" },
+      orange: { name: "Papaya Orange", hi: "#fb923c", mid: "#ea580c", low: "#5c1d05", cal: "#38bdf8" },
+      black: { name: "Jet Obsidian", hi: "#525866", mid: "#1c1f26", low: "#07080b", cal: "#ef4444" }
+    };
+    const VEH = {
+      coupe: { name: "GT Sports Coupe", mult: 1.0 },
+      suv: { name: "Luxury Performance SUV", mult: 1.32 },
+      sedan: { name: "Executive Sedan", mult: 1.12 }
+    };
+    const COATS = {
+      ceramic: { name: "9H Mirror Ceramic", base: 22500, war: "5 YRS", gloss: 1.0, sheen: 0.65 },
+      satin: { name: "Satin Stealth PPF", base: 68000, war: "7 YRS", gloss: 0.25, sheen: 0.22 },
+      glossPpf: { name: "Self-Heal Gloss PPF", base: 74000, war: "10 YRS", gloss: 1.25, sheen: 0.85 }
+    };
+    const RIMS = {
+      silver: { name: "Machined Silver", col: "#e2e8f0", inner: "#64748b" },
+      black: { name: "Stealth Matte", col: "#333842", inner: "#14161c" },
+      bronze: { name: "Forged Bronze", col: "#d4a65a", inner: "#6b4c1e" }
+    };
+
+    const stage = document.getElementById("stageBox");
+    const cCan = document.getElementById("carCanvas");
+    const dCan = document.getElementById("dustCanvas");
+    const ctx = cCan.getContext("2d");
+    const dCtx = dCan.getContext("2d");
+
+    let W = 820, H = 490, curVeh = "coupe", curPaint = "red", curCoat = "ceramic", curRim = "silver";
+    let rainOn = true, lightsOn = true, wipePct = 32, t = 0;
+    const drops = Array.from({ length: 48 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 4, vy: 0.002 + Math.random() * 0.0045 }));
+
+    function syncQuote() {
+      const total = Math.round((COATS[curCoat].base * VEH[curVeh].mult) / 500) * 500;
+      document.getElementById("vehLabel").textContent = VEH[curVeh].name;
+      document.getElementById("paintLabel").textContent = PAINTS[curPaint].name;
+      document.getElementById("coatLabel").textContent = COATS[curCoat].name;
+      document.getElementById("rimLabel").textContent = RIMS[curRim].name;
+      document.getElementById("warTxt").textContent = COATS[curCoat].war;
+      document.getElementById("priceNum").textContent = "₹" + total.toLocaleString("en-IN");
+      document.getElementById("pkgSummary").textContent = `${VEH[curVeh].name} • ${COATS[curCoat].name} • ${COATS[curCoat].war} Warranty`;
+    }
+
+    function initDust() {
+      dCtx.globalCompositeOperation = "source-over";
+      dCtx.clearRect(0, 0, W, H);
+      const dg = dCtx.createLinearGradient(0, 0, W, H);
+      dg.addColorStop(0, "rgba(68, 64, 58, 0.78)");
+      dg.addColorStop(1, "rgba(38, 36, 33, 0.84)");
+      dCtx.fillStyle = dg; dCtx.fillRect(0, 0, W, H);
+      // Realistic road dust speckles & spiderweb swirl scratches
+      dCtx.strokeStyle = "rgba(255,255,255,0.12)"; dCtx.lineWidth = 1.2;
+      for (let i = 0; i < 60; i++) {
+        dCtx.beginPath(); dCtx.arc(Math.random() * W, Math.random() * H, 10 + Math.random() * 26, 0, Math.PI * 1.4); dCtx.stroke();
+      }
+      // Pre-buff crisp clean reveal across center-front so user immediately sees real car & before/after!
+      dCtx.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 9; i++) {
+        dCtx.beginPath(); dCtx.arc(W * 0.36 + i * 36, H * 0.56 - i * 4, 62, 0, Math.PI * 2); dCtx.fill();
+      }
+      wipePct = 32; document.getElementById("pctTxt").textContent = "32%";
+    }
+
+    function resize() {
+      const r = stage.getBoundingClientRect();
+      W = Math.max(320, Math.round(r.width)); H = Math.max(320, Math.round(r.height));
+      cCan.width = W; cCan.height = H; dCan.width = W; dCan.height = H;
+      initDust();
+    }
+    window.addEventListener("resize", resize); resize();
+
+    function wipeAt(clientX, clientY) {
+      const r = dCan.getBoundingClientRect();
+      const x = clientX - r.left, y = clientY - r.top;
+      dCtx.globalCompositeOperation = "destination-out";
+      const rad = dCtx.createRadialGradient(x, y, 10, x, y, 68);
+      rad.addColorStop(0, "rgba(0,0,0,1)"); rad.addColorStop(0.68, "rgba(0,0,0,0.85)"); rad.addColorStop(1, "rgba(0,0,0,0)");
+      dCtx.fillStyle = rad; dCtx.beginPath(); dCtx.arc(x, y, 68, 0, Math.PI * 2); dCtx.fill();
+      wipePct = Math.min(100, wipePct + 0.7);
+      document.getElementById("pctTxt").textContent = Math.round(wipePct) + "%";
+    }
+    dCan.addEventListener("pointermove", e => wipeAt(e.clientX, e.clientY));
+    dCan.addEventListener("pointerdown", e => wipeAt(e.clientX, e.clientY));
+
+    document.querySelectorAll("[data-veh]").forEach(b => b.addEventListener("click", () => {
+      curVeh = b.dataset.veh;
+      document.querySelectorAll("[data-veh]").forEach(x => x.classList.toggle("active", x === b));
+      syncQuote();
+    }));
+    document.querySelectorAll("[data-paint]").forEach(b => b.addEventListener("click", () => {
+      curPaint = b.dataset.paint;
+      document.querySelectorAll("[data-paint]").forEach(x => x.classList.toggle("active", x === b));
+      syncQuote();
+    }));
+    document.querySelectorAll("[data-coat]").forEach(b => b.addEventListener("click", () => {
+      curCoat = b.dataset.coat;
+      document.querySelectorAll("[data-coat]").forEach(x => x.classList.toggle("active", x === b));
+      syncQuote();
+    }));
+    document.querySelectorAll("[data-rim]").forEach(b => b.addEventListener("click", () => {
+      curRim = b.dataset.rim;
+      document.querySelectorAll("[data-rim]").forEach(x => x.classList.toggle("active", x === b));
+      syncQuote();
+    }));
+    document.getElementById("rainBtn").addEventListener("click", e => { rainOn = !rainOn; e.target.classList.toggle("active", rainOn); });
+    document.getElementById("lightsBtn").addEventListener("click", e => { lightsOn = !lightsOn; e.target.classList.toggle("active", lightsOn); });
+    document.getElementById("fullPolishBtn").addEventListener("click", () => {
+      dCtx.clearRect(0, 0, W, H); wipePct = 100; document.getElementById("pctTxt").textContent = "100%";
+    });
+    document.getElementById("resetDustBtn").addEventListener("click", initDust);
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("bookBtn").addEventListener("click", () => {
+      dCtx.clearRect(0, 0, W, H); wipePct = 100; document.getElementById("pctTxt").textContent = "100%";
+      toast.textContent = `Studio Slot Ready: ${VEH[curVeh].name} (${COATS[curCoat].name}) • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2500);
+    });
+
+    function drawWheel(wx, wy, r, rim, calCol) {
+      // Tire
+      ctx.fillStyle = "#0a0b0e";
+      ctx.beginPath(); ctx.arc(wx, wy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#1f222a"; ctx.lineWidth = 5; ctx.stroke();
+
+      // Inner dark barrel + Drilled Brake Disc
+      ctx.fillStyle = "#14161c";
+      ctx.beginPath(); ctx.arc(wx, wy, r * 0.72, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.arc(wx, wy, r * 0.56, 0, Math.PI * 2); ctx.fill();
+
+      // Colored Performance Brembo Brake Caliper!
+      ctx.fillStyle = calCol;
+      ctx.beginPath(); ctx.arc(wx, wy, r * 0.54, -0.55, 0.55); ctx.lineTo(wx + r * 0.25, wy); ctx.closePath(); ctx.fill();
+
+      // 5-Spoke Forged Alloy Rim
+      ctx.strokeStyle = rim.col; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(wx, wy, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + 0.2;
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.cos(a) * r * 0.7, wy + Math.sin(a) * r * 0.7); ctx.stroke();
+      }
+      ctx.fillStyle = rim.col; ctx.beginPath(); ctx.arc(wx, wy, r * 0.16, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawDetailedCar(p, coat, rim) {
+      // Realistic Multi-Layer Automotive Proportions for Coupe, SUV, and Sedan
+      const bodyG = ctx.createLinearGradient(-290, -110, 290, 68);
+      if (curCoat === "satin") {
+        bodyG.addColorStop(0, p.low); bodyG.addColorStop(0.5, p.mid); bodyG.addColorStop(1, p.low);
+      } else {
+        bodyG.addColorStop(0, p.low); bodyG.addColorStop(0.28, p.mid); bodyG.addColorStop(0.5, p.hi); bodyG.addColorStop(0.75, p.mid); bodyG.addColorStop(1, p.low);
+      }
+
+      // Ground Contact Shadow & Subtle Underbody Reflection
+      const sh = ctx.createRadialGradient(0, 74, 30, 0, 74, 315);
+      sh.addColorStop(0, "rgba(0,0,0,0.85)"); sh.addColorStop(0.7, "rgba(0,0,0,0.35)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 74, 315, 24, 0, 0, Math.PI * 2); ctx.fill();
+
+      let bodyPath = new Path2D();
+      let glassPath = new Path2D();
+      let wxL = -168, wxR = 166, wy = 44, wr = 45, headX = 258, headY = -6, tailX = -268, tailY = -12;
+
+      if (curVeh === "coupe") {
+        // Sleek Porsche / GT Sports Coupe Fastback Profile
+        bodyPath.moveTo(-276, 36);
+        bodyPath.lineTo(-270, -6);                                      // Rear bumper
+        bodyPath.quadraticCurveTo(-244, -36, -158, -42);                // Muscular rear haunch
+        bodyPath.bezierCurveTo(-110, -104, -18, -116, 56, -104);        // Fastback roofline
+        bodyPath.quadraticCurveTo(118, -86, 152, -40);                  // Raked windshield base
+        bodyPath.bezierCurveTo(212, -36, 266, -24, 282, 16);            // Sculpted hood & nose
+        bodyPath.quadraticCurveTo(286, 40, 262, 46);                    // Front carbon splitter
+        bodyPath.lineTo(-258, 46);
+        bodyPath.closePath();
+
+        glassPath.moveTo(-136, -42);
+        glassPath.bezierCurveTo(-96, -94, -16, -104, 48, -94);
+        glassPath.quadraticCurveTo(98, -80, 134, -40);
+        glassPath.closePath();
+      } else if (curVeh === "suv") {
+        // Bold Muscular Luxury SUV (Urus / Range Rover Stance)
+        wr = 50; wy = 46; wxL = -170; wxR = 168; headX = 252; headY = -20; tailX = -268; tailY = -28;
+        bodyPath.moveTo(-272, 34);
+        bodyPath.lineTo(-276, -34);                                     // Upright SUV tailgate
+        bodyPath.lineTo(-242, -114);                                    // D-pillar
+        bodyPath.lineTo(54, -118);                                      // Long SUV roofline
+        bodyPath.lineTo(138, -48);                                      // Windshield
+        bodyPath.bezierCurveTo(208, -48, 264, -38, 274, -2);            // Tall bold SUV hood
+        bodyPath.lineTo(276, 40);
+        bodyPath.lineTo(-256, 40);
+        bodyPath.closePath();
+
+        glassPath.moveTo(-222, -48);
+        glassPath.lineTo(-198, -102);
+        glassPath.lineTo(44, -106);
+        glassPath.lineTo(118, -48);
+        glassPath.closePath();
+      } else {
+        // Executive Luxury Sports Sedan (M5 / AMG 3-Box Profile)
+        wr = 44; wy = 45; wxL = -172; wxR = 170; headX = 258; headY = -12; tailX = -272; tailY = -18;
+        bodyPath.moveTo(-278, 34);
+        bodyPath.lineTo(-274, -22);                                     // Crisp trunk deck
+        bodyPath.lineTo(-192, -34);
+        bodyPath.quadraticCurveTo(-152, -98, -88, -104);                // C-pillar
+        bodyPath.lineTo(56, -104);                                      // Sedan roof
+        bodyPath.lineTo(136, -38);                                      // Windshield
+        bodyPath.bezierCurveTo(206, -36, 266, -26, 280, 12);            // Long executive hood
+        bodyPath.lineTo(274, 44);
+        bodyPath.lineTo(-262, 44);
+        bodyPath.closePath();
+
+        glassPath.moveTo(-162, -38);
+        glassPath.quadraticCurveTo(-132, -90, -82, -94);
+        glassPath.lineTo(48, -94);
+        glassPath.lineTo(118, -38);
+        glassPath.closePath();
+      }
+
+      // Main Sculpted Body Paint
+      ctx.fillStyle = bodyG;
+      ctx.fill(bodyPath);
+
+      // Moving Overhead Showroom Specular Light Sweep (Stronger on Mirror Ceramic & Gloss PPF!)
+      ctx.save();
+      ctx.clip(bodyPath);
+      const sweepX = -340 + ((t * 155) % 760);
+      const swG = ctx.createLinearGradient(sweepX - 70, -120, sweepX + 70, 60);
+      swG.addColorStop(0, "rgba(255,255,255,0)");
+      swG.addColorStop(0.5, `rgba(255,255,255,${coat.sheen})`);
+      swG.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = swG; ctx.fillRect(-310, -130, 620, 200);
+
+      // Crisp Automotive Shoulder Character Crease & Lower Skirt Shadow
+      ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-240, -16); ctx.quadraticCurveTo(0, -24, 240, -10); ctx.stroke();
+      ctx.fillStyle = "rgba(0,0,0,0.42)";
+      ctx.fillRect(-280, 28, 560, 22);
+      ctx.restore();
+
+      // Body Outline Polish Highlight
+      ctx.strokeStyle = "rgba(255,255,255,0.26)"; ctx.lineWidth = 1.6;
+      ctx.stroke(bodyPath);
+
+      // Tinted Showroom Cabin Glass + B-Pillar + Side Wing Mirror
+      const glG = ctx.createLinearGradient(0, -110, 0, -35);
+      glG.addColorStop(0, "#1e293b"); glG.addColorStop(0.5, "#090d16"); glG.addColorStop(1, "#1e293b");
+      ctx.fillStyle = glG; ctx.fill(glassPath);
+      ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.lineWidth = 1.6; ctx.stroke(glassPath);
+      // B-Pillar divider
+      ctx.strokeStyle = "#0b0d12"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(-18, -102); ctx.lineTo(-10, -38); ctx.stroke();
+      // Wing Mirror & Door Handle
+      ctx.fillStyle = p.mid;
+      ctx.beginPath(); ctx.roundRect(84, -44, 22, 12, 5); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.beginPath(); ctx.roundRect(-48, -16, 22, 4, 2); ctx.fill();
+
+      // Side Carbon Air Vent Intake (Behind Front Wheel)
+      ctx.fillStyle = "rgba(0,0,0,0.65)";
+      ctx.beginPath(); ctx.roundRect(78, 0, 34, 18, 4); ctx.fill();
+
+      // Wheel Arch Cutouts (Dark Wells)
+      ctx.fillStyle = "#050608";
+      ctx.beginPath(); ctx.arc(wxL, wy, wr + 7, Math.PI, 0); ctx.fill();
+      ctx.beginPath(); ctx.arc(wxR, wy, wr + 7, Math.PI, 0); ctx.fill();
+
+      // Glowing Matrix LED Headlight & Sequential Taillight!
+      if (lightsOn) {
+        // Headlight Volumetric Cone Beam
+        const beam = ctx.createLinearGradient(headX, headY, headX + 180, headY + 30);
+        beam.addColorStop(0, "rgba(224,242,254,0.45)"); beam.addColorStop(1, "rgba(224,242,254,0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath(); ctx.moveTo(headX + 8, headY - 6); ctx.lineTo(headX + 190, headY - 38); ctx.lineTo(headX + 190, headY + 55); ctx.lineTo(headX + 8, headY + 12); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 22;
+        ctx.beginPath(); ctx.roundRect(headX - 24, headY - 4, 34, 9, 4); ctx.fill();
+        ctx.fillStyle = "#ff2424"; ctx.shadowColor = "#ff2424"; ctx.shadowBlur = 22;
+        ctx.beginPath(); ctx.roundRect(tailX, tailY - 2, 34, 8, 4); ctx.fill();
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.fillStyle = "rgba(203,213,225,0.4)";
+        ctx.beginPath(); ctx.roundRect(headX - 24, headY - 4, 34, 9, 4); ctx.fill();
+        ctx.fillStyle = "rgba(185,28,28,0.55)";
+        ctx.beginPath(); ctx.roundRect(tailX, tailY - 2, 34, 8, 4); ctx.fill();
+      }
+
+      // Draw Front & Rear Forged Alloy Wheels + Calipers
+      drawWheel(wxL, wy, wr, rim, p.cal);
+      drawWheel(wxR, wy, wr, rim, p.cal);
+    }
+
+    function render() {
+      t += 0.022;
+      const p = PAINTS[curPaint], coat = COATS[curCoat], rim = RIMS[curRim];
+      ctx.clearRect(0, 0, W, H);
+
+      // Luxury Detailing Bay Ceiling Hexagon / Light Strips + Reflective Epoxy Floor
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#141824"); bg.addColorStop(0.64, "#0a0c12"); bg.addColorStop(1, "#12151f");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      // Overhead Studio LED Light Bars
+      ctx.fillStyle = "rgba(255,255,255,0.24)";
+      ctx.fillRect(W * 0.14, 28, W * 0.72, 5);
+      ctx.fillStyle = "rgba(56,189,248,0.16)";
+      ctx.fillRect(W * 0.22, 44, W * 0.56, 3);
+
+      // Subtle Floor Horizon Line
+      ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, H * 0.74); ctx.lineTo(W, H * 0.74); ctx.stroke();
+
+      const sc = Math.min(1.12, W / 650, H / 360);
+      ctx.save(); ctx.translate(W / 2, H * 0.59); ctx.scale(sc, sc);
+      drawDetailedCar(p, coat, rim);
+      ctx.restore();
+
+      // Live Hydrophobic Water-Beading Droplets
+      if (rainOn) {
+        for (const d of drops) {
+          d.y += d.vy * (curCoat === "satin" ? 0.85 : 1.2);
+          if (d.y > 1) { d.y = 0; d.x = Math.random(); }
+          const dx = d.x * W, dy = d.y * H;
+          ctx.fillStyle = "rgba(186, 230, 253, 0.5)";
+          ctx.beginPath(); ctx.arc(dx, dy, d.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(dx - d.r * 0.3, dy - d.r * 0.3, d.r * 0.28, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      requestAnimationFrame(render);
+    }
+
+    syncQuote();
+    render();
+  </script>
+</body>
+</html>

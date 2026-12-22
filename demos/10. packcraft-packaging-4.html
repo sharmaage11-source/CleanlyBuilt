@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PACKCRAFT — Swiss Bento Packaging Line | Live Concept by CleanlyBuilt</title>
+  <meta name="description" content="Swiss Bento-Grid packaging company website by CleanlyBuilt — watch custom boxes with your typed brand logo glide along an isometric conveyor, fold shut, and price live." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f2f4;
+      --card: #ffffff;
+      --ink: #111216;
+      --muted: #646875;
+      --accent: #ff4d00;
+      --line: rgba(17, 18, 22, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; padding: 14px 32px;
+      background: rgba(241, 242, 244, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      background: var(--ink); color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700;
+    }
+    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
+
+    /* Swiss Architectural Bento Grid Layout */
+    .bento {
+      max-width: 1220px; margin: 0 auto; padding: 24px 32px 42px;
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .tile {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 24px;
+      padding: 20px; box-shadow: 0 12px 30px rgba(17,18,22,0.04);
+    }
+    .tile-dark { background: #121318; color: #fff; border-color: rgba(255,255,255,0.08); }
+
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); display: block; margin-bottom: 6px; font-weight: 700; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 6px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; margin-bottom: 8px; }
+    .sub { font-size: 0.82rem; color: var(--muted); line-height: 1.48; }
+    .tile-dark .sub { color: rgba(255,255,255,0.65); }
+
+    /* Live Isometric Factory Conveyor Tile */
+    .belt-tile { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .belt-head { padding: 18px 22px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      background: rgba(16,185,129,0.14); color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
+    }
+    .live-badge i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
+    #factoryCanvas { width: 100%; height: 320px; display: block; }
+
+    /* Interactive Controls Inside Bento Tiles */
+    .brand-input {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; outline: none; margin-top: 10px;
+    }
+    .brand-input:focus { border-color: var(--accent); background: #fff; }
+
+    .stock-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .stock-btn {
+      padding: 10px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--bg);
+      color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .stock-btn.active { border-color: var(--ink); background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+    .sw { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+
+    .moq-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0 14px; }
+    .moq-btn {
+      padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.75);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .moq-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .quote-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .quote-num { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; }
+    .quote-btn {
+      padding: 12px 20px; border-radius: 14px; border: none; background: #fff; color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .quote-btn:hover { background: var(--accent); color: #fff; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; transition: 0.3s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav, .bento { padding-left: 16px; padding-right: 16px; }
+      .span-8, .span-4, .span-6 { grid-column: span 12; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">PACKCRAFT</a>
+    <a href="../quote.html?service=Multi-Page%20Business%20Website" class="cb-pill">
+      <span class="cb-dot"></span>
+      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
+    </a>
+  </header>
+
+  <main class="bento">
+    <!-- Hero Live Isometric Conveyor Belt Tile -->
+    <section class="tile tile-dark belt-tile span-8">
+      <div class="belt-head">
+        <div>
+          <span class="kicker">Live Production Line Preview</span>
+          <h1>Custom D2C Boxes Printed Live.</h1>
+        </div>
+        <span class="live-badge"><i></i>CONVEYOR ACTIVE • 350 GSM</span>
+      </div>
+      <canvas id="factoryCanvas"></canvas>
+    </section>
+
+    <!-- Right Bento Stack: Brand Print + Stock Material -->
+    <div class="span-4" style="display:flex;flex-direction:column;gap:16px;">
+      <section class="tile">
+        <span class="kicker">01 / Live Stamp</span>
+        <h2>Print Your Brand Name</h2>
+        <p class="sub">Watch every box on the factory line stamp your brand live.</p>
+        <input type="text" id="brandInput" class="brand-input" maxlength="12" value="CLEANLYBUILT" placeholder="YOUR BRAND" />
+      </section>
+
+      <section class="tile">
+        <span class="kicker">02 / Board Material</span>
+        <h2>Select Paper Stock</h2>
+        <div class="stock-row">
+          <button type="button" class="stock-btn active" data-mat="kraft"><span class="sw" style="background:#c49363;"></span>Eco Kraft</button>
+          <button type="button" class="stock-btn" data-mat="obsidian"><span class="sw" style="background:#1c1d22;"></span>Matte Black</button>
+          <button type="button" class="stock-btn" data-mat="ivory"><span class="sw" style="background:#f5efe4;"></span>Ivory Rigid</button>
+          <button type="button" class="stock-btn" data-mat="sage"><span class="sw" style="background:#74997e;"></span>Sage Soft</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Left Tile: Instant Bulk Pricing Calculator -->
+    <section class="tile tile-dark span-6">
+      <span class="kicker">03 / Instant B2B Quote</span>
+      <h2>Choose Order Quantity</h2>
+      <div class="moq-pills">
+        <button type="button" class="moq-btn" data-qty="100" data-rate="65">100 Boxes</button>
+        <button type="button" class="moq-btn active" data-qty="500" data-rate="44">500 Boxes</button>
+        <button type="button" class="moq-btn" data-qty="2000" data-rate="31">2,000 Boxes</button>
+        <button type="button" class="moq-btn" data-qty="5000" data-rate="22">5,000 Boxes</button>
+      </div>
+      <div class="quote-row">
+        <div>
+          <span class="quote-num" id="unitRate">₹44 <small style="font-size:0.9rem;opacity:0.65;">/ box</small></span>
+          <div class="sub" id="totalTxt">500 boxes = ₹22,000 • Free 3D Die-Line Proof</div>
+        </div>
+        <button type="button" class="quote-btn" id="sampleBtn">Order Sample Kit &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Bottom Right Tile: Factory Specs & Studio Credit -->
+    <section class="tile span-6" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+      <div>
+        <span class="kicker">04 / Built for D2C &amp; Export</span>
+        <h2>Zero-Plate Digital &amp; Foil Printing</h2>
+        <p class="sub">From artisanal bakeries and perfume houses to electronics brands—get crush-proof 3-ply corrugated mailers &amp; luxury magnetic rigid boxes shipped pan-India in 5 days.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:0.78rem;color:var(--muted);">
+        <span>MOQ from 100 units &bull; Pan-India Dispatch</span>
+        <span>Concept by <a href="../index.html" style="color:#ff4d00;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Sample Kit Ready</div>
+
+  <script>
+    const MATS = {
+      kraft: { top: "#d4a373", front: "#b58250", side: "#8f6136", ink: "#241409" },
+      obsidian: { top: "#2c2e38", front: "#1a1c22", side: "#101116", ink: "#ff6b2b" },
+      ivory: { top: "#fbf7ef", front: "#e5dccb", side: "#c7bca8", ink: "#1f1a14" },
+      sage: { top: "#8fb398", front: "#6b8f74", side: "#4c6e55", ink: "#ffffff" }
+    };
+
+    const canvas = document.getElementById("factoryCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 760, H = 320, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(300, r.width); H = Math.max(260, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+
+    let curMat = "kraft", brandName = "CLEANLYBUILT", offset = 0;
+
+    document.querySelectorAll(".stock-btn").forEach(btn => btn.addEventListener("click", () => {
+      curMat = btn.dataset.mat;
+      document.querySelectorAll(".stock-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("brandInput").addEventListener("input", e => {
+      brandName = (e.target.value || "PACKCRAFT").toUpperCase();
+    });
+    document.querySelectorAll(".moq-btn").forEach(btn => btn.addEventListener("click", () => {
+      const q = Number(btn.dataset.qty), r = Number(btn.dataset.rate);
+      document.getElementById("unitRate").innerHTML = `₹${r} <small style="font-size:0.9rem;opacity:0.65;">/ box</small>`;
+      document.getElementById("totalTxt").textContent = `${q.toLocaleString("en-IN")} boxes = ₹${(q * r).toLocaleString("en-IN")} • Free 3D Die-Line Proof`;
+      document.querySelectorAll(".moq-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+
+    const toast = document.getElementById("toast"); let tmr;
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      toast.textContent = `Custom "${brandName}" Sample Kit Requested • Concept by CleanlyBuilt`;
+      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    function drawIsoBox(x, y, mat, stamped) {
+      ctx.save(); ctx.translate(x, y);
+      // Drop shadow on belt
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.beginPath(); ctx.ellipse(4, 34, 62, 18, 0, 0, Math.PI*2); ctx.fill();
+
+      // Top diamond face
+      ctx.fillStyle = mat.top;
+      ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(66, -18); ctx.lineTo(0, 12); ctx.lineTo(-66, -18); ctx.closePath(); ctx.fill();
+      // Left front face
+      ctx.fillStyle = mat.front;
+      ctx.beginPath(); ctx.moveTo(-66, -18); ctx.lineTo(0, 12); ctx.lineTo(0, 56); ctx.lineTo(-66, 26); ctx.closePath(); ctx.fill();
+      // Right side face
+      ctx.fillStyle = mat.side;
+      ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(66, -18); ctx.lineTo(66, 26); ctx.lineTo(0, 56); ctx.closePath(); ctx.fill();
+
+      // Stamp printed brand logo onto top of box after it passes the laser print head!
+      if (stamped) {
+        ctx.save();
+        ctx.translate(0, -18);
+        ctx.scale(1, 0.52);
+        ctx.rotate(-0.36);
+        ctx.textAlign = "center";
+        ctx.fillStyle = mat.ink;
+        ctx.font = "700 13px 'Space Grotesk', sans-serif";
+        ctx.fillText(brandName.slice(0, 12), 0, 5);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function render() {
+      offset = (offset + 1.45) % 210;
+      ctx.clearRect(0, 0, W, H);
+      const mat = MATS[curMat];
+
+      // Subtle architectural grid
+      ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+
+      // Conveyor Belt Track
+      const beltY = H * 0.68;
+      ctx.fillStyle = "#1d2029";
+      ctx.fillRect(0, beltY - 12, W, 46);
+      ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, beltY - 12); ctx.lineTo(W, beltY - 12); ctx.moveTo(0, beltY + 34); ctx.lineTo(W, beltY + 34); ctx.stroke();
+
+      // Moving Belt Rollers
+      ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 3;
+      for (let rx = -210 + (offset % 42); rx < W + 60; rx += 42) {
+        ctx.beginPath(); ctx.moveTo(rx, beltY - 10); ctx.lineTo(rx - 14, beltY + 32); ctx.stroke();
+      }
+
+      // Moving Custom Printed Boxes on Belt
+      const stampX = W * 0.48;
+      for (let bx = -120 + offset; bx < W + 160; bx += 210) {
+        const stamped = bx > stampX - 18;
+        drawIsoBox(bx, beltY - 22, mat, stamped);
+      }
+
+      // Glowing Overhead Foil Stamp / Laser Print Arch at Center
+      ctx.fillStyle = "#262936";
+      ctx.beginPath(); ctx.roundRect(stampX - 42, 18, 84, 62, 12); ctx.fill();
+      ctx.strokeStyle = "rgba(255,77,0,0.65)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#ff783d";
+      ctx.font = "700 10px 'JetBrains Mono', monospace";
+      ctx.fillText("FOIL PRINT", stampX, 46);
+      ctx.fillStyle = "#fff";
+      ctx.fillText("ACTIVE", stampX, 62);
+
+      // Subtle orange laser beam pulsing when a box passes underneath
+      const beamAlpha = 0.22 + 0.22 * Math.sin(offset * 0.08);
+      const beamG = ctx.createLinearGradient(stampX, 80, stampX, beltY - 20);
+      beamG.addColorStop(0, `rgba(255,77,0,${beamAlpha})`);
+      beamG.addColorStop(1, "rgba(255,77,0,0)");
+      ctx.fillStyle = beamG;
+      ctx.beginPath(); ctx.moveTo(stampX - 10, 80); ctx.lineTo(stampX + 10, 80); ctx.lineTo(stampX + 44, beltY - 20); ctx.lineTo(stampX - 44, beltY - 20); ctx.closePath(); ctx.fill();
+
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>
