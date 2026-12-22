@@ -270,9 +270,17 @@ if (showcaseSection && showcaseSticky && stageViewport && slidesTrack && slideEl
 // 2. Portfolio Rendering (Live Supabase DB + Static Fallback)
 // =========================================================
 const portfolioTabs = document.getElementById("portfolioTabs");
+const portfolioSubTabs = document.getElementById("portfolioSubTabs");
 const portfolioGrid = document.getElementById("portfolioGrid");
 let activeCategory = "all";
+let activeProjectType = "all"; // "all" | "website" | "demo"
 let liveProjects = Array.isArray(PORTFOLIO_PROJECTS) ? [...PORTFOLIO_PROJECTS] : [];
+
+function isInteractiveDemoProject(proj) {
+  const url = String(proj.live_url !== undefined ? proj.live_url : proj.liveUrl || "");
+  const badge = String(proj.badge || "");
+  return /\/demos\//i.test(url) || /\b(demo|interactive concept)\b/i.test(badge);
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -287,6 +295,27 @@ function renderPortfolioTabs() {
   portfolioTabs.innerHTML = PORTFOLIO_CATEGORIES.map((cat) => `
     <button type="button" class="tab-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}">
       ${escapeHtml(cat.label)}
+    </button>
+  `).join("");
+}
+
+function renderPortfolioSubTabs() {
+  if (!portfolioSubTabs) return;
+  const inCat =
+    activeCategory === "all"
+      ? liveProjects
+      : liveProjects.filter((p) => p.category === activeCategory);
+  const demoCount = inCat.filter(isInteractiveDemoProject).length;
+  const siteCount = inCat.length - demoCount;
+  const subOptions = [
+    { id: "all", label: "All", count: inCat.length },
+    { id: "website", label: "Complete Websites", count: siteCount },
+    { id: "demo", label: "Interactive Demos", count: demoCount }
+  ];
+  portfolioSubTabs.innerHTML = subOptions.map((opt) => `
+    <button type="button" class="subtab-btn ${opt.id === activeProjectType ? "active" : ""}" data-type="${opt.id}" role="tab" aria-selected="${opt.id === activeProjectType}">
+      <span>${opt.label}</span>
+      <span class="subtab-count">${opt.count}</span>
     </button>
   `).join("");
 }
@@ -313,6 +342,15 @@ function renderPortfolioCards() {
       ? [...liveProjects]
       : liveProjects.filter((p) => p.category === activeCategory);
 
+  if (portfolioSubTabs) {
+    renderPortfolioSubTabs();
+    if (activeProjectType === "website") {
+      filtered = filtered.filter((p) => !isInteractiveDemoProject(p));
+    } else if (activeProjectType === "demo") {
+      filtered = filtered.filter((p) => isInteractiveDemoProject(p));
+    }
+  }
+
   // Respect exact custom display_order set in Admin Portal (tie-break: live URL first)
   filtered.sort((a, b) => {
     const orderA = typeof a.display_order === "number" ? a.display_order : 99;
@@ -329,7 +367,13 @@ function renderPortfolioCards() {
   }
 
   if (!filtered.length) {
-    portfolioGrid.innerHTML = `<p style="color:var(--muted);">New projects in this category launching soon.</p>`;
+    const emptyMsg =
+      activeProjectType === "website"
+        ? "No complete websites in this category yet—switch to Interactive Demos or All to explore."
+        : activeProjectType === "demo"
+          ? "No interactive demos in this category yet—switch to Complete Websites or All to explore."
+          : "New projects in this category launching soon.";
+    portfolioGrid.innerHTML = `<p style="color:var(--muted);">${emptyMsg}</p>`;
     return;
   }
 
@@ -612,6 +656,15 @@ if (portfolioTabs) {
     if (!btn) return;
     activeCategory = btn.dataset.cat;
     renderPortfolioTabs();
+    renderPortfolioCards();
+  });
+}
+
+if (portfolioSubTabs) {
+  portfolioSubTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".subtab-btn");
+    if (!btn) return;
+    activeProjectType = btn.dataset.type;
     renderPortfolioCards();
   });
 }

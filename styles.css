@@ -2851,3 +2851,85 @@ a { color: inherit; text-decoration: none; }
     font-size: 0.72rem;
   }
 }
+
+/* =========================================================
+   Portfolio Sub-Tabs (Complete Websites vs Interactive Demos)
+   ========================================================= */
+.portfolio-subtabs-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: -14px 0 24px;
+}
+.portfolio-subtabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+.subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.subtab-btn:hover {
+  color: var(--ink);
+}
+.subtab-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.subtab-btn.active[data-type="demo"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+.subtab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  background: rgba(128, 128, 128, 0.16);
+  color: inherit;
+}
+.subtab-btn.active .subtab-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 680px) {
+  .portfolio-subtabs-wrap {
+    margin: -10px 0 18px;
+  }
+  .portfolio-subtabs {
+    width: 100%;
+    border-radius: 16px;
+    justify-content: space-between;
+  }
+  .subtab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.73rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
