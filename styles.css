@@ -1541,6 +1541,18 @@ a { color: inherit; text-decoration: none; }
   border-radius: 12px;
   font-size: 0.74rem;
   font-weight: 600;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+@media (hover: hover) {
+  .work-card .work-frame-overlay {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .work-card:hover .work-frame-overlay,
+  .work-card:focus-within .work-frame-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .work-frame-overlay span {
   opacity: 0.88;
@@ -2767,10 +2779,11 @@ a { color: inherit; text-decoration: none; }
   padding: 3px 8px;
 }
 .portfolio-carousel .work-body p {
+  flex: 0 0 auto;
   font-size: 0.81rem;
   line-height: 1.45;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2893,14 +2906,36 @@ a { color: inherit; text-decoration: none; }
   .carousel-nav-btn {
     width: 36px;
     height: 36px;
+    top: 102px;
   }
-  .carousel-nav-btn.prev { left: 2px; }
-  .carousel-nav-btn.next { right: 2px; }
+  .carousel-nav-btn.is-edge {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .carousel-nav-btn.prev { left: 4px; }
+  .carousel-nav-btn.next { right: 4px; }
   .carousel-edge-fade.right {
     width: 44px;
   }
   .carousel-hint-text {
     font-size: 0.72rem;
+  }
+  .work-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .work-card-head .work-cat-chip {
+    order: -1;
+    font-size: 0.65rem;
+    padding: 3px 9px;
+  }
+  .work-card-head h3 {
+    font-size: 1.06rem;
+    line-height: 1.24;
+  }
+  .work-frame-overlay {
+    display: none;
   }
 }
 
@@ -2969,20 +3004,29 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 680px) {
   .portfolio-subtabs-wrap {
-    margin: -10px 0 18px;
+    margin: -10px 0 14px;
   }
   .portfolio-subtabs {
     width: 100%;
-    border-radius: 16px;
+    flex-wrap: nowrap;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 3px;
     justify-content: space-between;
   }
   .subtab-btn {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
-    padding: 8px 8px;
-    font-size: 0.73rem;
-    gap: 5px;
+    padding: 7px 6px;
+    font-size: 0.68rem;
+    gap: 4px;
     white-space: nowrap;
+  }
+  .subtab-count {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    font-size: 0.64rem;
   }
 }
 
