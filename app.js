@@ -474,6 +474,7 @@ function renderPortfolioCards() {
                 : ""
             }
           </div>
+          ${isDemo ? `<span class="demo-card-desktop-hint">Best experienced full-screen on desktop</span>` : ""}
         </div>
       </article>
     `;
