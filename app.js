@@ -276,6 +276,7 @@ let activeCategory = "all";
 let activeProjectType = "all"; // "all" | "website" | "demo"
 let liveProjects = Array.isArray(PORTFOLIO_PROJECTS) ? [...PORTFOLIO_PROJECTS] : [];
 let activeFrameObserver = null;
+let activeThumbObserver = null;
 let activeSyncCarousel = null;
 
 function isInteractiveDemoProject(proj) {
@@ -454,7 +455,7 @@ function renderPortfolioCards() {
           ${
             canPreview && thumbPath
               ? `<div class="work-preview-frame-wrap is-thumb-card" style="background:#0e0e11;" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">
-                   <img class="work-preview-thumb" src="${escapeHtml(thumbPath)}" alt="${escapeHtml(proj.title)} live preview" loading="${imgLoading}"${imgPriority} decoding="async" />
+                   <img class="work-preview-thumb" style="--thumb-delay:-${((idx % 5) * 1.5).toFixed(1)}s" src="${escapeHtml(thumbPath)}" alt="${escapeHtml(proj.title)} live preview" loading="${imgLoading}"${imgPriority} decoding="async" />
                    <div class="work-frame-overlay">
                      <span>${isDemo ? "Click to try interactive demo" : "Click to preview live website"}</span>
                      <button type="button" class="preview-btn-mini" data-modal-title="${escapeHtml(proj.title)}" data-modal-url="${escapeHtml(url)}">⤢ Live Preview</button>
@@ -702,6 +703,35 @@ function renderPortfolioCards() {
       }, { passive: true });
     }
     requestAnimationFrame(syncCarouselUI);
+  }
+
+  // Auto-detect full-page tall screenshots -> smooth top-to-bottom auto-scroll!
+  // Only animate visible cards in viewport (0% GPU on offscreen cards!)
+  if (activeThumbObserver) {
+    activeThumbObserver.disconnect();
+    activeThumbObserver = null;
+  }
+  const classifyThumb = (img) => {
+    if (img.naturalWidth && img.naturalHeight / img.naturalWidth > 0.72) {
+      img.classList.add("is-tall-scroll");
+    }
+  };
+  portfolioGrid.querySelectorAll(".work-preview-thumb").forEach((img) => {
+    if (img.complete && img.naturalWidth) {
+      classifyThumb(img);
+    } else {
+      img.addEventListener("load", () => classifyThumb(img), { once: true });
+    }
+  });
+  if ("IntersectionObserver" in window) {
+    activeThumbObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-inview", entry.isIntersecting);
+      });
+    }, { rootMargin: "80px 120px", threshold: 0.01 });
+    portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card) => activeThumbObserver.observe(card));
+  } else {
+    portfolioGrid.querySelectorAll(".work-card.has-thumb").forEach((card) => card.classList.add("is-inview"));
   }
 
   // Pure-CSS hover lift replaces heavy JS pointermove 3D tilt for locked 60-120fps scrolling!
