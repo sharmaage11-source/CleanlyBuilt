@@ -426,10 +426,81 @@ function renderPortfolioCards() {
           obs.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "120px 0px" });
+    }, { rootMargin: "120px 360px" });
     portfolioGrid.querySelectorAll(".work-card.has-preview").forEach((card) => frameObserver.observe(card));
   } else {
     portfolioGrid.querySelectorAll(".work-card.has-preview").forEach(loadCardFrame);
+  }
+
+  // Homepage Horizontal Peek Carousel Controls (Left/Right Arrows + Dots + Edge Peek Fade)
+  if (portfolioGrid.classList.contains("portfolio-carousel")) {
+    const prevBtn = document.getElementById("workPrevBtn");
+    const nextBtn = document.getElementById("workNextBtn");
+    const dotsWrap = document.getElementById("workCarouselDots");
+    const edgeFadeRight = document.getElementById("workEdgeFadeRight");
+    const cards = Array.from(portfolioGrid.querySelectorAll(".work-card"));
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = cards
+        .map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? "active" : ""}" data-slide-to="${i}" aria-label="Show project ${i + 1}"></button>`)
+        .join("");
+    }
+
+    const getStep = () => {
+      const first = portfolioGrid.querySelector(".work-card");
+      return first ? first.offsetWidth + 16 : 360;
+    };
+
+    const syncCarouselUI = () => {
+      const liveCards = Array.from(portfolioGrid.querySelectorAll(".work-card"));
+      const maxScroll = Math.max(0, portfolioGrid.scrollWidth - portfolioGrid.clientWidth);
+      const sl = portfolioGrid.scrollLeft;
+      const atStart = sl <= 6;
+      const atEnd = maxScroll <= 6 || sl >= maxScroll - 8;
+
+      if (prevBtn) prevBtn.classList.toggle("is-edge", atStart);
+      if (nextBtn) nextBtn.classList.toggle("is-edge", atEnd);
+      if (edgeFadeRight) edgeFadeRight.classList.toggle("is-hidden", atEnd);
+
+      if (dotsWrap && liveCards.length) {
+        const idx = Math.min(liveCards.length - 1, Math.max(0, Math.round(sl / getStep())));
+        dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+      }
+
+      // Eagerly load any peeking card coming into horizontal range
+      liveCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.left < window.innerWidth + 320) loadCardFrame(card);
+      });
+    };
+
+    if (!portfolioGrid.dataset.carouselBound) {
+      portfolioGrid.dataset.carouselBound = "1";
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          portfolioGrid.scrollBy({ left: -getStep(), behavior: "smooth" });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          portfolioGrid.scrollBy({ left: getStep(), behavior: "smooth" });
+        });
+      }
+      if (dotsWrap) {
+        dotsWrap.addEventListener("click", (e) => {
+          const btn = e.target.closest(".carousel-dot");
+          if (!btn) return;
+          const idx = Number(btn.dataset.slideTo || 0);
+          portfolioGrid.scrollTo({ left: idx * getStep(), behavior: "smooth" });
+        });
+      }
+      portfolioGrid.addEventListener("scroll", syncCarouselUI, { passive: true });
+      window.addEventListener("resize", () => {
+        syncPreviewScales();
+        syncCarouselUI();
+      }, { passive: true });
+    }
+    requestAnimationFrame(syncCarouselUI);
   }
 
   // Option 3: Smooth 3D Card Tilt + Cursor Spotlight (Only active on hover, zero scroll overhead!)

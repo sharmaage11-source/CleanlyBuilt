@@ -2662,3 +2662,192 @@ a { color: inherit; text-decoration: none; }
   .slide-visual { min-height: 165px; }
   .prefooter-cta { margin-bottom: 28px; }
 }
+
+/* =========================================================
+   Homepage Compact Horizontal Peek Carousel (Left/Right Arrows)
+   ========================================================= */
+.portfolio-carousel-shell {
+  position: relative;
+}
+
+.portfolio-grid.portfolio-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 56px 14px 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.portfolio-grid.portfolio-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-carousel .work-card {
+  flex: 0 0 455px;
+  max-width: 455px;
+  scroll-snap-align: start;
+  padding: 9px;
+  gap: 9px;
+  border-radius: 18px;
+}
+
+.portfolio-carousel .work-preview-bar {
+  padding: 6px 10px;
+}
+.portfolio-carousel .work-browser-host {
+  font-size: 0.68rem;
+}
+.portfolio-carousel .work-preview-frame-wrap,
+.portfolio-carousel .work-wireframe-stage {
+  height: 168px;
+}
+
+.portfolio-carousel .work-card-head h3 {
+  font-size: 0.98rem;
+  line-height: 1.24;
+}
+.portfolio-carousel .work-cat-chip {
+  font-size: 0.66rem;
+  padding: 3px 8px;
+}
+.portfolio-carousel .work-body p {
+  font-size: 0.81rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.portfolio-carousel .work-tags {
+  gap: 5px;
+}
+.portfolio-carousel .work-tags span {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+}
+.portfolio-carousel .work-actions-row {
+  margin-top: 2px;
+}
+.portfolio-carousel .work-link {
+  font-size: 0.82rem;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+.carousel-nav-btn.prev { left: -16px; }
+.carousel-nav-btn.next { right: -10px; }
+.carousel-nav-btn:hover:not(.is-edge) {
+  transform: translateY(-50%) scale(1.08);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+.carousel-nav-btn.is-edge {
+  opacity: 0.34;
+  cursor: default;
+  box-shadow: none;
+}
+
+.carousel-edge-fade.right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 10px;
+  width: 68px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(90deg, transparent 0%, var(--bg) 96%);
+  transition: opacity 0.25s ease;
+}
+.carousel-edge-fade.right.is-hidden {
+  opacity: 0;
+}
+
+.carousel-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--border);
+  cursor: pointer;
+  transition: width 0.22s ease, background 0.22s ease;
+}
+.carousel-dot.active {
+  width: 24px;
+  background: var(--accent);
+}
+.carousel-hint-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .portfolio-carousel .work-card {
+    flex: 0 0 310px;
+    max-width: 310px;
+  }
+  .carousel-nav-btn.prev { left: -6px; }
+  .carousel-nav-btn.next { right: -4px; }
+}
+
+@media (max-width: 680px) {
+  .portfolio-grid.portfolio-carousel {
+    gap: 12px;
+    padding: 4px 38px 12px 2px;
+  }
+  .portfolio-carousel .work-card {
+    flex: 0 0 78vw;
+    max-width: 295px;
+  }
+  .portfolio-carousel .work-preview-frame-wrap,
+  .portfolio-carousel .work-wireframe-stage {
+    height: 150px;
+  }
+  .carousel-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .carousel-nav-btn.prev { left: 2px; }
+  .carousel-nav-btn.next { right: 2px; }
+  .carousel-edge-fade.right {
+    width: 44px;
+  }
+  .carousel-hint-text {
+    font-size: 0.72rem;
+  }
+}
