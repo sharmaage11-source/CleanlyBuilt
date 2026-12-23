@@ -349,7 +349,8 @@ const DEMO_THUMB_MAP = {
   "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg?v=2",
   "9. roast-lab-coffee.html": "demos/thumbs/9-roast-lab-coffee.jpg?v=2",
   "10. packcraft-packaging-4.html": "demos/thumbs/10-packcraft-packaging-4.jpg?v=2",
-  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg?v=2"
+  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg?v=2",
+  "12. royal-wedding-invite.html": "demos/thumbs/12-royal-wedding-invite.jpg?v=2"
 };
 
 const HOST_THUMB_MAP = {

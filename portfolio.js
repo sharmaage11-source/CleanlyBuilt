@@ -12,6 +12,17 @@ const PORTFOLIO_CATEGORIES = [
 
 const PORTFOLIO_PROJECTS = [
   {
+    title: "SHUBH VIVAH — Royal Wedding E-Card",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #e8c474, #0a363f)",
+    description:
+      "Interactive Indian wedding invitation featuring palace double-door reveal, live countdown jharokhas, gold-foil scratch-off Save the Date & WhatsApp RSVP.",
+    tags: ["Wedding Invite", "Scratch-Off Foil", "WhatsApp RSVP"],
+    liveUrl: "https://cleanlybuilt.in/demos/12.%20royal-wedding-invite.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
     title: "NOIR ATELIER — Bespoke Perfume Lab",
     category: "ecommerce",
     badge: "Interactive Demo • Live",
