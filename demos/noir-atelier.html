@@ -3,20 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOIR ATELIER — Interactive Bespoke Perfume Lab | Live Concept by CleanlyBuilt</title>
-  <meta name="description" content="Live interactive 3D fragrance studio concept crafted by CleanlyBuilt — pour botanical notes, spray volumetric perfume mist, and engrave your bottle live." />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>NOIR ATELIER — Bespoke Fragrance Lab | Interactive Concept by CleanlyBuilt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #08080a;
-      --panel: rgba(20, 20, 24, 0.76);
-      --border: rgba(255, 255, 255, 0.11);
+      --panel: rgba(20, 20, 24, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f6f4ef;
-      --muted: rgba(246, 244, 239, 0.62);
+      --muted: rgba(246, 244, 239, 0.58);
       --accent: #ff6b2b;
       --accent-glow: rgba(255, 107, 43, 0.28);
       --gold: #d9b166;
@@ -25,14 +22,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
+      overflow: hidden;
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      user-select: none;
     }
 
+    /* Dynamic Ambient Studio Lighting */
     .studio-glow {
       position: fixed;
       inset: 0;
@@ -57,16 +56,17 @@
 
     /* Top Minimal Luxury Navbar */
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      height: 68px;
-      padding: 0 34px;
+      left: 0;
+      right: 0;
+      height: 70px;
+      padding: 0 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      background: rgba(8, 8, 10, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(8, 8, 10, 0.55);
       backdrop-filter: blur(12px);
       z-index: 20;
     }
@@ -74,49 +74,50 @@
     .brand {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      text-decoration: none;
+      gap: 12px;
     }
     .brand-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       color: #fff;
     }
     .brand-sub {
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
       opacity: 0.88;
     }
 
+    .nav-center {
+      display: flex;
+      gap: 28px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-center span { cursor: pointer; transition: color 0.2s; }
+    .nav-center span.active, .nav-center span:hover { color: #fff; }
+
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
-    .cb-quote-pill {
+    .cb-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 77, 0, 0.45);
-      background: rgba(255, 77, 0, 0.14);
-      color: #fff;
-      text-decoration: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      transition: transform 0.2s, background 0.2s, border-color 0.2s;
-    }
-    .cb-quote-pill:hover {
-      transform: translateY(-1px);
-      background: rgba(255, 77, 0, 0.28);
-      border-color: #ff4d00;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.04em;
     }
     .cb-dot {
       width: 7px;
@@ -124,15 +125,14 @@
       border-radius: 50%;
       background: #ff4d00;
       box-shadow: 0 0 10px #ff4d00;
-      flex-shrink: 0;
     }
     .bag-btn {
-      padding: 7px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.06);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -142,7 +142,7 @@
     .bag-btn.bump {
       transform: scale(1.1);
       border-color: var(--accent);
-      background: rgba(255, 107, 43, 0.26);
+      background: rgba(255, 107, 43, 0.24);
     }
 
     /* Main 3-Column Interactive Studio Stage */
@@ -150,14 +150,15 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      min-height: calc(100vh - 68px);
-      padding: 20px 34px 28px;
+      height: 100vh;
+      padding: 86px 38px 26px;
       display: grid;
       grid-template-columns: 310px 1fr 310px;
       gap: 24px;
       align-items: center;
     }
 
+    /* Left Panel: Scent Notes Selector */
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -176,7 +177,7 @@
     }
     .panel h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.72rem;
       font-weight: 600;
       line-height: 1.1;
       margin-bottom: 6px;
@@ -253,9 +254,7 @@
     /* Center Interactive Bottle Canvas Container */
     .center-stage {
       position: relative;
-      min-height: 580px;
-      height: calc(100vh - 120px);
-      max-height: 700px;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -263,7 +262,7 @@
     }
     .bottle-headline {
       position: absolute;
-      top: 4px;
+      top: 6px;
       text-align: center;
       pointer-events: none;
       z-index: 6;
@@ -284,7 +283,7 @@
     }
     .bottle-headline h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 3.2vw, 3.1rem);
+      font-size: clamp(2.1rem, 3.3vw, 3.15rem);
       font-weight: 600;
       line-height: 1.02;
       letter-spacing: 0.02em;
@@ -298,13 +297,15 @@
     #bottleCanvas {
       width: 100%;
       height: 100%;
-      cursor: pointer;
+      max-height: 680px;
+      cursor: grab;
       display: block;
     }
+    #bottleCanvas:active { cursor: grabbing; }
 
     .mist-cta-wrap {
       position: absolute;
-      bottom: 8px;
+      bottom: 12px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -317,10 +318,10 @@
       padding: 12px 24px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(16, 16, 20, 0.85);
+      background: rgba(16, 16, 20, 0.82);
       color: #fff;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -336,8 +337,10 @@
     }
     .mist-btn:active { transform: scale(0.95); }
 
-    /* Right Panel: Live Engraving & Checkout */
-    .engrave-box { margin-bottom: 16px; }
+    /* Right Panel: Live Engraving & Scent Profile */
+    .engrave-box {
+      margin-bottom: 16px;
+    }
     .engrave-label {
       display: flex;
       justify-content: space-between;
@@ -372,7 +375,11 @@
       gap: 11px;
       margin-bottom: 18px;
     }
-    .meter-row { display: flex; flex-direction: column; gap: 5px; }
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
     .meter-head {
       display: flex;
       justify-content: space-between;
@@ -408,7 +415,10 @@
       font-weight: 700;
       color: #fff;
     }
-    .price-meta { font-size: 0.74rem; color: var(--muted); }
+    .price-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
 
     .buy-btn {
       width: 100%;
@@ -432,20 +442,21 @@
     .mini-note {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
+    /* Toast Notification */
     .toast {
       position: fixed;
-      top: 84px;
+      top: 86px;
       left: 50%;
       transform: translateX(-50%) translateY(-18px);
       opacity: 0;
       pointer-events: none;
       padding: 11px 20px;
       border-radius: 999px;
-      background: rgba(18, 18, 22, 0.94);
+      background: rgba(18, 18, 22, 0.92);
       border: 1px solid var(--accent);
       color: #fff;
       font-size: 0.8rem;
@@ -453,56 +464,125 @@
       box-shadow: 0 16px 40px rgba(0,0,0,0.55);
       transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 40;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-    /* Responsive Tablet & Mobile Layout */
-    @media (max-width: 1060px) {
-      .topbar { padding: 0 18px; }
-      .brand-sub { display: none; }
-      .stage {
-        grid-template-columns: 1fr;
-        padding: 16px 16px 36px;
-        gap: 16px;
-        height: auto;
-      }
-      .center-stage {
-        order: -1;
-        min-height: 490px;
-        height: 520px;
-      }
-      .notes-list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .note-tag { display: none; }
+    /* Director Bar for Filming POV Reels (Press H to Hide) */
+    .director-bar {
+      position: fixed;
+      left: 18px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(16, 16, 20, 0.88);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    @media (max-width: 560px) {
-      .cb-quote-pill span.hide-xs { display: none; }
-      .notes-list { grid-template-columns: 1fr; }
-      .center-stage { min-height: 450px; height: 470px; }
+    .director-bar.hidden-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+    .dir-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .dir-btn:hover { background: rgba(255,255,255,0.14); }
+    .dir-btn.primary {
+      background: #ff4d00;
+      border-color: #ff4d00;
+    }
+    .dir-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+
+    /* CleanlyBuilt Outro Overlay (Only shows at end of Auto-Showcase) */
+    .cb-outro {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .cb-outro.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cb-outro-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(255, 77, 0, 0.28);
+    }
+    .cb-outro h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .cb-outro p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1rem;
+    }
+    .cb-outro .cb-url {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,77,0,0.5);
+      background: rgba(255,77,0,0.14);
+      color: #ff783d;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 1080px) {
+      .stage { grid-template-columns: 265px 1fr 265px; padding: 80px 18px 20px; gap: 14px; }
+      .nav-center { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="studio-glow"></div>
+  <div class="studio-glow" id="studioGlow"></div>
   <div class="grain"></div>
 
   <header class="topbar">
-    <a href="../portfolio.html" class="brand" aria-label="Back to CleanlyBuilt Portfolio">
+    <div class="brand">
       <span class="brand-title">NOIR ATELIER</span>
       <span class="brand-sub">Bespoke Scent Lab</span>
-    </a>
+    </div>
+    <nav class="nav-center">
+      <span class="active">Alchemy Lab</span>
+      <span>Botanicals</span>
+      <span>Private Editions</span>
+      <span>Gifting</span>
+    </nav>
     <div class="nav-right">
-      <a href="../quote.html?service=E-Commerce%20%2F%20UPI%20Store" class="cb-quote-pill">
-        <span class="cb-dot"></span>
-        <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
-      </a>
+      <span class="cb-pill"><span class="cb-dot"></span>Concept by CleanlyBuilt.in</span>
       <button type="button" class="bag-btn" id="bagBtn">Bag (<span id="bagCount">0</span>)</button>
     </div>
   </header>
@@ -510,7 +590,7 @@
   <main class="stage">
     <!-- Left: Interactive Scent Alchemy Selector -->
     <section class="panel">
-      <span class="kicker">Step 01 &bull; Blend Notes</span>
+      <span class="kicker">Step 01 • Blend Notes</span>
       <h2>Choose Your Essence</h2>
       <p class="panel-sub">Click any botanical extract to pour live liquid gold into your flacon.</p>
       <div class="notes-list" id="notesList">
@@ -518,7 +598,7 @@
           <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffd085, #ff6b2b 58%, #6e1c00); --orb-glow: rgba(255,107,43,0.45);"></span>
           <span class="note-meta">
             <span class="note-name">Kashmiri Saffron</span>
-            <span class="note-desc">Warm spice &bull; Smoked amber</span>
+            <span class="note-desc">Warm spice • Smoked amber • Suede</span>
           </span>
           <span class="note-tag">Hot</span>
         </button>
@@ -527,7 +607,7 @@
           <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffe6a8, #c98e32 58%, #472800); --orb-glow: rgba(201,142,50,0.45);"></span>
           <span class="note-meta">
             <span class="note-name">Royal Aged Oud</span>
-            <span class="note-desc">Agarwood &bull; Roasted vanilla</span>
+            <span class="note-desc">Agarwood • Roasted vanilla • Cedar</span>
           </span>
           <span class="note-tag">Bold</span>
         </button>
@@ -536,7 +616,7 @@
           <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #ffb5cb, #e24374 58%, #590a25); --orb-glow: rgba(226,67,116,0.45);"></span>
           <span class="note-meta">
             <span class="note-name">Midnight Rose</span>
-            <span class="note-desc">Damascus petals &bull; Soft musk</span>
+            <span class="note-desc">Damascus petals • Blackcurrant • Musk</span>
           </span>
           <span class="note-tag">Luxe</span>
         </button>
@@ -545,7 +625,7 @@
           <span class="note-orb" style="background: radial-gradient(circle at 30% 30%, #b8ffea, #2ec997 58%, #074534); --orb-glow: rgba(46,201,151,0.45);"></span>
           <span class="note-meta">
             <span class="note-name">Arctic Vetiver</span>
-            <span class="note-desc">Bergamot zest &bull; Sea salt</span>
+            <span class="note-desc">Bergamot zest • Sea salt • Moss</span>
           </span>
           <span class="note-tag">Fresh</span>
         </button>
@@ -555,7 +635,7 @@
     <!-- Center: Real-Time 3D Glass Bottle + Liquid Wave Physics + Volumetric Mist -->
     <section class="center-stage">
       <div class="bottle-headline">
-        <span class="edition-chip" id="editionChip">EDITION N&deg; 01 &bull; EXTRAIT DE PARFUM</span>
+        <span class="edition-chip" id="editionChip">EDITION N° 01 • EXTRAIT DE PARFUM</span>
         <h1>Crafted to <em id="scentMood">Captivate.</em></h1>
       </div>
 
@@ -571,9 +651,9 @@
 
     <!-- Right: Live Glass Engraving & Checkout -->
     <section class="panel">
-      <span class="kicker">Step 02 &bull; Personalize</span>
+      <span class="kicker">Step 02 • Personalize</span>
       <h2>Engrave Your Bottle</h2>
-      <p class="panel-sub">Watch your custom monogram etch live onto the embossed label.</p>
+      <p class="panel-sub">Watch your custom monogram etch live onto the glass label.</p>
 
       <div class="engrave-box">
         <div class="engrave-label">
@@ -590,7 +670,7 @@
         </div>
         <div class="meter-row">
           <div class="meter-head"><span>Sillage Trail</span><b id="valSillage">Intense</b></div>
-          <div class="meter-track"><div class="meter-fill" id="barSillage" style="width:88%"></div></div>
+          <div class="meter-track"><div class="meter-fill" id="barSillage" style="width:86%"></div></div>
         </div>
         <div class="meter-row">
           <div class="meter-head"><span>Oil Concentration</span><b id="valOil">32% Extrait</b></div>
@@ -606,12 +686,33 @@
         <span class="note-tag" style="background:rgba(255,77,0,0.16); color:#ff8a54;">In Stock</span>
       </div>
 
-      <button type="button" class="buy-btn" id="buyBtn">Add Bespoke Flacon &rarr;</button>
-      <div class="mini-note">Interactive Concept by <a href="../index.html" style="color:#ff783d; text-decoration:none; font-weight:600;">CleanlyBuilt.in</a></div>
+      <button type="button" class="buy-btn" id="buyBtn">Add Bespoke Flacon →</button>
+      <div class="mini-note">Direct UPI &bull; Express Pan-India &amp; Global Shipping</div>
     </section>
   </main>
 
   <div class="toast" id="toast">Added to Bag</div>
+
+  <!-- Discreet Reel Director Controls (Press H to Hide while filming!) -->
+  <div class="director-bar" id="directorBar">
+    <button type="button" class="dir-btn primary" id="autoDemoBtn">▶ Auto-Demo (12s)</button>
+    <button type="button" class="dir-btn" id="downloadVideoBtn">⬇ Download Video</button>
+    <button type="button" class="dir-btn" id="hideBarBtn">Hide Bar (H)</button>
+    <span class="dir-hint">F11 Fullscreen • Film laptop POV or click Download</span>
+  </div>
+
+  <!-- CleanlyBuilt Outro End-Frame -->
+  <div class="cb-outro" id="cbOutro">
+    <svg class="cb-outro-badge" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#141418" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+      <path fill="#FFFFFF" d="M29 20 H24 A12 12 0 1 0 24 44 H29 V38 H24 A6 6 0 1 1 24 26 H29 Z"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M33 20 H43.5 C47.6 20 50 22.3 50 25.8 C50 28.2 48.7 29.9 46.8 30.8 C49.4 31.7 51 33.8 51 36.8 C51 41.2 47.9 44 43.2 44 H33 Z M38.5 24.6 V29.3 H42.8 C44.2 29.3 45.1 28.4 45.1 27 C45.1 25.5 44.2 24.6 42.8 24.6 Z M38.5 33.7 V39.3 H43.2 C44.9 39.3 45.9 38.2 45.9 36.5 C45.9 34.8 44.9 33.7 43.2 33.7 Z"/>
+      <circle cx="49.5" cy="15.5" r="4.8" fill="#FF4D00"/>
+    </svg>
+    <h3>Want a website like this?</h3>
+    <p>Making Digital Look Effortless.</p>
+    <span class="cb-url">CLEANLYBUILT.IN</span>
+  </div>
 
   <script>
     const SCENTS = {
@@ -680,11 +781,11 @@
     const canvas = document.getElementById("bottleCanvas");
     const ctx = canvas.getContext("2d");
 
-    let W = 600, H = 600, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 600, H = 640, dpr = Math.min(window.devicePixelRatio || 1, 2);
     function resize() {
       const rect = canvas.getBoundingClientRect();
-      W = Math.max(300, rect.width);
-      H = Math.max(380, rect.height);
+      W = Math.max(360, rect.width);
+      H = Math.max(420, rect.height);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -692,18 +793,20 @@
     window.addEventListener("resize", resize);
     resize();
 
+    // Smooth Physics State
     let currentKey = "saffron";
     let engravingText = "NOIR 01";
     let bagCount = 0;
 
     let tiltTargetX = 0, tiltTargetY = 0;
     let tiltX = 0, tiltY = 0;
-    let waveAngle = 0, waveVel = 0.08;
-    let fillLevel = 0.72, fillTarget = 0.74;
+    let waveAngle = 0, waveVel = 0;
+    let fillLevel = 0.72, fillTarget = 0.72;
     let pourEnergy = 0;
     let nozzlePress = 0;
     let shimmerPhase = 0;
 
+    // Interpolated RGB colors
     let cTop = [...SCENTS.saffron.liquidTop];
     let cMid = [...SCENTS.saffron.liquidMid];
     let cDeep = [...SCENTS.saffron.liquidDeep];
@@ -711,7 +814,7 @@
 
     const mistParticles = [];
     const pourDroplets = [];
-    const bubbles = Array.from({ length: 20 }, () => ({
+    const bubbles = Array.from({ length: 22 }, () => ({
       x: (Math.random() - 0.5) * 165,
       y: Math.random() * 170,
       r: 1.4 + Math.random() * 3.1,
@@ -719,7 +822,7 @@
       alpha: 0.16 + Math.random() * 0.34
     }));
 
-    const ambientDust = Array.from({ length: 28 }, () => ({
+    const ambientDust = Array.from({ length: 34 }, () => ({
       x: Math.random(),
       y: Math.random(),
       r: 0.8 + Math.random() * 1.8,
@@ -737,6 +840,7 @@
     function rgb(arr, a = 1) {
       return `rgba(${Math.round(arr[0])},${Math.round(arr[1])},${Math.round(arr[2])},${a})`;
     }
+
     function roundRectPath(c, x, y, w, h, r) {
       c.beginPath();
       c.moveTo(x + r, y);
@@ -770,18 +874,19 @@
         el.classList.toggle("active", el.dataset.scent === scentKey);
       });
 
+      // Dramatic slosh + liquid refill splash
       fillLevel = 0.56;
       fillTarget = 0.78;
       pourEnergy = 1.0;
       waveVel += (Math.random() > 0.5 ? 1 : -1) * 0.14;
-      shimmerPhase = 0.85;
 
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 28; i++) {
         pourDroplets.push({
           x: (Math.random() - 0.5) * 18,
           y: -145 - Math.random() * 90,
           vy: 4.5 + Math.random() * 4,
-          r: 2.2 + Math.random() * 3.5
+          r: 2.2 + Math.random() * 3.5,
+          life: 1
         });
       }
     }
@@ -790,10 +895,10 @@
       nozzlePress = 1;
       waveVel += 0.085;
       const s = SCENTS[currentKey];
-      for (let i = 0; i < 140; i++) {
+      for (let i = 0; i < 155; i++) {
         const spread = (Math.random() - 0.5) * 0.95;
         const speed = 3.2 + Math.random() * 8.4;
-        const dir = -0.35 + spread;
+        const dir = -0.35 + spread; // sprays right-upward fan like a real perfume atomizer
         mistParticles.push({
           x: 16,
           y: -186,
@@ -801,12 +906,13 @@
           vy: Math.sin(dir) * speed - 0.8,
           r: 2 + Math.random() * 14,
           life: 1,
-          decay: 0.012 + Math.random() * 0.014,
+          decay: 0.011 + Math.random() * 0.014,
           sparkle: Math.random() > 0.78,
           col: [...s.mist]
         });
       }
-      for (let i = 0; i < 30; i++) {
+      // Subtle counter-mist halo to left
+      for (let i = 0; i < 35; i++) {
         mistParticles.push({
           x: 10,
           y: -186,
@@ -814,13 +920,14 @@
           vy: -1.2 - Math.random() * 2.8,
           r: 4 + Math.random() * 12,
           life: 0.7,
-          decay: 0.016 + Math.random() * 0.012,
+          decay: 0.015 + Math.random() * 0.012,
           sparkle: false,
           col: [...s.mist]
         });
       }
     }
 
+    // Cursor 3D Tilt & Liquid Slosh
     let lastMouseX = 0;
     window.addEventListener("mousemove", (e) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -832,25 +939,32 @@
       waveVel += Math.max(-0.04, Math.min(0.04, -dx * 0.00055));
     });
 
+    // Clicking bottle triggers Mist!
     canvas.addEventListener("click", triggerMist);
+
+    // Note buttons
     document.querySelectorAll(".note-card").forEach((btn) => {
       btn.addEventListener("click", () => triggerPour(btn.dataset.scent));
     });
+
+    // Mist button
     document.getElementById("mistBtn").addEventListener("click", triggerMist);
 
+    // Live Engraving input
     const engraveInput = document.getElementById("engraveInput");
     engraveInput.addEventListener("input", () => {
       engravingText = (engraveInput.value || "NOIR 01").toUpperCase();
       shimmerPhase = 1.0;
     });
 
+    // Buy button
     const toast = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     document.getElementById("buyBtn").addEventListener("click", () => {
@@ -860,25 +974,129 @@
       bagBtn.classList.add("bump");
       setTimeout(() => bagBtn.classList.remove("bump"), 360);
       triggerMist();
-      showToast(`Added ${SCENTS[currentKey].name} ("${engravingText}") • Interactive Concept by CleanlyBuilt`);
+      showToast(`Added ${SCENTS[currentKey].name} ("${engravingText}") • Ready for UPI Checkout`);
     });
 
-    // Gentle welcoming mist burst on load so preview looks alive immediately!
-    setTimeout(() => { triggerMist(); }, 750);
+    // Director Mode Controls (Hide bar with H, Auto-Demo 12s Reel)
+    const directorBar = document.getElementById("directorBar");
+    const cbOutro = document.getElementById("cbOutro");
+    document.getElementById("hideBarBtn").addEventListener("click", () => {
+      directorBar.classList.toggle("hidden-bar");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() === "h" && document.activeElement !== engraveInput) {
+        directorBar.classList.toggle("hidden-bar");
+      }
+      if (e.key === "Escape") {
+        cbOutro.classList.remove("show");
+        directorBar.classList.remove("hidden-bar");
+      }
+    });
 
+    let demoTimers = [];
+    function runAutoDemo(onComplete) {
+      demoTimers.forEach(clearTimeout);
+      demoTimers = [];
+      cbOutro.classList.remove("show");
+      directorBar.classList.add("hidden-bar");
+
+      // Choreographed 14-second viral Reel showcase
+      tiltTargetX = -0.18;
+      triggerPour("saffron");
+
+      demoTimers.push(setTimeout(() => { tiltTargetX = 0.2; triggerMist(); }, 1400));
+      demoTimers.push(setTimeout(() => { tiltTargetX = -0.16; triggerPour("rose"); }, 3100));
+      demoTimers.push(setTimeout(() => {
+        engraveInput.value = "CLEANLYBUILT";
+        engravingText = "CLEANLYBUILT";
+        shimmerPhase = 1.0;
+        tiltTargetX = 0.14;
+      }, 4900));
+      demoTimers.push(setTimeout(() => { triggerMist(); }, 5700));
+      demoTimers.push(setTimeout(() => { tiltTargetX = -0.15; triggerPour("vetiver"); }, 7200));
+      demoTimers.push(setTimeout(() => { tiltTargetX = 0.12; triggerPour("oud"); }, 9000));
+      demoTimers.push(setTimeout(() => { triggerMist(); }, 10100));
+      demoTimers.push(setTimeout(() => { cbOutro.classList.add("show"); }, 11400));
+      demoTimers.push(setTimeout(() => {
+        if (typeof onComplete === "function") onComplete();
+        cbOutro.classList.remove("show");
+        directorBar.classList.remove("hidden-bar");
+        tiltTargetX = 0;
+      }, 14200));
+    }
+    document.getElementById("autoDemoBtn").addEventListener("click", () => runAutoDemo());
+    cbOutro.addEventListener("click", () => {
+      cbOutro.classList.remove("show");
+      directorBar.classList.remove("hidden-bar");
+    });
+
+    // 1-Click HD Tab Recorder -> Downloads CleanlyBuilt-Reel-2-Perfume-Lab.webm (or .mp4 if browser supports)
+    document.getElementById("downloadVideoBtn").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        showToast("Please open this file in Chrome or Edge to record & download.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 60 },
+          audio: false,
+          preferCurrentTab: true
+        });
+        const preferredTypes = [
+          "video/mp4;codecs=avc1.42E01E",
+          "video/mp4",
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm"
+        ];
+        const mimeType = preferredTypes.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+        const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 10000000 } : undefined);
+        const chunks = [];
+        recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => {
+          stream.getTracks().forEach((tr) => tr.stop());
+          const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+          const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `CleanlyBuilt-Reel-2-Perfume-Lab.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast(`Saved CleanlyBuilt-Reel-2-Perfume-Lab.${ext} to Downloads!`);
+        };
+        recorder.start(100);
+        // Tiny delay so Chrome's share banner settles before demo starts
+        setTimeout(() => {
+          runAutoDemo(() => {
+            if (recorder.state !== "inactive") recorder.stop();
+          });
+        }, 350);
+      } catch (err) {
+        showToast("Recording cancelled — click Download Video again whenever ready.");
+      }
+    });
+
+    // =========================================================
+    // 60FPS Real-Time Glass Flacon + Liquid Physics Renderer
+    // =========================================================
     let time = 0;
     function render() {
       time += 0.016;
       const s = SCENTS[currentKey];
 
+      // Smoothly morph colors & physics
       lerpRGB(cTop, s.liquidTop, 0.055);
       lerpRGB(cMid, s.liquidMid, 0.055);
       lerpRGB(cDeep, s.liquidDeep, 0.055);
       lerpRGB(cMist, s.mist, 0.08);
 
-      tiltX = lerp(tiltX, tiltTargetX + Math.sin(time * 0.9) * 0.03, 0.07);
+      tiltX = lerp(tiltX, tiltTargetX + Math.sin(time * 0.9) * 0.025, 0.07);
       tiltY = lerp(tiltY, tiltTargetY + Math.cos(time * 0.7) * 0.018, 0.07);
 
+      // Spring-damped liquid slosh
       const spring = (-waveAngle - tiltX * 0.85) * 0.085;
       waveVel = (waveVel + spring) * 0.915;
       waveAngle += waveVel;
@@ -890,6 +1108,7 @@
 
       ctx.clearRect(0, 0, W, H);
 
+      // Background Floating Golden Dust
       for (const d of ambientDust) {
         d.x = (d.x + d.vx + 1) % 1;
         d.y = (d.y + d.vy + 1) % 1;
@@ -899,26 +1118,35 @@
         ctx.fill();
       }
 
-      // Scale cleanly on smaller phones
-      const fitScale = Math.min(1, H / 540, W / 360);
       const cx = W * 0.5;
-      const cy = H * 0.57 + Math.sin(time * 1.4) * 4;
+      const cy = H * 0.56 + Math.sin(time * 1.4) * 5;
 
-      const shadowGrad = ctx.createRadialGradient(cx, cy + 178 * fitScale, 12, cx, cy + 178 * fitScale, 160 * fitScale);
+      // Pedestal Studio Reflection Shadow
+      const shadowGrad = ctx.createRadialGradient(cx, cy + 178, 12, cx, cy + 178, 160);
       shadowGrad.addColorStop(0, rgb(cMid, 0.36));
       shadowGrad.addColorStop(0.48, "rgba(0,0,0,0.55)");
       shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = shadowGrad;
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 178 * fitScale, 165 * fitScale, 26 * fitScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 178, 165, 28, 0, 0, Math.PI * 2);
       ctx.fill();
+
+      // Subtle Pedestal Light Ring
+      ctx.strokeStyle = rgb(cTop, 0.22);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 174, 134, 18, 0, 0, Math.PI * 2);
+      ctx.stroke();
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.scale(fitScale, fitScale);
       ctx.rotate(tiltX * 0.42);
-      ctx.scale(1 - Math.abs(tiltX) * 0.06, 1);
+      const scaleX = 1 - Math.abs(tiltX) * 0.06;
+      ctx.scale(scaleX, 1);
 
+      // =====================================================
+      // 1. VOLUMETRIC MIST CLOUD (Behind & Around Nozzle)
+      // =====================================================
       for (let i = mistParticles.length - 1; i >= 0; i--) {
         const p = mistParticles[i];
         p.x += p.vx;
@@ -927,7 +1155,10 @@
         p.vy = p.vy * 0.965 - 0.025;
         p.r += 0.32;
         p.life -= p.decay;
-        if (p.life <= 0) { mistParticles.splice(i, 1); continue; }
+        if (p.life <= 0) {
+          mistParticles.splice(i, 1);
+          continue;
+        }
         if (p.sparkle) {
           ctx.fillStyle = `rgba(255,255,255,${p.life * 0.85})`;
           ctx.beginPath();
@@ -945,8 +1176,15 @@
         }
       }
 
-      const bw = 204, bh = 248, bx = -bw / 2, by = -96;
+      // =====================================================
+      // 2. LUXURY BOTTLE GEOMETRY (Heavy Cut-Glass Flacon)
+      // =====================================================
+      const bw = 204;
+      const bh = 248;
+      const bx = -bw / 2;
+      const by = -96;
 
+      // Soft Backlit Halo behind Glass Bottle
       const halo = ctx.createRadialGradient(0, 26, 20, 0, 26, 175);
       halo.addColorStop(0, rgb(cMid, 0.34));
       halo.addColorStop(0.6, rgb(cMid, 0.09));
@@ -954,6 +1192,7 @@
       ctx.fillStyle = halo;
       ctx.fillRect(-200, -160, 400, 380);
 
+      // Metallic Gold Collar & Atomizer Neck
       const neckGrad = ctx.createLinearGradient(-28, 0, 28, 0);
       neckGrad.addColorStop(0, "#3b2e1b");
       neckGrad.addColorStop(0.28, "#f3d598");
@@ -961,20 +1200,24 @@
       neckGrad.addColorStop(0.82, "#fce6b4");
       neckGrad.addColorStop(1, "#2f2314");
 
+      // Collar base
       ctx.fillStyle = neckGrad;
       roundRectPath(ctx, -34, by - 26, 68, 28, 6);
       ctx.fill();
 
+      // Atomizer Nozzle (Depresses when pressed!)
       const pressOffset = nozzlePress * 7;
       ctx.fillStyle = neckGrad;
       roundRectPath(ctx, -18, by - 58 + pressOffset, 36, 34, 5);
       ctx.fill();
 
+      // Tiny Spray Aperture Dot on right of atomizer
       ctx.fillStyle = "#181410";
       ctx.beginPath();
       ctx.arc(11, by - 46 + pressOffset, 3.2, 0, Math.PI * 2);
       ctx.fill();
 
+      // Heavy Obsidian Magnetic Cap (Floats slightly above when misting!)
       const capLift = nozzlePress * 18 + pourEnergy * 10;
       ctx.save();
       ctx.translate(0, -capLift);
@@ -990,10 +1233,13 @@
       ctx.strokeStyle = "rgba(255,255,255,0.16)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
+
+      // Gold ring accent on cap
       ctx.fillStyle = neckGrad;
       ctx.fillRect(-39, by - 54, 78, 3.2);
       ctx.restore();
 
+      // Outer Heavy Glass Body Base Fill
       const glassGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
       glassGrad.addColorStop(0, "rgba(255,255,255,0.16)");
       glassGrad.addColorStop(0.45, "rgba(255,255,255,0.04)");
@@ -1002,16 +1248,26 @@
       roundRectPath(ctx, bx, by, bw, bh, 26);
       ctx.fill();
 
-      const wall = 14, bottomThick = 28;
-      const ix = bx + wall, iy = by + 12, iw = bw - wall * 2, ih = bh - 12 - bottomThick;
+      // Inner Cavity (Thick Glass Walls!)
+      const wall = 14;
+      const bottomThick = 28;
+      const ix = bx + wall;
+      const iy = by + 12;
+      const iw = bw - wall * 2;
+      const ih = bh - 12 - bottomThick;
 
+      // =====================================================
+      // 3. REAL-TIME SLOSHING LIQUID + POUR STREAM + BUBBLES
+      // =====================================================
       ctx.save();
       roundRectPath(ctx, ix, iy, iw, ih, 16);
       ctx.clip();
 
+      // Interior dark depth
       ctx.fillStyle = "rgba(8, 8, 12, 0.55)";
       ctx.fillRect(ix, iy, iw, ih);
 
+      // Dip Tube inside perfume bottle
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 3.2;
       ctx.beginPath();
@@ -1019,6 +1275,7 @@
       ctx.quadraticCurveTo(3, iy + ih * 0.55, 10, iy + ih + 6);
       ctx.stroke();
 
+      // Pouring Liquid Stream when switching notes!
       if (pourEnergy > 0.04) {
         const streamGrad = ctx.createLinearGradient(0, iy - 12, 0, iy + ih * 0.5);
         streamGrad.addColorStop(0, rgb(cTop, pourEnergy * 0.95));
@@ -1028,20 +1285,26 @@
         ctx.fillRect(-sw / 2, iy - 10, sw, ih * (1 - fillLevel) + 28);
       }
 
+      // Pour droplets
       for (let i = pourDroplets.length - 1; i >= 0; i--) {
         const d = pourDroplets[i];
         d.y += d.vy;
         d.vy += 0.32;
-        if (d.y > iy + ih * (1 - fillLevel) + 12) { pourDroplets.splice(i, 1); continue; }
+        if (d.y > iy + ih * (1 - fillLevel) + 12) {
+          pourDroplets.splice(i, 1);
+          continue;
+        }
         ctx.fillStyle = rgb(cTop, 0.88);
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // Animated Sloshing Liquid Body
       const surfY = iy + ih * (1 - fillLevel);
       const slope = Math.tan(waveAngle) * (iw * 0.52);
 
+      // Back Wave Layer (Depth)
       ctx.beginPath();
       ctx.moveTo(ix - 10, iy + ih + 10);
       for (let px = ix - 10; px <= ix + iw + 10; px += 8) {
@@ -1054,10 +1317,12 @@
       ctx.fillStyle = rgb(cDeep, 0.85);
       ctx.fill();
 
+      // Front Luminous Liquid Layer
       const liqGrad = ctx.createLinearGradient(0, surfY - 25, 0, iy + ih);
       liqGrad.addColorStop(0, rgb(cTop, 0.94));
       liqGrad.addColorStop(0.32, rgb(cMid, 0.92));
       liqGrad.addColorStop(1, rgb(cDeep, 0.96));
+
       ctx.beginPath();
       ctx.moveTo(ix - 10, iy + ih + 10);
       for (let px = ix - 10; px <= ix + iw + 10; px += 6) {
@@ -1070,6 +1335,7 @@
       ctx.fillStyle = liqGrad;
       ctx.fill();
 
+      // Bright Meniscus Surface Highlight Line
       ctx.beginPath();
       for (let px = ix; px <= ix + iw; px += 6) {
         const rel = (px - (ix + iw / 2)) / (iw / 2);
@@ -1081,6 +1347,7 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
+      // Rising Micro-Bubbles inside Liquid
       for (const b of bubbles) {
         b.y -= b.speed + pourEnergy * 1.4;
         if (b.y < surfY + 8) {
@@ -1096,6 +1363,10 @@
       }
       ctx.restore();
 
+      // =====================================================
+      // 4. THICK REFRACTIVE GLASS BASE & SPECULAR HIGHLIGHTS
+      // =====================================================
+      // Heavy crystal bottom refraction glow
       const baseRefract = ctx.createLinearGradient(bx, by + bh - bottomThick, bx, by + bh);
       baseRefract.addColorStop(0, rgb(cTop, 0.34));
       baseRefract.addColorStop(0.55, rgb(cMid, 0.22));
@@ -1104,6 +1375,7 @@
       roundRectPath(ctx, bx + 6, by + bh - bottomThick + 2, bw - 12, bottomThick - 6, 16);
       ctx.fill();
 
+      // Crisp Left & Right Vertical Glass Specular Edges
       const leftHighlight = ctx.createLinearGradient(bx + 6, 0, bx + 26, 0);
       leftHighlight.addColorStop(0, "rgba(255,255,255,0.42)");
       leftHighlight.addColorStop(0.45, "rgba(255,255,255,0.12)");
@@ -1119,16 +1391,24 @@
       roundRectPath(ctx, bx + bw - 22, by + 16, 16, bh - 32, 8);
       ctx.fill();
 
+      // Outer Glass Rim Stroke
       roundRectPath(ctx, bx, by, bw, bh, 26);
       ctx.strokeStyle = "rgba(255,255,255,0.34)";
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      const lw = 132, lh = 114, lx = -lw / 2, ly = -22;
+      // =====================================================
+      // 5. EMBOSSED LUXURY PAPER LABEL + LIVE GOLD ENGRAVING
+      // =====================================================
+      const lw = 132, lh = 114;
+      const lx = -lw / 2, ly = -22;
+
+      // Label Drop Shadow on Glass
       ctx.fillStyle = "rgba(0,0,0,0.38)";
       roundRectPath(ctx, lx + 2, ly + 6, lw, lh, 8);
       ctx.fill();
 
+      // Warm Ivory Textured Label
       const labGrad = ctx.createLinearGradient(lx, ly, lx + lw, ly + lh);
       labGrad.addColorStop(0, "#faf6ee");
       labGrad.addColorStop(0.55, "#efe8da");
@@ -1137,11 +1417,13 @@
       roundRectPath(ctx, lx, ly, lw, lh, 7);
       ctx.fill();
 
+      // Inner Gold Foil Hairline Border
       ctx.strokeStyle = "rgba(180, 138, 66, 0.72)";
       ctx.lineWidth = 1;
       roundRectPath(ctx, lx + 6, ly + 6, lw - 12, lh - 12, 4);
       ctx.stroke();
 
+      // Label Typography
       ctx.textAlign = "center";
       ctx.fillStyle = "#161412";
       ctx.font = "600 13px 'Cormorant Garamond', Georgia, serif";
@@ -1151,12 +1433,14 @@
       ctx.font = "600 7.5px 'Space Grotesk', sans-serif";
       ctx.fillText(s.name, 0, ly + 43);
 
+      // Hairline Divider
       ctx.strokeStyle = "rgba(22,20,18,0.18)";
       ctx.beginPath();
       ctx.moveTo(-36, ly + 53);
       ctx.lineTo(36, ly + 53);
       ctx.stroke();
 
+      // LIVE CUSTOM ENGRAVING LINE!
       ctx.fillStyle = shimmerPhase > 0.1 ? s.accent : "#151311";
       ctx.font = "700 13.5px 'Space Grotesk', sans-serif";
       ctx.fillText(engravingText.slice(0, 12), 0, ly + 74);
@@ -1165,6 +1449,7 @@
       ctx.font = "500 7px 'Inter', sans-serif";
       ctx.fillText("EXTRAIT DE PARFUM • 100ML", 0, ly + 95);
 
+      // Gold Foil Shimmer Sweep when user types or changes scent!
       if (shimmerPhase > 0.01) {
         ctx.save();
         roundRectPath(ctx, lx, ly, lw, lh, 7);

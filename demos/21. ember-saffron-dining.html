@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMBER &amp; SAFFRON — Rooftop Fine Dining &amp; Live Table Picker | CleanlyBuilt</title>
+  <meta name="description" content="Luxury rooftop restaurant & fine-dining demo by CleanlyBuilt — pick your exact glowing table on the visual floor plan, preview the real photograph from your table, pre-select chef tasting dishes, and confirm with zero commission." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0c0a;
+      --surface: #181310;
+      --surface-2: #221b17;
+      --ink: #f7f1e8;
+      --muted: #b0a396;
+      --amber: #e29e4c;
+      --line: rgba(247, 241, 232, 0.12);
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 32px; background: rgba(15, 12, 10, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--amber); }
+    .cb-pill {
+      padding: 8px 15px; border-radius: 999px; background: var(--amber); color: #191006;
+      text-decoration: none; font-size: 0.75rem; font-weight: 800;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 30px 54px; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .kicker {
+      display: block; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.2rem); font-weight: 600; line-height: 1.03;
+    }
+    h1 em { font-style: italic; color: var(--amber); }
+    .zone-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .zone-btn {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+      color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .zone-btn.active { background: var(--amber); color: #191006; border-color: var(--amber); }
+
+    .grid {
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.82fr);
+      gap: 24px; align-items: start;
+    }
+
+    /* Left: Real View-From-Your-Table Stage + Interactive Visual Floor Plan */
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      overflow: hidden; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
+    }
+    .table-photo {
+      position: relative; width: 100%; aspect-ratio: 16 / 9.8; overflow: hidden; background: #0a0807;
+    }
+    .table-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.22s ease;
+    }
+    .table-photo img.fading { opacity: 0.35; }
+    .photo-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(12,9,7,0.38) 0%, transparent 32%, transparent 58%, rgba(12,9,7,0.92) 100%);
+    }
+    .photo-badge-tl {
+      position: absolute; top: 14px; left: 16px; padding: 7px 13px; border-radius: 999px;
+      background: rgba(15, 12, 10, 0.88); border: 1px solid rgba(226, 158, 76, 0.45);
+      color: var(--amber); font-size: 0.69rem; font-weight: 800; letter-spacing: 0.1em;
+    }
+    .photo-badge-tr {
+      position: absolute; top: 14px; right: 16px; padding: 7px 13px; border-radius: 999px;
+      background: rgba(15, 12, 10, 0.88); border: 1px solid var(--line);
+      color: #fff; font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .photo-cap {
+      position: absolute; bottom: 16px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+    }
+    .photo-cap h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.95rem; color: #fff; line-height: 1.05; }
+    .photo-cap p { font-size: 0.77rem; color: rgba(247,241,232,0.82); margin-top: 3px; }
+
+    /* Interactive Visual Restaurant Floor-Plan Table Picker */
+    .floorplan-box {
+      padding: 18px; border-top: 1px solid var(--line); background: #130f0c;
+    }
+    .fp-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 13px;
+    }
+    .fp-head small { display: block; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+    .fp-head strong { font-size: 0.88rem; color: #fff; }
+    .fp-legend { font-size: 0.68rem; color: var(--muted); }
+
+    .fp-map {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .seat-node {
+      padding: 12px 10px; border-radius: 15px; border: 1.5px solid var(--line);
+      background: rgba(255,255,255,0.03); color: #fff; text-align: left;
+      font-family: inherit; transition: 0.16s;
+    }
+    .seat-node.booked { opacity: 0.36; cursor: not-allowed; }
+    .seat-node.open { cursor: pointer; border-color: rgba(226, 158, 76, 0.42); background: rgba(226, 158, 76, 0.08); }
+    .seat-node.open:hover { background: rgba(226, 158, 76, 0.18); }
+    .seat-node.selected {
+      background: var(--amber); color: #191006; border-color: #ffe3b8;
+      box-shadow: 0 0 20px rgba(226, 158, 76, 0.35);
+    }
+    .seat-node-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .seat-node strong { font-size: 0.82rem; font-weight: 800; }
+    .seat-node em { font-style: normal; font-size: 0.64rem; font-weight: 800; opacity: 0.85; }
+    .seat-node span { display: block; font-size: 0.68rem; opacity: 0.82; }
+
+    /* Right Panel: Reservation & Real Plated Tasting Menu Add-Ons */
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 20px; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+    .sec-head span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); }
+    .sec-head strong { font-size: 0.77rem; color: #fff; }
+
+    .slot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+    .slot-btn {
+      padding: 9px 6px; border-radius: 11px; border: 1.5px solid var(--line);
+      background: var(--surface-2); color: #fff; font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .slot-btn.active { background: var(--amber); color: #191006; border-color: var(--amber); }
+
+    .dish-list { display: grid; gap: 9px; }
+    .dish-card {
+      display: grid; grid-template-columns: 74px 1fr auto; gap: 11px; align-items: center;
+      padding: 8px 11px 8px 8px; border-radius: 14px;
+      background: var(--surface-2); border: 1.5px solid var(--line);
+      color: #fff; text-align: left; font-family: inherit; cursor: pointer; transition: 0.15s;
+    }
+    .dish-card:hover { border-color: rgba(226, 158, 76, 0.5); }
+    .dish-card.active { border-color: var(--amber); background: rgba(226, 158, 76, 0.14); }
+    .dish-card img { width: 74px; height: 54px; border-radius: 10px; object-fit: cover; display: block; }
+    .dish-card strong { display: block; font-size: 0.78rem; }
+    .dish-card span { display: block; font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+    .dish-price { font-size: 0.77rem; font-weight: 800; color: var(--amber); white-space: nowrap; }
+
+    .res-form { display: grid; gap: 9px; }
+    .res-form input {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: #fff; font-family: inherit; font-size: 0.79rem; outline: none;
+    }
+    .res-form input:focus { border-color: var(--amber); }
+    .summary-bar {
+      padding: 13px 15px; border-radius: 15px; background: #110d0b; border: 1px solid rgba(226, 158, 76, 0.32);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .summary-bar span { font-size: 0.74rem; color: var(--muted); }
+    .summary-bar strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; color: var(--amber); }
+    .cta-btn {
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #ebb05f, #c97d28); color: #191006;
+      font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+    }
+    .pass-box {
+      display: none; padding: 12px 14px; border-radius: 13px;
+      background: rgba(74, 222, 128, 0.11); border: 1px solid rgba(74, 222, 128, 0.36);
+      font-size: 0.73rem; line-height: 1.55; color: #e2fbe9;
+    }
+    .pass-box.show { display: block; }
+
+    .foot-credit {
+      text-align: center; margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .foot-credit a { color: var(--amber); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .fp-map { grid-template-columns: repeat(2, 1fr); }
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">EMBER &amp; <span>SAFFRON</span></a>
+    <a href="../quote.html?service=Business%20Website" class="cb-pill">Built by CleanlyBuilt &rarr;</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="kicker">Rooftop Fine Dining &bull; Level 24 Sky Terrace</span>
+        <h1>Pick your exact <em>table &amp; skyline view.</em></h1>
+      </div>
+      <div class="zone-tabs">
+        <button type="button" class="zone-btn active" data-zone="rooftop">Skyline Rooftop Terrace</button>
+        <button type="button" class="zone-btn" data-zone="window">Candlelit Arched Windows</button>
+        <button type="button" class="zone-btn" data-zone="vip">VIP Wine Cellar Booth</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: REAL TABLE VIEW PHOTO + LIVE VISUAL FLOOR PLAN -->
+      <section class="stage-card">
+        <div class="table-photo">
+          <img id="zoneImg" src="./assets/ember/rooftop.jpg" alt="View From Selected Restaurant Table" />
+          <div class="photo-grad"></div>
+          <span class="photo-badge-tl" id="zoneBadge">SKYLINE TERRACE &bull; TABLE R-02</span>
+          <span class="photo-badge-tr"><span class="dot"></span><span id="seatCapBadge">4 Guests &bull; Front Glass Rail</span></span>
+          <div class="photo-cap">
+            <div>
+              <h2 id="zoneTitle">Skyline Rooftop Terrace</h2>
+              <p id="zoneDesc">Open-air blue-hour views along the glass balustrade with warm brass table lamps.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="floorplan-box">
+          <div class="fp-head">
+            <div>
+              <small>Live Evening Seating Map (Tonight)</small>
+              <strong id="selectedSeatNote">Selected: Table R-02 • Skyline Edge (4 Guests)</strong>
+            </div>
+            <span class="fp-legend">&#9679; Amber = Available &nbsp;&bull;&nbsp; Dim = Reserved</span>
+          </div>
+          <div class="fp-map" id="fpMap"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: TIME SLOT + REAL PLATED DISHES + ZERO-COMMISSION RESERVATION -->
+      <aside class="panel">
+        <div>
+          <div class="sec-head"><span>01 Evening Seating Slot</span><strong id="slotSummary">Tonight • 8:15 PM</strong></div>
+          <div class="slot-row">
+            <button type="button" class="slot-btn" data-slot="7:00 PM">7:00 PM</button>
+            <button type="button" class="slot-btn active" data-slot="8:15 PM">8:15 PM</button>
+            <button type="button" class="slot-btn" data-slot="9:30 PM">9:30 PM</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-head"><span>02 Optional Chef Pre-Order</span><strong id="preCount">1 Selected</strong></div>
+          <div class="dish-list" id="dishList"></div>
+        </div>
+
+        <div class="summary-bar">
+          <span>Zero-Commission Direct Booking</span>
+          <strong id="totalVal">&#8377;2,450</strong>
+        </div>
+
+        <form class="res-form" id="resForm">
+          <input type="text" id="guestName" placeholder="Reservation Name (e.g. Rohan Verma)" required />
+          <input type="text" id="guestNote" placeholder="Occasion / Dietary Note (Optional)" />
+          <button type="submit" class="cta-btn">Confirm Selected Table Instantly &rarr;</button>
+          <div class="pass-box" id="passBox"></div>
+        </form>
+      </aside>
+    </div>
+
+    <div class="foot-credit">
+      Hospitality &amp; Fine-Dining Live Table Booking Demo crafted by <a href="../index.html">CleanlyBuilt.in</a>
+    </div>
+  </main>
+
+  <script>
+    const ZONES = {
+      rooftop: {
+        title: "Skyline Rooftop Terrace",
+        desc: "Open-air blue-hour views along the glass balustrade with warm brass table lamps.",
+        img: "./assets/ember/rooftop.jpg"
+      },
+      window: {
+        title: "Candlelit Arched Window Salon",
+        desc: "Intimate linen tables nestled beside floor-to-ceiling arched windows & warm walnut panelling.",
+        img: "./assets/ember/window-dining.jpg"
+      },
+      vip: {
+        title: "Private Wine Cellar Chef's Booth",
+        desc: "Tufted cognac leather banquette enclosed inside our glowing glass-walled vintage cellar.",
+        img: "./assets/ember/vip-booth.jpg"
+      }
+    };
+
+    const TABLES = [
+      { id: "R-01", zone: "rooftop", name: "Terrace Front", cap: "2 Guests", open: false },
+      { id: "R-02", zone: "rooftop", name: "Skyline Edge",  cap: "4 Guests", open: true },
+      { id: "R-03", zone: "rooftop", name: "Lantern Corner",cap: "6 Guests", open: true },
+      { id: "W-01", zone: "window",  name: "Arched Window", cap: "2 Guests", open: true },
+      { id: "W-02", zone: "window",  name: "Candlelit Bay", cap: "4 Guests", open: false },
+      { id: "V-01", zone: "vip",     name: "Wine Cellar VIP",cap: "8 Guests", open: true }
+    ];
+
+    const DISHES = [
+      { id: "bass", name: "Saffron-Glazed Seared Sea Bass", sub: "Parsnip velouté, caviar & charred carrots", price: 2450, img: "./assets/ember/dish-1.jpg" },
+      { id: "cocktail", name: "Smoked Rosemary Old Fashioned", sub: "Small-batch bourbon, smoked tableside", price: 1150, img: "./assets/ember/cocktail.jpg" },
+      { id: "tasting", name: "5-Course Chef's Tasting (Veg/Non-Veg)", sub: "Paired artisanal small plates & dessert", price: 3900, img: "./assets/ember/window-dining.jpg" }
+    ];
+
+    const st = { tableId: "R-02", slot: "8:15 PM", picks: new Set(["bass"]) };
+    const zoneImg = document.getElementById("zoneImg");
+
+    function curTable() { return TABLES.find((t) => t.id === st.tableId); }
+
+    function renderAll(animate) {
+      const tb = curTable();
+      const z = ZONES[tb.zone];
+      if (animate && zoneImg.getAttribute("src") !== z.img) {
+        zoneImg.classList.add("fading");
+        setTimeout(() => { zoneImg.src = z.img; zoneImg.classList.remove("fading"); }, 140);
+      } else {
+        zoneImg.src = z.img;
+      }
+
+      document.getElementById("zoneBadge").textContent = `${z.title.toUpperCase()} • TABLE ${tb.id}`;
+      document.getElementById("seatCapBadge").textContent = `${tb.cap} • ${tb.name}`;
+      document.getElementById("zoneTitle").textContent = z.title;
+      document.getElementById("zoneDesc").textContent = z.desc;
+      document.getElementById("selectedSeatNote").textContent = `Selected: Table ${tb.id} • ${tb.name} (${tb.cap})`;
+
+      document.querySelectorAll(".zone-btn").forEach((b) => b.classList.toggle("active", b.dataset.zone === tb.zone));
+
+      const fp = document.getElementById("fpMap");
+      fp.innerHTML = TABLES.map((t) => {
+        const cls = !t.open ? "booked" : (t.id === st.tableId ? "open selected" : "open");
+        return `<button type="button" class="seat-node ${cls}" ${t.open ? `data-tid="${t.id}"` : "disabled"}>
+          <div class="seat-node-top"><strong>Table ${t.id}</strong><em>${t.open ? t.cap : "Booked"}</em></div>
+          <span>${t.name}</span>
+        </button>`;
+      }).join("");
+      fp.querySelectorAll(".seat-node.open").forEach((btn) => {
+        btn.addEventListener("click", () => { st.tableId = btn.dataset.tid; renderAll(true); });
+      });
+
+      const dl = document.getElementById("dishList");
+      dl.innerHTML = DISHES.map((d) => `
+        <button type="button" class="dish-card ${st.picks.has(d.id) ? "active" : ""}" data-did="${d.id}">
+          <img src="${d.img}" alt="${d.name}" loading="lazy" decoding="async" />
+          <div><strong>${d.name}</strong><span>${d.sub}</span></div>
+          <span class="dish-price">₹${d.price.toLocaleString("en-IN")}</span>
+        </button>
+      `).join("");
+      dl.querySelectorAll(".dish-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.did;
+          if (st.picks.has(id)) st.picks.delete(id); else st.picks.add(id);
+          renderAll(false);
+        });
+      });
+
+      let sum = 0;
+      DISHES.forEach((d) => { if (st.picks.has(d.id)) sum += d.price; });
+      document.getElementById("preCount").textContent = `${st.picks.size} Selected`;
+      document.getElementById("totalVal").textContent = sum ? `₹${sum.toLocaleString("en-IN")}` : "₹0 Table Hold";
+      document.getElementById("slotSummary").textContent = `Tonight • ${st.slot}`;
+    }
+
+    document.querySelectorAll(".zone-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const match = TABLES.find((t) => t.zone === btn.dataset.zone && t.open);
+        if (match) { st.tableId = match.id; renderAll(true); }
+      });
+    });
+
+    document.querySelectorAll(".slot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.slot = btn.dataset.slot;
+        document.querySelectorAll(".slot-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderAll(false);
+      });
+    });
+
+    document.getElementById("resForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim() || "Guest";
+      const tb = curTable();
+      const code = "EMB-" + Math.floor(1000 + Math.random() * 9000);
+      const box = document.getElementById("passBox");
+      box.innerHTML = `<strong>&#10003; Table ${tb.id} Confirmed (${code})</strong><br/>${name} • ${tb.cap} (${tb.name}) • Tonight ${st.slot}. Zero-commission confirmation sent via WhatsApp.`;
+      box.classList.add("show");
+    });
+
+    renderAll(false);
+  </script>
+</body>
+</html>

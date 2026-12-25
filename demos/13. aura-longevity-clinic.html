@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA MED — London &amp; Zurich Concierge Longevity Clinic | Interactive Demo by CleanlyBuilt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --ink: #11211e;
+      --muted: #5b6d68;
+      --sage: #246a57;
+      --sage-soft: #e6f1ed;
+      --gold: #b89152;
+      --line: rgba(17, 33, 30, 0.09);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { overflow-x: hidden; }
+
+    /* Swiss Clinical Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 30px;
+      background: rgba(247, 248, 246, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink);
+      font-size: 14px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .cross {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--sage); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; letter-spacing: 0;
+    }
+    .loc-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted);
+      padding: 5px 11px; border-radius: 999px; background: var(--sage-soft); color: var(--sage);
+    }
+    .top-nav { display: flex; align-items: center; gap: 22px; font-size: 12.5px; font-weight: 600; }
+    .top-nav a { color: var(--ink); text-decoration: none; opacity: 0.78; transition: opacity 0.2s; }
+    .top-nav a:hover { opacity: 1; }
+    .cb-pill {
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--ink); color: #fff !important; opacity: 1 !important;
+      font-size: 12px; font-weight: 600;
+    }
+
+    /* ================= HERO + BIOMETRIC DIAGNOSTIC BODY MAP ================= */
+    .hero-clinic {
+      max-width: 1300px; margin: 0 auto;
+      padding: 102px 28px 64px;
+      display: grid; grid-template-columns: minmax(320px, 470px) 1fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1.5px; background: var(--sage); }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(44px, 4.9vw, 64px);
+      line-height: 1.03; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero-title em { font-style: italic; color: var(--sage); }
+    .hero-sub { font-size: 14.5px; line-height: 1.68; color: var(--muted); margin-bottom: 24px; }
+
+    .protocol-list { display: grid; gap: 10px; margin-bottom: 22px; }
+    .proto-btn {
+      width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px;
+      border: 1.5px solid var(--line); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; font-family: var(--sans); transition: all 0.22s ease;
+    }
+    .proto-btn:hover { border-color: var(--sage); transform: translateX(2px); }
+    .proto-btn.active {
+      border-color: var(--sage); background: #f2f8f5;
+      box-shadow: 0 10px 26px rgba(36, 106, 87, 0.09);
+    }
+    .proto-left strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+    .proto-left span { display: block; font-size: 12px; color: var(--muted); }
+    .proto-tag {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--sage-soft); color: var(--sage); white-space: nowrap;
+    }
+
+    .trust-strip {
+      display: flex; gap: 18px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+
+    /* Right Diagnostic Scanner Panel */
+    .scanner-panel {
+      background: linear-gradient(155deg, #ffffff 0%, #eef4f1 100%);
+      border-radius: 28px; border: 1px solid rgba(36, 106, 87, 0.14);
+      box-shadow: 0 28px 70px rgba(17, 33, 30, 0.08);
+      padding: 24px;
+      display: grid; grid-template-columns: 1fr 270px; gap: 20px; align-items: stretch;
+    }
+    .body-stage {
+      position: relative; border-radius: 22px;
+      background: radial-gradient(circle at 50% 45%, #16302a 0%, #0d1d19 100%);
+      overflow: hidden; min-height: 490px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    #bioCanvas { width: 100%; height: 490px; display: block; cursor: pointer; }
+    .scan-chip {
+      position: absolute; top: 14px; left: 14px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(114, 224, 188, 0.35);
+      color: #c2f5e3; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    .ecg-chip {
+      position: absolute; bottom: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: rgba(212, 245, 232, 0.8); font-weight: 600; pointer-events: none;
+    }
+
+    .metrics-col { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+    .bio-card {
+      padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line);
+    }
+    .bio-card small {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 6px;
+    }
+    .bio-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .bio-card p { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .marker-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12.5px;
+    }
+    .marker-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .marker-row span { color: var(--muted); }
+    .marker-row strong { color: var(--ink); font-weight: 700; }
+    .marker-badge {
+      font-size: 10.5px; padding: 3px 8px; border-radius: 999px;
+      background: var(--sage-soft); color: var(--sage); font-weight: 700;
+    }
+
+    /* ================= CHAPTER 1.5: MEDICAL REPORT UPLOAD & DOCTOR CONNECT ================= */
+    .report-sec {
+      padding: 78px 28px;
+      background: linear-gradient(180deg, #f1f6f3 0%, #f7f8f6 100%);
+      border-top: 1px solid var(--line);
+    }
+    .report-inner { max-width: 1220px; margin: 0 auto; }
+    .report-grid {
+      display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+      gap: 26px; align-items: start; margin-top: 26px;
+    }
+    .upload-card {
+      background: #fff; border-radius: 24px; border: 1px solid var(--line);
+      padding: 24px; box-shadow: 0 20px 54px rgba(17, 33, 30, 0.06);
+    }
+    .drop-zone {
+      border: 2px dashed rgba(36, 106, 87, 0.35); border-radius: 18px;
+      background: #f4faf7; padding: 26px 20px; text-align: center;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--sage); background: #e8f5ef;
+    }
+    .drop-icon {
+      width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 12px;
+      background: var(--sage); color: #fff; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .drop-zone strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+    .drop-zone span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .upload-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; border: none;
+      background: var(--ink); color: #fff; font-family: var(--sans);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .upload-cta:hover { background: var(--sage); }
+
+    .uploaded-preview {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+      background: #edf7f3; border: 1px solid rgba(36, 106, 87, 0.25);
+      align-items: center; gap: 12px;
+    }
+    .uploaded-preview.show { display: flex; }
+    .file-thumb {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover;
+      background: var(--sage); color: #fff; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .file-meta { flex: 1; min-width: 0; }
+    .file-meta strong { display: block; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta span { font-size: 11.5px; color: var(--sage); font-weight: 600; }
+
+    .sample-label {
+      margin-top: 18px; margin-bottom: 9px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .sample-list { display: grid; gap: 8px; }
+    .sample-btn {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 13px;
+      background: var(--bg); border: 1.5px solid var(--line);
+      font-family: var(--sans); cursor: pointer; transition: all 0.18s;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sample-btn:hover { border-color: var(--sage); }
+    .sample-btn.active { border-color: var(--sage); background: #eff8f4; }
+    .sample-btn strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .sample-btn span { display: block; font-size: 11px; color: var(--muted); }
+    .sample-tag {
+      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line); color: var(--sage); white-space: nowrap;
+    }
+
+    /* Right: Clinical Analysis, Expected Treatment & Medicine + Mandatory Disclaimer */
+    .analysis-card {
+      background: #fff; border-radius: 24px; border: 1px solid var(--line);
+      padding: 24px; box-shadow: 0 20px 54px rgba(17, 33, 30, 0.06);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .analysis-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .analysis-top small {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 4px;
+    }
+    .analysis-top h3 { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .status-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+
+    .findings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .finding-box {
+      padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+    }
+    .finding-box small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .finding-box strong { display: block; font-size: 16px; color: var(--ink); margin: 3px 0; }
+    .flag-low { font-size: 10.5px; font-weight: 700; color: #b45309; }
+    .flag-ok { font-size: 10.5px; font-weight: 700; color: var(--sage); }
+
+    .plan-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .plan-box {
+      padding: 15px; border-radius: 16px; background: #f8fbf9; border: 1px solid rgba(36, 106, 87, 0.15);
+    }
+    .plan-box small {
+      display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 8px;
+    }
+    .plan-box ul { list-style: none; display: grid; gap: 7px; }
+    .plan-box li {
+      font-size: 12.5px; line-height: 1.48; color: var(--ink);
+      padding-left: 14px; position: relative;
+    }
+    .plan-box li::before {
+      content: "•"; position: absolute; left: 0; color: var(--sage); font-weight: 800;
+    }
+
+    /* Mandatory Medical Warning Box */
+    .rx-warning {
+      padding: 14px 16px; border-radius: 15px;
+      background: #fff7ed; border: 1.5px solid #fb923c;
+      color: #7c2d12; font-size: 12px; line-height: 1.58;
+    }
+    .rx-warning strong { display: block; font-size: 12.5px; color: #9a3412; margin-bottom: 3px; }
+
+    /* Direct Doctor Connect Strip */
+    .doc-connect-bar {
+      padding: 15px 16px; border-radius: 18px;
+      background: #11211e; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .doc-match { display: flex; align-items: center; gap: 12px; }
+    .doc-match-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--sage); color: #fff; font-family: var(--serif);
+      font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .doc-match strong { display: block; font-size: 13.5px; }
+    .doc-match span { display: block; font-size: 11.5px; color: #a7dfd0; }
+    .connect-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-connect-primary {
+      padding: 10px 16px; border-radius: 999px; border: none;
+      background: #59b394; color: #09211b; font-family: var(--sans);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-connect-primary:hover { background: #75cca9; }
+    .btn-connect-wa {
+      padding: 10px 15px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28); background: transparent; color: #fff;
+      text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+    .btn-connect-wa:hover { background: rgba(255,255,255,0.1); }
+
+    .attached-pill {
+      display: none; margin-bottom: 14px; padding: 9px 13px; border-radius: 12px;
+      background: #edf7f3; border: 1px solid rgba(36, 106, 87, 0.28);
+      font-size: 12px; font-weight: 700; color: var(--sage);
+    }
+    .attached-pill.show { display: block; }
+
+    /* ================= CHAPTER 2: 12-WEEK CLINICAL TIMELINE ================= */
+    .timeline-sec {
+      padding: 84px 28px; background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .timeline-inner { max-width: 1180px; margin: 0 auto; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      margin-bottom: 34px; flex-wrap: wrap;
+    }
+    .sec-head h2 { font-family: var(--serif); font-size: clamp(36px, 4vw, 52px); line-height: 1.05; font-weight: 600; }
+    .week-control {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 18px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+    }
+    .week-control label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .week-control input { width: 170px; accent-color: var(--sage); cursor: pointer; }
+    .week-pill {
+      padding: 5px 12px; border-radius: 999px; background: var(--sage); color: #fff;
+      font-size: 12px; font-weight: 700; min-width: 82px; text-align: center;
+    }
+
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .outcome-card {
+      padding: 24px; border-radius: 22px; background: var(--bg); border: 1px solid var(--line);
+    }
+    .outcome-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .outcome-top span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .outcome-top strong { font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--sage); line-height: 1; }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(17, 33, 30, 0.09); overflow: hidden; margin-bottom: 12px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #246a57, #59b394); transition: width 0.35s ease; }
+    .outcome-card p { font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+    /* ================= CHAPTER 3: INTERNATIONAL DOCTOR BOOKING ================= */
+    .booking-sec { padding: 88px 28px 104px; max-width: 1220px; margin: 0 auto; }
+    .booking-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 34px; align-items: start; }
+    .doc-list { display: grid; gap: 12px; margin: 20px 0 24px; }
+    .doc-card {
+      padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line);
+      display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.2s;
+      text-align: left; font-family: var(--sans); width: 100%;
+    }
+    .doc-card:hover { border-color: var(--sage); }
+    .doc-card.active { border-color: var(--sage); background: #f2f8f5; box-shadow: 0 10px 24px rgba(36, 106, 87, 0.08); }
+    .doc-avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #246a57, #11211e); color: #fff;
+      font-family: var(--serif); font-size: 20px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .doc-card strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .doc-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .scheduler-card {
+      padding: 28px; border-radius: 26px; background: #fff;
+      border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(17, 33, 30, 0.07);
+    }
+    .tz-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tz-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .tz-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .slot-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .slot-btn {
+      padding: 11px 8px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: var(--bg); font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .slot-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .patient-input {
+      width: 100%; padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--line);
+      font-family: var(--sans); font-size: 13.5px; margin-bottom: 14px; outline: none;
+    }
+    .patient-input:focus { border-color: var(--sage); }
+    .confirm-btn {
+      width: 100%; padding: 15px; border-radius: 999px; border: none;
+      background: var(--ink); color: #fff; font-family: var(--sans);
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s;
+    }
+    .confirm-btn:hover { background: var(--sage); }
+    .pass-box {
+      margin-top: 16px; padding: 16px; border-radius: 16px;
+      background: #edf7f3; border: 1px solid rgba(36, 106, 87, 0.25);
+      font-size: 12.5px; line-height: 1.6; color: var(--ink); display: none;
+    }
+    .pass-box.show { display: block; }
+    .wa-inline {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      padding: 9px 15px; border-radius: 999px; background: var(--sage); color: #fff;
+      text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+
+    footer {
+      text-align: center; padding: 28px 20px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--line); background: #fff;
+    }
+    footer a { color: var(--sage); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .hero-clinic, .scanner-panel, .report-grid, .plan-split, .findings-grid, .outcome-grid, .booking-grid { grid-template-columns: 1fr; }
+      .top-nav a:not(.cb-pill), .loc-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a class="brand" href="#diagnostics"><span class="cross">+</span>AURA MED</a>
+      <span class="loc-tag">London • Zurich • Dubai</span>
+    </div>
+    <nav class="top-nav">
+      <a href="#diagnostics">Biometrics</a>
+      <a href="#reports">Upload Report</a>
+      <a href="#outcomes">12-Week Protocol</a>
+      <a href="#booking">Connect Doctor</a>
+      <a class="cb-pill" href="https://cleanlybuilt.in/quote.html" target="_blank" rel="noopener">Built by CleanlyBuilt →</a>
+    </nav>
+  </header>
+
+  <!-- CHAPTER 1: BIOMETRIC DIAGNOSTIC BODY MAP -->
+  <section class="hero-clinic" id="diagnostics">
+    <div>
+      <div class="eyebrow">Concierge Longevity &amp; Clinical Medicine</div>
+      <h1 class="hero-title">Precision medicine, built around <em>your biology.</em></h1>
+      <p class="hero-sub">
+        Tap any clinical zone on the live biometric body scanner to inspect real-time biomarker diagnostics, cellular age scores, and physician-led longevity protocols.
+      </p>
+
+      <div class="protocol-list" id="protoList">
+        <button class="proto-btn active" data-zone="skin" type="button">
+          <div class="proto-left"><strong>01 Dermal &amp; Cellular Aesthetics</strong><span>Collagen density, UV repair &amp; regenerative skin</span></div>
+          <span class="proto-tag">94 / 100</span>
+        </button>
+        <button class="proto-btn" data-zone="heart" type="button">
+          <div class="proto-left"><strong>02 Cardiovascular &amp; VO₂ Max</strong><span>ApoB lipid mapping, HRV &amp; vascular elasticity</span></div>
+          <span class="proto-tag">54.2 mL/kg</span>
+        </button>
+        <button class="proto-btn" data-zone="neuro" type="button">
+          <div class="proto-left"><strong>03 Neuro-Sleep &amp; Cortisol</strong><span>Circadian rhythm, REM depth &amp; cognitive clarity</span></div>
+          <span class="proto-tag">2h 18m Deep</span>
+        </button>
+        <button class="proto-btn" data-zone="metabolic" type="button">
+          <div class="proto-left"><strong>04 Preventive Metabolic &amp; NAD+</strong><span>Insulin sensitivity, hs-CRP &amp; cellular energy</span></div>
+          <span class="proto-tag">-6.4 yrs Bio</span>
+        </button>
+      </div>
+
+      <div class="trust-strip">
+        <span>✓ CQC &amp; Swiss-Certified Labs</span>
+        <span>✓ 120+ Biomarkers Tested</span>
+        <span>✓ Private Telehealth Worldwide</span>
+      </div>
+    </div>
+
+    <div class="scanner-panel">
+      <div class="body-stage">
+        <span class="scan-chip">Live Biometric Map • Click Any Node</span>
+        <canvas id="bioCanvas"></canvas>
+        <div class="ecg-chip">
+          <span id="ecgStatus">LIVE HRV • 62 BPM • SINUS OPTIMAL</span>
+          <span id="zoneTag">ZONE: DERMAL &amp; COLLAGEN</span>
+        </div>
+      </div>
+
+      <div class="metrics-col">
+        <div class="bio-card">
+          <small id="cardCode">PROTOCOL 01 • HARLEY ST.</small>
+          <h3 id="cardTitle">Cellular Aesthetics</h3>
+          <p id="cardDesc">Non-invasive exosome &amp; laser biostimulation guided by 3D multispectral dermal imaging.</p>
+        </div>
+
+        <div class="bio-card" style="flex:1;">
+          <small>Key Clinical Biomarkers</small>
+          <div id="markerList"></div>
+        </div>
+
+        <a href="#reports" class="confirm-btn" style="text-align:center;text-decoration:none;display:block;">Upload Report &amp; Connect Doctor →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1.5: UPLOAD MEDICAL REPORT, EXPECTED TREATMENT & CONNECT DOCTOR -->
+  <section class="report-sec" id="reports">
+    <div class="report-inner">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div>
+          <div class="eyebrow">Pre-Consultation Report Triage &amp; Physician Connect</div>
+          <h2>Upload your medical report for <em>guided physician review.</em></h2>
+        </div>
+        <p style="max-width:410px;font-size:13.5px;color:var(--muted);line-height:1.6;">
+          Attach a blood panel, ECG, thyroid, or diagnostic report (PDF/JPG/PNG) to preview expected clinical pathways, indicative medication classes, and connect directly with the matched specialist.
+        </p>
+      </div>
+
+      <div class="report-grid">
+        <!-- Left: Upload Drop Zone + Sample Reports -->
+        <div class="upload-card">
+          <input type="file" id="reportFileInput" accept=".pdf,image/*" hidden />
+          <div class="drop-zone" id="reportDropZone">
+            <div class="drop-icon">+</div>
+            <strong>Upload Medical Report (PDF, JPG or PNG)</strong>
+            <span>100% private in-browser preview &bull; Lab panels, prescriptions, blood tests</span>
+            <button type="button" class="upload-cta" id="uploadReportBtn">Choose Report File</button>
+          </div>
+
+          <div class="uploaded-preview" id="uploadedPreview">
+            <div class="file-thumb" id="fileThumb">PDF</div>
+            <div class="file-meta">
+              <strong id="uploadedFileName">Complete_Blood_Panel.pdf</strong>
+              <span id="uploadedFileStatus">Parsed &bull; Matched to Specialist Doctor</span>
+            </div>
+          </div>
+
+          <div class="sample-label">Or Test Instant Sample Lab Reports</div>
+          <div class="sample-list" id="sampleList">
+            <button type="button" class="sample-btn active" data-sample="vitamin">
+              <div><strong>Thyroid, Vitamin D3 &amp; B12 Panel</strong><span>Low Vit D3 (14.2 ng/mL), Borderline B12 &amp; TSH</span></div>
+              <span class="sample-tag">Load</span>
+            </button>
+            <button type="button" class="sample-btn" data-sample="lipid">
+              <div><strong>Cardiac Lipid &amp; ApoB Profile</strong><span>Elevated LDL (158 mg/dL) &amp; ApoB (118 mg/dL)</span></div>
+              <span class="sample-tag">Load</span>
+            </button>
+            <button type="button" class="sample-btn" data-sample="metabolic">
+              <div><strong>HbA1c &amp; Fasting Metabolic Panel</strong><span>HbA1c 6.1% (Prediabetic range) &amp; High Fasting Insulin</span></div>
+              <span class="sample-tag">Load</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Expected Treatment, Indicative Medicine & Mandatory Rx Disclaimer -->
+        <div class="analysis-card">
+          <div class="analysis-top">
+            <div>
+              <small id="repCode">REPORT TRIAGE SUMMARY &bull; PRE-CONSULTATION</small>
+              <h3 id="repTitle">Vitamin D3, B12 &amp; Thyroid Review</h3>
+            </div>
+            <span class="status-pill" id="repStatus">Physician Review Advised</span>
+          </div>
+
+          <div class="findings-grid" id="findingsGrid"></div>
+
+          <div class="plan-split">
+            <div class="plan-box">
+              <small>Expected Clinical Treatment Pathway</small>
+              <ul id="treatmentList"></ul>
+            </div>
+            <div class="plan-box">
+              <small>Indicative Medicine / Therapy Class (Reference Only)</small>
+              <ul id="medicineList"></ul>
+            </div>
+          </div>
+
+          <div class="rx-warning">
+            <strong>&#9888; Strict Medical Disclaimer — Not Without Verified Prescription &amp; Doctor Recommendation</strong>
+            Do <u>not</u> start, purchase, stop, or change any medicine, supplement dosage, or treatment based on this preview without a verified prescription and direct recommendation from a licensed physician. Final diagnosis and prescription are issued strictly after 1:1 doctor consultation.
+          </div>
+
+          <div class="doc-connect-bar">
+            <div class="doc-match">
+              <div class="doc-match-av" id="matchDocAv">ML</div>
+              <div>
+                <strong id="matchDocName">Dr. Marcus Lindqvist, MD</strong>
+                <span id="matchDocSpec">Available for Report Review &bull; Endocrinology &amp; Biomarkers</span>
+              </div>
+            </div>
+            <div class="connect-actions">
+              <button type="button" class="btn-connect-primary" id="connectMatchedDocBtn">Connect Doctor &amp; Share Report &rarr;</button>
+              <a id="directWaDocBtn" class="btn-connect-wa" href="https://wa.me/918744882317?text=Hi%20AURA%20MED%20Clinic%2C%20I%20would%20like%20to%20connect%20with%20a%20doctor%20to%20review%20my%20medical%20report." target="_blank" rel="noopener">WhatsApp Clinic Desk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: 12-WEEK CLINICAL TIMELINE -->
+  <section class="timeline-sec" id="outcomes">
+    <div class="timeline-inner">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Measured Patient Outcomes</div>
+          <h2>Track your clinical shift week by week.</h2>
+        </div>
+        <div class="week-control">
+          <label for="weekRange">Protocol Progress</label>
+          <input id="weekRange" type="range" min="1" max="12" value="8" />
+          <span class="week-pill" id="weekPill">Week 8</span>
+        </div>
+      </div>
+
+      <div class="outcome-grid">
+        <div class="outcome-card">
+          <div class="outcome-top"><span>Biological Age Delta</span><strong id="outBio">-4.3 yrs</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barBio" style="width:72%;"></div></div>
+          <p>Epigenetic pace-of-aging improvement measured via quarterly methylation panels.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-top"><span>Deep Sleep Recovery</span><strong id="outSleep">84%</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barSleep" style="width:84%;"></div></div>
+          <p>Restorative slow-wave sleep architecture stabilized via targeted circadian therapy.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-top"><span>Inflammation (hs-CRP)</span><strong id="outCrp">0.48 mg/L</strong></div>
+          <div class="bar-track"><div class="bar-fill" id="barCrp" style="width:78%;"></div></div>
+          <p>Systemic inflammatory load reduced into the optimal longevity percentile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: INTERNATIONAL PHYSICIAN SCHEDULER -->
+  <section class="booking-sec" id="booking">
+    <div class="booking-grid">
+      <div>
+        <div class="eyebrow">Private Global Consultations</div>
+        <h2 style="font-family:var(--serif);font-size:clamp(36px,4vw,52px);line-height:1.05;font-weight:600;margin-bottom:10px;">Select your attending specialist.</h2>
+        <p style="font-size:14.5px;line-height:1.68;color:var(--muted);">
+          Patients book seamlessly across London, Zurich, Dubai, New York, and New Delhi with automated WhatsApp &amp; calendar confirmations.
+        </p>
+
+        <div class="doc-list" id="docList">
+          <button class="doc-card active" data-doc="Dr. Elena Vance, MD" data-spec="Harley Street Dermatology &amp; Aesthetics" type="button">
+            <div class="doc-avatar">EV</div>
+            <div><strong>Dr. Elena Vance, MD</strong><span>Harley Street, London • Clinical Aesthetics &amp; Regenerative Skin</span></div>
+          </button>
+          <button class="doc-card" data-doc="Dr. Marcus Lindqvist, MD" data-spec="Zurich Longevity &amp; Biomarker Medicine" type="button">
+            <div class="doc-avatar">ML</div>
+            <div><strong>Dr. Marcus Lindqvist, MD</strong><span>Zurich &amp; Dubai • Precision Longevity &amp; Epigenetics</span></div>
+          </button>
+          <button class="doc-card" data-doc="Dr. Priya Nair, MD" data-spec="Preventive Cardiology &amp; Metabolic Health" type="button">
+            <div class="doc-avatar">PN</div>
+            <div><strong>Dr. Priya Nair, MD</strong><span>London &amp; New Delhi • Preventive Cardiology &amp; VO₂ Labs</span></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="scheduler-card">
+        <div class="slot-label">Patient Timezone</div>
+        <div class="tz-row" id="tzRow">
+          <button class="tz-btn active" data-tz="London (GMT)" data-offset="0" type="button">London GMT</button>
+          <button class="tz-btn" data-tz="New York (EST)" data-offset="-5" type="button">New York EST</button>
+          <button class="tz-btn" data-tz="Dubai (GST)" data-offset="4" type="button">Dubai GST</button>
+          <button class="tz-btn" data-tz="India (IST)" data-offset="5.5" type="button">India IST</button>
+        </div>
+
+        <div class="slot-label">Available Video / In-Clinic Slots — Tomorrow</div>
+        <div class="slot-grid" id="slotGrid">
+          <button class="slot-btn" data-base="10" type="button">10:00 AM</button>
+          <button class="slot-btn active" data-base="11.5" type="button">11:30 AM</button>
+          <button class="slot-btn" data-base="14" type="button">02:00 PM</button>
+          <button class="slot-btn" data-base="15.5" type="button">03:30 PM</button>
+          <button class="slot-btn" data-base="17" type="button">05:00 PM</button>
+          <button class="slot-btn" data-base="18.5" type="button">06:30 PM</button>
+        </div>
+
+        <div class="attached-pill" id="attachedReportPill">&#10003; Attached Medical Report: <span id="attachedReportName"></span> (Shared with Physician)</div>
+        <input id="patientName" class="patient-input" type="text" placeholder="Your Full Name (e.g. Alexander Sterling)" />
+        <button id="confirmConsultBtn" class="confirm-btn" type="button">Confirm Private Consultation →</button>
+
+        <div class="pass-box" id="passBox">
+          <strong>✓ Consultation Pass Generated</strong>
+          <div id="passText" style="margin-top:4px;"></div>
+          <a id="waClinicBtn" class="wa-inline" href="#" target="_blank" rel="noopener">Build a Clinic Website Like This on WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    International Medical &amp; Concierge Clinic Concept crafted by <a href="https://cleanlybuilt.in" target="_blank" rel="noopener">CleanlyBuilt Studio</a>
+  </footer>
+
+  <script>
+    const ZONES = {
+      skin: {
+        code: "PROTOCOL 01 • HARLEY ST.", title: "Cellular Aesthetics", zoneLabel: "ZONE: DERMAL & COLLAGEN",
+        desc: "Non-invasive exosome & laser biostimulation guided by 3D multispectral dermal imaging.",
+        nodeY: 0.22, nodeX: 0.5, bpm: 62,
+        markers: [
+          ["Collagen Density", "94 / 100", "Optimal"],
+          ["UV Photo-Repair", "+38%", "Active"],
+          ["Barrier Hydration", "91%", "Balanced"]
+        ]
+      },
+      neuro: {
+        code: "PROTOCOL 03 • ZURICH", title: "Neuro-Sleep & Cortisol", zoneLabel: "ZONE: NEURO & CIRCADIAN",
+        desc: "Precision circadian calibration & salivary cortisol profiling to unlock deep restorative sleep.",
+        nodeY: 0.14, nodeX: 0.5, bpm: 58,
+        markers: [
+          ["Deep Sleep Window", "2h 18m", "Top 5%"],
+          ["Morning Cortisol", "14.2 ng/mL", "Optimal"],
+          ["HRV Readiness", "86 ms", "Peak"]
+        ]
+      },
+      heart: {
+        code: "PROTOCOL 02 • LONDON", title: "Cardiovascular & VO₂", zoneLabel: "ZONE: CARDIAC & VASCULAR",
+        desc: "Advanced ApoB particle profiling, coronary calcium scoring & athletic VO₂ optimization.",
+        nodeY: 0.38, nodeX: 0.53, bpm: 64,
+        markers: [
+          ["VO₂ Max Index", "54.2 mL/kg", "Elite"],
+          ["ApoB Lipoprotein", "64 mg/dL", "Low Risk"],
+          ["Resting Heart Rate", "54 BPM", "Optimal"]
+        ]
+      },
+      metabolic: {
+        code: "PROTOCOL 04 • DUBAI", title: "Metabolic & NAD+", zoneLabel: "ZONE: METABOLIC & CELLULAR",
+        desc: "Continuous glucose telemetry, micronutrient IV protocols & mitochondrial NAD+ restoration.",
+        nodeY: 0.54, nodeX: 0.48, bpm: 60,
+        markers: [
+          ["Biological Age", "-6.4 yrs", "Verified"],
+          ["Fasting Insulin", "3.4 µIU/mL", "Optimal"],
+          ["hs-CRP Inflammation", "0.38 mg/L", "Ideal"]
+        ]
+      }
+    };
+
+    let activeZone = "skin";
+    const bioCanvas = document.getElementById("bioCanvas");
+    const bCtx = bioCanvas.getContext("2d");
+
+    function renderMarkers() {
+      const z = ZONES[activeZone];
+      document.getElementById("cardCode").textContent = z.code;
+      document.getElementById("cardTitle").textContent = z.title;
+      document.getElementById("cardDesc").textContent = z.desc;
+      document.getElementById("zoneTag").textContent = z.zoneLabel;
+      document.getElementById("ecgStatus").textContent = `LIVE HRV • ${z.bpm} BPM • SINUS OPTIMAL`;
+      document.getElementById("markerList").innerHTML = z.markers.map(([k, v, b]) => `
+        <div class="marker-row">
+          <span>${k}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong>${v}</strong>
+            <span class="marker-badge">${b}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("#protoList .proto-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#protoList .proto-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeZone = btn.dataset.zone;
+        renderMarkers();
+      });
+    });
+
+    // Click directly on canvas biometric hotspots!
+    bioCanvas.addEventListener("click", (e) => {
+      const rect = bioCanvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      let best = activeZone, bestD = 99;
+      Object.entries(ZONES).forEach(([key, z]) => {
+        const d = Math.hypot(nx - z.nodeX, ny - z.nodeY);
+        if (d < bestD && d < 0.14) { bestD = d; best = key; }
+      });
+      if (best !== activeZone) {
+        activeZone = best;
+        document.querySelectorAll("#protoList .proto-btn").forEach((b) => b.classList.toggle("active", b.dataset.zone === activeZone));
+        renderMarkers();
+      }
+    });
+
+    // 12-week slider
+    const weekRange = document.getElementById("weekRange");
+    function updateTimeline() {
+      const w = parseInt(weekRange.value, 10);
+      const t = (w - 1) / 11;
+      document.getElementById("weekPill").textContent = "Week " + w;
+      document.getElementById("outBio").textContent = "-" + (0.6 + t * 5.8).toFixed(1) + " yrs";
+      document.getElementById("barBio").style.width = Math.round(18 + t * 78) + "%";
+      const sl = Math.round(58 + t * 36);
+      document.getElementById("outSleep").textContent = sl + "%";
+      document.getElementById("barSleep").style.width = sl + "%";
+      document.getElementById("outCrp").textContent = (1.42 - t * 1.04).toFixed(2) + " mg/L";
+      document.getElementById("barCrp").style.width = Math.round(25 + t * 70) + "%";
+    }
+    weekRange.addEventListener("input", updateTimeline);
+    updateTimeline();
+
+    // Booking scheduler with live timezone conversion
+    let selectedDoc = "Dr. Elena Vance, MD";
+    let selectedTz = "London (GMT)";
+    let selectedOffset = 0;
+    let selectedSlotText = "11:30 AM";
+
+    function fmtSlot(baseHr, offset) {
+      let h = (baseHr + offset + 24) % 24;
+      const hrs = Math.floor(h), mins = Math.round((h - hrs) * 60);
+      const ap = hrs >= 12 ? "PM" : "AM";
+      const h12 = hrs % 12 === 0 ? 12 : hrs % 12;
+      return `${String(h12).padStart(2, "0")}:${String(mins).padStart(2, "0")} ${ap}`;
+    }
+
+    function refreshSlots() {
+      document.querySelectorAll("#slotGrid .slot-btn").forEach((btn) => {
+        const txt = fmtSlot(parseFloat(btn.dataset.base), selectedOffset);
+        btn.textContent = txt;
+        if (btn.classList.contains("active")) selectedSlotText = txt;
+      });
+    }
+
+    document.querySelectorAll("#docList .doc-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#docList .doc-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedDoc = btn.dataset.doc;
+      });
+    });
+    document.querySelectorAll("#tzRow .tz-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tzRow .tz-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTz = btn.dataset.tz;
+        selectedOffset = parseFloat(btn.dataset.offset);
+        refreshSlots();
+      });
+    });
+    document.querySelectorAll("#slotGrid .slot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#slotGrid .slot-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSlotText = btn.textContent;
+      });
+    });
+
+    document.getElementById("confirmConsultBtn").addEventListener("click", () => {
+      const name = (document.getElementById("patientName").value || "Guest Patient").trim();
+      const repNote = attachedReportLabel ? ` Attached report: <strong>${attachedReportLabel}</strong>.` : "";
+      document.getElementById("passText").innerHTML =
+        `<strong>${name}</strong> is scheduled with <strong>${selectedDoc}</strong> tomorrow at <strong>${selectedSlotText} ${selectedTz}</strong>.${repNote} Automated WhatsApp &amp; calendar invite dispatched. <em>Note: Verified prescriptions are issued only after live physician consultation.</em>`;
+      const msg = encodeURIComponent(`Hi CleanlyBuilt! I loved the AURA MED clinic website demo (${selectedDoc}, medical report upload, treatment guidance & global doctor booking). I'd love a website like this for our clinic/business!`);
+      document.getElementById("waClinicBtn").href = `https://wa.me/918744882317?text=${msg}`;
+      document.getElementById("passBox").classList.add("show");
+    });
+
+    // ================= MEDICAL REPORT UPLOAD & TREATMENT TRIAGE =================
+    const REPORT_SAMPLES = {
+      vitamin: {
+        title: "Vitamin D3, B12 & Thyroid Review",
+        status: "Physician Review Advised",
+        docName: "Dr. Marcus Lindqvist, MD",
+        docAv: "ML",
+        docSpec: "Available Now • Longevity & Biomarker Medicine",
+        findings: [
+          { k: "Vitamin D3 (25-OH)", v: "14.2 ng/mL", flag: "Deficient (<20)", low: true },
+          { k: "Vitamin B12", v: "198 pg/mL", flag: "Borderline Low", low: true },
+          { k: "Serum TSH", v: "4.9 mIU/L", flag: "Mildly Elevated", low: true }
+        ],
+        treatments: [
+          "8 to 12-week doctor-supervised micronutrient repletion & absorption workup",
+          "Repeat fasting thyroid (Free T3, Free T4, Anti-TPO) & Vit D panel at Week 10",
+          "Morning sunlight protocol, anti-inflammatory diet & gut absorption review"
+        ],
+        medicines: [
+          "Cholecalciferol (Vitamin D3) therapeutic loading dose — Rx dosage decided by physician",
+          "Methylcobalamin (Active B12) oral or sublingual support — only on doctor advice",
+          "Thyroid hormone titration evaluated strictly after confirmatory Free T4 & clinical exam"
+        ]
+      },
+      lipid: {
+        title: "Cardiac Lipid & ApoB Risk Profile",
+        status: "Cardiology Consult Advised",
+        docName: "Dr. Priya Nair, MD",
+        docAv: "PN",
+        docSpec: "Available Now • Preventive Cardiology & VO₂ Labs",
+        findings: [
+          { k: "LDL Cholesterol", v: "158 mg/dL", flag: "Elevated (>130)", low: true },
+          { k: "ApoB Particle", v: "118 mg/dL", flag: "Above Target", low: true },
+          { k: "hs-CRP Marker", v: "1.9 mg/L", flag: "Moderate Risk", low: true }
+        ],
+        treatments: [
+          "Comprehensive 10-year vascular risk scoring & optional Coronary Calcium (CAC) scan",
+          "Zone-2 aerobic conditioning (150 min/week) & soluble-fiber Mediterranean nutrition",
+          "Follow-up fasting lipid + liver enzyme panel after 8 weeks of supervised care"
+        ],
+        medicines: [
+          "Prescription lipid-lowering therapy (e.g., low-dose Statin / Ezetimibe class) — strictly via cardiologist Rx",
+          "Pharmaceutical-grade Omega-3 EPA/DHA therapy if triglyceride profile warrants",
+          "CoQ10 adjunct discussed by physician based on individual clinical tolerance"
+        ]
+      },
+      metabolic: {
+        title: "HbA1c & Metabolic Insulin Panel",
+        status: "Metabolic Protocol Advised",
+        docName: "Dr. Priya Nair, MD",
+        docAv: "PN",
+        docSpec: "Available Now • Preventive Cardiology & Metabolic Health",
+        findings: [
+          { k: "HbA1c (3-Mo Avg)", v: "6.1%", flag: "Prediabetic Range", low: true },
+          { k: "Fasting Insulin", v: "14.8 µIU/mL", flag: "Insulin Resistance", low: true },
+          { k: "Fasting Glucose", v: "108 mg/dL", flag: "Borderline High", low: true }
+        ],
+        treatments: [
+          "14-day Continuous Glucose Monitor (CGM) wear to map post-meal glucose spikes",
+          "Progressive resistance training (3×/week) + post-meal 15-min walk protocol",
+          "Quarterly HbA1c, fasting insulin & renal function monitoring with attending MD"
+        ],
+        medicines: [
+          "Insulin-sensitizing prescription agents (e.g., Metformin class) — only if prescribed after physician evaluation",
+          "Targeted metabolic micronutrients (Magnesium Glycinate / Berberine) reviewed for drug interactions",
+          "Individualized dosage & safety clearance strictly upon doctor-verified prescription"
+        ]
+      }
+    };
+
+    let activeSampleKey = "vitamin";
+    let attachedReportLabel = "";
+
+    function renderReportAnalysis(key, customFileName) {
+      const r = REPORT_SAMPLES[key] || REPORT_SAMPLES.vitamin;
+      activeSampleKey = key;
+      document.getElementById("repTitle").textContent = customFileName ? `Uploaded Report: ${customFileName}` : r.title;
+      document.getElementById("repStatus").textContent = r.status;
+      document.getElementById("findingsGrid").innerHTML = r.findings.map((f) => `
+        <div class="finding-box">
+          <small>${f.k}</small>
+          <strong>${f.v}</strong>
+          <span class="${f.low ? "flag-low" : "flag-ok"}">${f.flag}</span>
+        </div>
+      `).join("");
+      document.getElementById("treatmentList").innerHTML = r.treatments.map((t) => `<li>${t}</li>`).join("");
+      document.getElementById("medicineList").innerHTML = r.medicines.map((m) => `<li>${m}</li>`).join("");
+      document.getElementById("matchDocAv").textContent = r.docAv;
+      document.getElementById("matchDocName").textContent = r.docName;
+      document.getElementById("matchDocSpec").textContent = r.docSpec;
+
+      const waMsg = encodeURIComponent(`Hi AURA MED Clinic, I would like to connect with ${r.docName} to review my medical report (${customFileName || r.title}) and obtain a verified physician recommendation.`);
+      document.getElementById("directWaDocBtn").href = `https://wa.me/918744882317?text=${waMsg}`;
+
+      document.querySelectorAll("#sampleList .sample-btn").forEach((b) => {
+        b.classList.toggle("active", !customFileName && b.dataset.sample === key);
+      });
+    }
+
+    document.querySelectorAll("#sampleList .sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        attachedReportLabel = btn.querySelector("strong").textContent;
+        document.getElementById("uploadedPreview").classList.remove("show");
+        renderReportAnalysis(btn.dataset.sample, "");
+      });
+    });
+
+    const reportFileInput = document.getElementById("reportFileInput");
+    const reportDropZone = document.getElementById("reportDropZone");
+    document.getElementById("uploadReportBtn").addEventListener("click", (e) => { e.stopPropagation(); reportFileInput.click(); });
+    reportDropZone.addEventListener("click", () => reportFileInput.click());
+
+    function handleReportFile(file) {
+      if (!file) return;
+      attachedReportLabel = file.name;
+      const nm = file.name.toLowerCase();
+      let matched = "vitamin";
+      if (nm.includes("lipid") || nm.includes("card") || nm.includes("chol") || nm.includes("ecg")) matched = "lipid";
+      else if (nm.includes("hba1c") || nm.includes("sugar") || nm.includes("diab") || nm.includes("gluc")) matched = "metabolic";
+
+      const prev = document.getElementById("uploadedPreview");
+      const thumb = document.getElementById("fileThumb");
+      document.getElementById("uploadedFileName").textContent = file.name;
+      document.getElementById("uploadedFileStatus").textContent = `${(file.size / 1024).toFixed(0)} KB • Ready for Physician Review`;
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          thumb.innerHTML = `<img src="${ev.target.result}" alt="Report" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />`;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        thumb.textContent = "PDF";
+      }
+      prev.classList.add("show");
+      document.getElementById("attachedReportName").textContent = file.name;
+      document.getElementById("attachedReportPill").classList.add("show");
+      renderReportAnalysis(matched, file.name);
+    }
+
+    reportFileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) handleReportFile(e.target.files[0]);
+      e.target.value = "";
+    });
+    reportDropZone.addEventListener("dragover", (e) => { e.preventDefault(); reportDropZone.classList.add("drag-over"); });
+    reportDropZone.addEventListener("dragleave", () => reportDropZone.classList.remove("drag-over"));
+    reportDropZone.addEventListener("drop", (e) => {
+      e.preventDefault(); reportDropZone.classList.remove("drag-over");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleReportFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("connectMatchedDocBtn").addEventListener("click", () => {
+      const r = REPORT_SAMPLES[activeSampleKey];
+      selectedDoc = r.docName;
+      document.querySelectorAll("#docList .doc-card").forEach((b) => {
+        b.classList.toggle("active", b.dataset.doc === r.docName);
+      });
+      const label = attachedReportLabel || r.title;
+      attachedReportLabel = label;
+      document.getElementById("attachedReportName").textContent = label;
+      document.getElementById("attachedReportPill").classList.add("show");
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderReportAnalysis("vitamin", "");
+
+    // Live 60fps Biometric Body Scanner & ECG Waveform Canvas
+    let cSize = { w: 420, h: 490 };
+    function resizeBio() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const r = bioCanvas.getBoundingClientRect();
+      bioCanvas.width = Math.max(1, Math.round(r.width * dpr));
+      bioCanvas.height = Math.max(1, Math.round(r.height * dpr));
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cSize = { w: r.width, h: r.height };
+    }
+    window.addEventListener("resize", resizeBio);
+    resizeBio();
+    renderMarkers();
+
+    function drawBio(now) {
+      const { w, h } = cSize;
+      const t = now * 0.001;
+      bCtx.clearRect(0, 0, w, h);
+
+      // Subtle surgical grid
+      bCtx.strokeStyle = "rgba(114, 224, 188, 0.06)"; bCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) { bCtx.beginPath(); bCtx.moveTo(x, 0); bCtx.lineTo(x, h); bCtx.stroke(); }
+      for (let y = 0; y < h; y += 28) { bCtx.beginPath(); bCtx.moveTo(0, y); bCtx.lineTo(w, y); bCtx.stroke(); }
+
+      // Sweeping diagnostic scan laser line
+      const scanY = 65 + ((Math.sin(t * 0.85) + 1) / 2) * (h * 0.62);
+      const sl = bCtx.createLinearGradient(0, scanY - 24, 0, scanY + 24);
+      sl.addColorStop(0, "rgba(92,224,182,0)"); sl.addColorStop(0.5, "rgba(92,224,182,0.22)"); sl.addColorStop(1, "rgba(92,224,182,0)");
+      bCtx.fillStyle = sl; bCtx.fillRect(0, scanY - 24, w, 48);
+
+      // Stylized Translucent Anatomical Silhouette (Head, Shoulders, Torso)
+      const cx = w * 0.5;
+      bCtx.save();
+      const bodyGrad = bCtx.createLinearGradient(cx, h * 0.08, cx, h * 0.78);
+      bodyGrad.addColorStop(0, "rgba(145, 232, 202, 0.24)");
+      bodyGrad.addColorStop(0.6, "rgba(74, 168, 138, 0.14)");
+      bodyGrad.addColorStop(1, "rgba(42, 110, 88, 0.02)");
+      bCtx.fillStyle = bodyGrad;
+      bCtx.strokeStyle = "rgba(132, 232, 198, 0.45)"; bCtx.lineWidth = 1.6;
+
+      // Head
+      bCtx.beginPath(); bCtx.ellipse(cx, h * 0.165, 29, 36, 0, 0, Math.PI * 2); bCtx.fill(); bCtx.stroke();
+      // Neck & Shoulders & Torso
+      bCtx.beginPath();
+      bCtx.moveTo(cx - 14, h * 0.235);
+      bCtx.quadraticCurveTo(cx - 18, h * 0.265, cx - 72, h * 0.295);
+      bCtx.quadraticCurveTo(cx - 88, h * 0.34, cx - 80, h * 0.56);
+      bCtx.lineTo(cx - 56, h * 0.56);
+      bCtx.lineTo(cx - 52, h * 0.40);
+      bCtx.lineTo(cx - 46, h * 0.74);
+      bCtx.lineTo(cx + 46, h * 0.74);
+      bCtx.lineTo(cx + 52, h * 0.40);
+      bCtx.lineTo(cx + 56, h * 0.56);
+      bCtx.lineTo(cx + 80, h * 0.56);
+      bCtx.quadraticCurveTo(cx + 88, h * 0.34, cx + 72, h * 0.295);
+      bCtx.quadraticCurveTo(cx + 18, h * 0.265, cx + 14, h * 0.235);
+      bCtx.closePath();
+      bCtx.fill(); bCtx.stroke();
+
+      // Subtle spinal & meridian symmetry guide
+      bCtx.setLineDash([4, 5]); bCtx.strokeStyle = "rgba(145,232,202,0.22)";
+      bCtx.beginPath(); bCtx.moveTo(cx, h * 0.11); bCtx.lineTo(cx, h * 0.74); bCtx.stroke();
+      bCtx.setLineDash([]);
+      bCtx.restore();
+
+      // Draw Interactive Biometric Hotspots
+      Object.entries(ZONES).forEach(([key, z]) => {
+        const nx = z.nodeX * w, ny = z.nodeY * h;
+        const isAct = key === activeZone;
+        const pulse = (t * 1.4 + (isAct ? 0 : 0.6)) % 1;
+        bCtx.save();
+        bCtx.strokeStyle = isAct ? `rgba(114, 240, 198, ${1 - pulse})` : `rgba(255, 255, 255, ${(1 - pulse) * 0.35})`;
+        bCtx.lineWidth = isAct ? 2.2 : 1.2;
+        bCtx.beginPath(); bCtx.arc(nx, ny, 9 + pulse * (isAct ? 24 : 12), 0, Math.PI * 2); bCtx.stroke();
+
+        if (isAct) {
+          bCtx.fillStyle = "rgba(114, 240, 198, 0.28)";
+          bCtx.beginPath(); bCtx.arc(nx, ny, 13, 0, Math.PI * 2); bCtx.fill();
+        }
+        bCtx.fillStyle = isAct ? "#72f0c6" : "rgba(210, 240, 228, 0.72)";
+        bCtx.beginPath(); bCtx.arc(nx, ny, isAct ? 7 : 5, 0, Math.PI * 2); bCtx.fill();
+        bCtx.restore();
+      });
+
+      // Live Scrolling Clinical ECG Waveform along bottom!
+      const ecgY = h * 0.855;
+      bCtx.save();
+      bCtx.strokeStyle = "#69e8bc"; bCtx.lineWidth = 2;
+      bCtx.beginPath();
+      for (let x = 18; x < w - 18; x += 3) {
+        const phase = ((x * 0.022) - t * 2.1) % (Math.PI * 2);
+        const p = (phase + Math.PI * 2) % (Math.PI * 2);
+        let dy = 0;
+        if (p > 1.2 && p < 1.5) dy = -4 * Math.sin(((p - 1.2) / 0.3) * Math.PI);
+        else if (p >= 1.7 && p < 1.85) dy = 6;
+        else if (p >= 1.85 && p < 2.02) dy = -26 * Math.sin(((p - 1.85) / 0.17) * Math.PI);
+        else if (p >= 2.02 && p < 2.16) dy = 9;
+        else if (p >= 2.4 && p < 2.95) dy = -7 * Math.sin(((p - 2.4) / 0.55) * Math.PI);
+        if (x === 18) bCtx.moveTo(x, ecgY + dy);
+        else bCtx.lineTo(x, ecgY + dy);
+      }
+      bCtx.stroke();
+      bCtx.restore();
+
+      if (bioVisible && !document.hidden) bioRaf = requestAnimationFrame(drawBio);
+      else bioRaf = null;
+    }
+    let bioVisible = true, bioRaf = null;
+    const startBio = () => { if (!bioRaf && bioVisible && !document.hidden) bioRaf = requestAnimationFrame(drawBio); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { bioVisible = es[0].isIntersecting; if (bioVisible) startBio(); }).observe(bioCanvas);
+    }
+    document.addEventListener("visibilitychange", startBio);
+    startBio();
+  </script>
+</body>
+</html>

@@ -12,6 +12,94 @@ const PORTFOLIO_CATEGORIES = [
 
 const PORTFOLIO_PROJECTS = [
   {
+    title: "ELYSIAN SKYLINE — Tower Floor-View & EMI Portal",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #dfb870, #0c0f14)",
+    description:
+      "Luxury high-rise real estate portal where buyers click any floor on the 40-story tower to inspect the real balcony view at that height, switch 3BHK/4BHK/Penthouse plans, calculate live EMI & book a VIP site visit.",
+    tags: ["Real Estate", "Floor-Height Views", "Live EMI Plan"],
+    liveUrl: "https://cleanlybuilt.in/demos/19.%20elysian-skyline-real-estate.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "LUMINÉ DENTAL — Smile Makeover & Shade Studio",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #1d645c, #16201f)",
+    description:
+      "Cosmetic dental clinic showcase featuring a real-photo Before/After smile makeover drag slider, clinical tooth-shade preview (BL1/BL3/A1), transparent Veneers/Aligners/Implant cost estimator & 3D scan booking.",
+    tags: ["Dental Clinic", "Before / After Slider", "Cost Estimator"],
+    liveUrl: "https://cleanlybuilt.in/demos/20.%20lumine-dental-smile-studio.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "EMBER & SAFFRON — Rooftop Dining & Table Picker",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #e29e4c, #0f0c0a)",
+    description:
+      "Fine-dining & rooftop lounge website where guests pick their exact glowing table on the live seating map, preview the real view from that table, pre-select plated tasting dishes & confirm with 0% commission.",
+    tags: ["Fine Dining", "Live Table Map", "Zero Commission"],
+    liveUrl: "https://cleanlybuilt.in/demos/21.%20ember-saffron-dining.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "ZAFRAN VALLEY — Kashmir Saffron Story",
+    category: "ecommerce",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #e69228, #3b2330)",
+    description:
+      "Organic scroll-driven storytelling tracing Kashmiri Mongra saffron from sunrise valley parallax & living soil particles to radial thread-weaving & GI purity.",
+    tags: ["Visual Story", "Scroll Loom", "Organic D2C"],
+    liveUrl: "https://cleanlybuilt.in/demos/15.%20zafran-kashmir-origins.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "WANDERLUX — Scroll-Driven Scenic Tour Packages",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #1aa6c7, #102036)",
+    description:
+      "Interactive travel experience with live 360° Google Street View at street level in Dubai (Burj Khalifa), Swiss Alps, Santorini, Kyoto & Maldives plus working Mini iPod & boarding pass.",
+    tags: ["360° Street View", "Travel & Tours", "Working Mini iPod"],
+    liveUrl: "https://cleanlybuilt.in/demos/18.%20wanderlux-tour-voyage.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "AUTOPULSE AI — WhatsApp & Instagram DM Bot",
+    category: "saas",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #16a34a, #dd2a7b)",
+    description:
+      "Live dual-phone Instagram DM & WhatsApp Business AI bot simulator across clinics, real estate & D2C with 0.8s replies, animated workflow nodes & ROI calculator.",
+    tags: ["WhatsApp Bot", "Instagram DM AI", "Lead Automation"],
+    liveUrl: "https://cleanlybuilt.in/demos/16.%20autopulse-whatsapp-ig-bot.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "AURA MED — London & Zurich Longevity Clinic",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #246a57, #11211e)",
+    description:
+      "International medical clinic with live biometric body scanner, medical report upload (PDF/image) with expected treatment & Rx-verified medicine notice, 12-week tracker & instant doctor connect.",
+    tags: ["Report Upload", "Connect Doctors", "Biometric Clinic"],
+    liveUrl: "https://cleanlybuilt.in/demos/13.%20aura-longevity-clinic.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
+    title: "SOLSTICE — 3BHK & 4BHK Live Interior Studio",
+    category: "business",
+    badge: "Interactive Demo • Live",
+    gradient: "linear-gradient(135deg, #c86d3b, #1c2432)",
+    description:
+      "Photorealistic 3BHK & 4BHK luxury apartment configurator where buyers switch rooms, test wall paints, furniture finishes, smart lighting switches & motorized curtains live.",
+    tags: ["3BHK / 4BHK Flat", "Smart Switches", "Curtains & Paint"],
+    liveUrl: "https://cleanlybuilt.in/demos/14.%20solstice-architecture-studio.html",
+    ctaLabel: "Try Live Demo →"
+  },
+  {
     title: "SHUBH VIVAH — Royal Wedding E-Card",
     category: "business",
     badge: "Interactive Demo • Live",
@@ -56,46 +144,24 @@ const PORTFOLIO_PROJECTS = [
     ctaLabel: "Try Live Demo →"
   },
   {
-    title: "Tiny Cloud — Organic Kids Outfit Lab",
-    category: "ecommerce",
-    badge: "Interactive Demo • Live",
-    gradient: "linear-gradient(135deg, #ff6b4a, #38bdf8)",
-    description:
-      "Playful mix-and-match organic kids clothing builder where parents snap graphic tees and comfy bottoms together by age size.",
-    tags: ["Kids Clothing", "Mix & Match", "Playful UI"],
-    liveUrl: "https://cleanlybuilt.in/demos/3.%20tiny-cloud-kids.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "ATELIER VASTU — Architecture & Interiors",
+    title: "THE GRAND AURELIA — Real Suites & 360° Room Tours",
     category: "business",
     badge: "Interactive Demo • Live",
-    gradient: "linear-gradient(135deg, #b46936, #1c1917)",
+    gradient: "linear-gradient(135deg, #e2bd72, #0e1014)",
     description:
-      "Interactive day-to-night interior showcase where dragging the Sun-to-Moon slider lights up cove LEDs & swaps marble and walnut surfaces live.",
-    tags: ["Interior Design", "Day-to-Night", "3D Walkthrough"],
-    liveUrl: "https://cleanlybuilt.in/demos/4.%20atelier-vastu-interiors.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "THE GRAND AURELIA — Luxury Hotel & Resort",
-    category: "business",
-    badge: "Interactive Demo • Live",
-    gradient: "linear-gradient(135deg, #e6bf73, #1e1b4b)",
-    description:
-      "Panoramic arched lakeview suite experience switching Morning Mist, Golden Sunset, and Starry Bonfire Night with a live direct-booking rate bar.",
-    tags: ["Luxury Hotel", "Direct Booking", "Live Ambience"],
+      "5-star hotel flagship where guests click any suite or facility to step inside a real 360° cursor-rotatable room sphere (4 Suites, Grand Lobby, Gym, Billiards Game Room, Banquet Hall & Indoor Pool), plus live floor-wing availability and add-ons.",
+    tags: ["360° Inside Rooms", "Live Floor-Wing", "Real Facilities"],
     liveUrl: "https://cleanlybuilt.in/demos/5.%20grand-aurelia-hotel.html",
     ctaLabel: "Try Live Demo →"
   },
   {
-    title: "OCULAR STUDIO — Polarized Eyewear Lab",
+    title: "OCULAR STUDIO — Real Frames & Face Try-On",
     category: "ecommerce",
     badge: "Interactive Demo • Live",
-    gradient: "linear-gradient(135deg, #f59e0b, #0c0d11)",
+    gradient: "linear-gradient(135deg, #c46834, #161412)",
     description:
-      "Interactive look-through-the-lens sunglasses studio where dragging frames across sunlit ocean glare reveals real-time polarized optical tints.",
-    tags: ["Eyewear Brand", "Live Lens Filter", "D2C Store"],
+      "Photorealistic virtual eyewear try-on studio where shoppers upload their own face photo or use live camera to test real luxury frames, anti-glare, blue-cut, photochromic UV & polarized lenses.",
+    tags: ["Upload Your Face", "Real Frames", "Optical Lenses"],
     liveUrl: "https://cleanlybuilt.in/demos/6.%20ocular-studio-eyewear.html",
     ctaLabel: "Try Live Demo →"
   },
@@ -111,13 +177,13 @@ const PORTFOLIO_PROJECTS = [
     ctaLabel: "Try Live Demo →"
   },
   {
-    title: "ZARI & LOOM — Virtual Saree Model Studio",
+    title: "ZARI & LOOM — Virtual Saree Model, Height & Hair Studio",
     category: "ecommerce",
     badge: "Interactive Demo • Live",
     gradient: "linear-gradient(135deg, #6e1022, #c9963b)",
     description:
-      "Interactive silk saree try-on featuring a live model wearing handloom silks with height & hairstyle switcher, zari borders & curved silk rail.",
-    tags: ["Ethnic Boutique", "Virtual Model", "UPI & Global"],
+      "Interactive Indian silk saree studio where shoppers preview handloom silks on a live swaying editorial model, adjust height (5'1\"–5'9\"), switch bridal hairstyles & zari metals, and browse a curved Pick-a-Silk rail.",
+    tags: ["Saree Try-On", "Height & Hair", "Handloom Silks"],
     liveUrl: "https://cleanlybuilt.in/demos/8.%20zari-loom-ethnic.html",
     ctaLabel: "Try Live Demo →"
   },
@@ -141,17 +207,6 @@ const PORTFOLIO_PROJECTS = [
       "Swiss Bento-Grid packaging studio starring a live isometric factory conveyor line that foil-stamps your typed brand name onto custom boxes.",
     tags: ["Packaging", "Live Conveyor", "B2B Quote"],
     liveUrl: "https://cleanlybuilt.in/demos/10.%20packcraft-packaging-4.html",
-    ctaLabel: "Try Live Demo →"
-  },
-  {
-    title: "APEX GLOSS — Car Detailing & PPF Showroom",
-    category: "business",
-    badge: "Interactive Demo • Live",
-    gradient: "linear-gradient(135deg, #ff4d00, #0d0f15)",
-    description:
-      "Interactive showroom configurator with GT Coupe, SUV & Sedan models, 9H Ceramic vs Satin PPF, forged alloys, LED beams & wipe-to-polish buffing.",
-    tags: ["Car Detailing", "Wipe-to-Polish", "PPF Configurator"],
-    liveUrl: "https://cleanlybuilt.in/demos/11.%20apex-gloss-detailing.html",
     ctaLabel: "Try Live Demo →"
   },
   {

@@ -49,18 +49,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://cleanlybuilt.in/demos/3.%20tiny-cloud-kids.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://cleanlybuilt.in/demos/4.%20atelier-vastu-interiors.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://cleanlybuilt.in/demos/5.%20grand-aurelia-hotel.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -97,15 +85,57 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://cleanlybuilt.in/demos/11.%20apex-gloss-detailing.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://cleanlybuilt.in/demos/12.%20royal-wedding-invite.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/13.%20aura-longevity-clinic.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/14.%20solstice-architecture-studio.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/15.%20zafran-kashmir-origins.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/16.%20autopulse-whatsapp-ig-bot.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/18.%20wanderlux-tour-voyage.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/19.%20elysian-skyline-real-estate.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/20.%20lumine-dental-smile-studio.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://cleanlybuilt.in/demos/21.%20ember-saffron-dining.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>

@@ -23,7 +23,7 @@
     .nav {
       position: sticky; top: 0; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 34px; background: rgba(250, 245, 236, 0.92); backdrop-filter: blur(12px);
+      padding: 13px 34px; background: rgba(250, 245, 236, 0.96);
       border-bottom: 1px solid var(--line);
     }
     .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: 0.12em; color: var(--maroon); text-decoration: none; }
@@ -353,7 +353,7 @@
     // =========================================================
     const canvas = document.getElementById("modelCanvas");
     const ctx = canvas.getContext("2d");
-    let W = 540, H = 550, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 540, H = 550, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     function resize() {
       const r = canvas.getBoundingClientRect();
       W = Math.max(280, r.width); H = Math.max(380, r.height);
@@ -532,8 +532,9 @@
 
       ctx.restore();
       ctx.restore();
-      requestAnimationFrame(render);
+      if (!document.hidden) requestAnimationFrame(render);
     }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(render); });
     syncUI();
     render();
   </script>

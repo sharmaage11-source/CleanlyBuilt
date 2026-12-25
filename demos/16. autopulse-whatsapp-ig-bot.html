@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTOPULSE AI — Business WhatsApp &amp; Instagram DM Bot Studio | Interactive Demo by CleanlyBuilt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5b6578;
+      --wa: #16a34a;
+      --wa-bg: #e7f8ed;
+      --ig: #e1306c;
+      --ig-grad: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      --line: rgba(15, 23, 42, 0.09);
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { overflow-x: hidden; }
+
+    /* Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(246, 248, 252, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-family: var(--display);
+      font-size: 18px; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .pulse-dot {
+      width: 11px; height: 11px; border-radius: 50%; background: var(--wa);
+      box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.18);
+    }
+    .top-nav { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; }
+    .top-nav a { color: var(--ink); text-decoration: none; opacity: 0.75; }
+    .top-nav a:hover { opacity: 1; }
+    .cb-pill {
+      padding: 8px 15px; border-radius: 999px;
+      background: var(--ink); color: #fff !important; opacity: 1 !important; font-size: 12px;
+    }
+
+    /* ================= HERO + LIVE DUAL-PHONE SIMULATOR ================= */
+    .hero-wrap { max-width: 1300px; margin: 0 auto; padding: 94px 24px 56px; }
+    .hero-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: #e9f9ef; border: 1px solid rgba(22, 163, 74, 0.25);
+      color: #15803d; font-size: 11.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero-head h1 {
+      font-family: var(--display); font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.05; letter-spacing: -0.03em; max-width: 720px;
+    }
+    .hero-head h1 .grad {
+      background: linear-gradient(90deg, #16a34a, #0ea5e9, #dd2a7b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .speed-kpi {
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+    .kpi-pill {
+      padding: 12px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line);
+      text-align: left;
+    }
+    .kpi-pill span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi-pill strong { font-family: var(--display); font-size: 22px; color: var(--ink); }
+
+    /* Industry Switcher Bar */
+    .industry-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+    .ind-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ind-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .ind-btn:hover { border-color: var(--ink); }
+    .ind-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .try-hint { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    /* Dual Phone + Live CRM Playground */
+    .playground {
+      display: grid; grid-template-columns: 1fr 1fr 310px; gap: 18px; align-items: stretch;
+    }
+    .phone-card {
+      background: #fff; border-radius: 26px; border: 1.5px solid var(--line);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.06);
+      display: flex; flex-direction: column; overflow: hidden; min-height: 510px;
+    }
+    .phone-head {
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      color: #fff;
+    }
+    .phone-head.ig { background: var(--ig-grad); }
+    .phone-head.wa { background: linear-gradient(135deg, #075e54, #128c7e); }
+    .ph-left { display: flex; align-items: center; gap: 10px; }
+    .ph-av {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+    }
+    .ph-left strong { display: block; font-size: 13.5px; }
+    .ph-left span { display: block; font-size: 11px; opacity: 0.88; }
+    .bot-tag {
+      padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.2);
+      font-size: 10.5px; font-weight: 700;
+    }
+
+    .chat-body {
+      flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      overflow-y: auto; max-height: 330px;
+      background: #f9fafc;
+    }
+    .chat-body.wa-bg { background: #efeae2; }
+    .bubble {
+      max-width: 85%; padding: 10px 13px; border-radius: 16px;
+      font-size: 12.8px; line-height: 1.48; animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .bubble.user { align-self: flex-end; background: #1e293b; color: #fff; border-bottom-right-radius: 4px; }
+    .bubble.wa-user { align-self: flex-end; background: #d9fdd3; color: #111b21; border-bottom-right-radius: 4px; }
+    .bubble.bot { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+    .bubble-time { display: block; font-size: 10px; opacity: 0.6; margin-top: 4px; text-align: right; }
+
+    .quick-triggers {
+      padding: 10px 14px; border-top: 1px solid var(--line); background: #fff;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .trig-btn {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.14);
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.18s;
+    }
+    .trig-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .chat-input-row {
+      padding: 10px 12px; border-top: 1px solid var(--line); background: #fff;
+      display: flex; gap: 8px;
+    }
+    .chat-input {
+      flex: 1; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line);
+      font-family: var(--sans); font-size: 12.5px; outline: none; background: var(--bg);
+    }
+    .send-btn {
+      padding: 9px 15px; border-radius: 999px; border: none;
+      background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Right Live CRM & Automation Telemetry Panel */
+    .crm-card {
+      background: #0f172a; color: #f8fafc; border-radius: 26px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.14);
+    }
+    .crm-card h3 { font-family: var(--display); font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
+    .live-pill { font-size: 10px; padding: 4px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .crm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .crm-stat { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+    .crm-stat span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .crm-stat strong { font-family: var(--display); font-size: 24px; color: #fff; }
+    .lead-feed { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; max-height: 270px; }
+    .lead-item {
+      padding: 11px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px;
+    }
+    .lead-item strong { display: block; color: #fff; margin-bottom: 2px; }
+    .lead-item span { display: block; color: #94a3b8; font-size: 11px; }
+    .lead-status {
+      display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.2); color: #4ade80;
+    }
+
+    /* ================= CHAPTER 2: LIVE AUTOMATION FLOW GRAPH ================= */
+    .flow-sec { padding: 64px 24px; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .flow-inner { max-width: 1240px; margin: 0 auto; }
+    .flow-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+    .flow-head h2 { font-family: var(--display); font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; }
+    .flow-stage {
+      border-radius: 24px; background: #0b1120; border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden; position: relative;
+    }
+    #flowCanvas { width: 100%; height: 240px; display: block; }
+
+    /* ================= CHAPTER 3: MISSED-LEAD REVENUE CALCULATOR ================= */
+    .calc-sec { max-width: 1180px; margin: 0 auto; padding: 72px 24px 96px; }
+    .calc-grid {
+      display: grid; grid-template-columns: 1fr 0.95fr; gap: 32px; align-items: center;
+      padding: 36px; border-radius: 28px; background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
+    }
+    .curr-toggle { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--bg); margin-bottom: 16px; }
+    .curr-btn {
+      padding: 6px 14px; border-radius: 999px; border: none; background: transparent;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .curr-btn.active { background: var(--ink); color: #fff; }
+    .slider-row { margin-bottom: 18px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .slider-row input { width: 100%; accent-color: var(--wa); cursor: pointer; }
+
+    .roi-box {
+      padding: 28px; border-radius: 22px; background: #0f172a; color: #fff;
+    }
+    .roi-box small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #4ade80; font-weight: 700; margin-bottom: 8px; }
+    .roi-val { font-family: var(--display); font-size: clamp(38px, 4.4vw, 54px); font-weight: 700; line-height: 1.05; margin-bottom: 10px; }
+    .roi-box p { font-size: 13.5px; line-height: 1.6; color: #94a3b8; margin-bottom: 22px; }
+    .wa-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 999px;
+      background: #22c55e; color: #052e16; text-decoration: none;
+      font-size: 14px; font-weight: 800; transition: transform 0.2s;
+    }
+    .wa-cta:hover { transform: translateY(-1px); background: #4ade80; }
+
+    footer {
+      text-align: center; padding: 26px 20px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--line); background: #fff;
+    }
+    footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      .playground, .calc-grid { grid-template-columns: 1fr; }
+      .top-nav a:not(.cb-pill) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#simulator"><span class="pulse-dot"></span>AutoPulse AI</a>
+    <nav class="top-nav">
+      <a href="#simulator">Live Bot Demo</a>
+      <a href="#workflow">Automation Flow</a>
+      <a href="#roi">Revenue Calculator</a>
+      <a class="cb-pill" href="https://cleanlybuilt.in/quote.html" target="_blank" rel="noopener">Built by CleanlyBuilt →</a>
+    </nav>
+  </header>
+
+  <section class="hero-wrap" id="simulator">
+    <div class="hero-head">
+      <div>
+        <div class="badge-live">● 24/7 Official WhatsApp &amp; Instagram DM Automation</div>
+        <h1>Turn every DM &amp; WhatsApp inquiry into a <span class="grad">booked client in 0.8s.</span></h1>
+      </div>
+      <div class="speed-kpi">
+        <div class="kpi-pill"><span>Avg Reply Speed</span><strong>0.8 sec</strong></div>
+        <div class="kpi-pill"><span>Leads Captured</span><strong id="topLeadsCount">142</strong></div>
+      </div>
+    </div>
+
+    <div class="industry-bar">
+      <div class="ind-pills" id="indPills">
+        <button class="ind-btn active" data-ind="clinic" type="button">🩺 Doctor / Clinic</button>
+        <button class="ind-btn" data-ind="realestate" type="button">🏢 Real Estate</button>
+        <button class="ind-btn" data-ind="salon" type="button">✨ Salon &amp; Aesthetics</button>
+        <button class="ind-btn" data-ind="ecom" type="button">🛍️ E-Commerce Brand</button>
+      </div>
+      <span class="try-hint">Tap any quick prompt OR type your own message below →</span>
+    </div>
+
+    <div class="playground">
+      <!-- PHONE 1: INSTAGRAM DM BOT -->
+      <div class="phone-card">
+        <div class="phone-head ig">
+          <div class="ph-left">
+            <div class="ph-av" id="igAv">AM</div>
+            <div><strong id="igHandle">@auramed.clinic</strong><span>Instagram DM Auto-Responder</span></div>
+          </div>
+          <span class="bot-tag">AI LIVE</span>
+        </div>
+        <div class="chat-body" id="igChat"></div>
+        <div class="quick-triggers" id="igTriggers"></div>
+        <form class="chat-input-row" id="igForm">
+          <input class="chat-input" id="igInput" type="text" placeholder="Test Instagram DM (e.g. Price?)..." />
+          <button class="send-btn" type="submit">Send</button>
+        </form>
+      </div>
+
+      <!-- PHONE 2: WHATSAPP BUSINESS BOT -->
+      <div class="phone-card">
+        <div class="phone-head wa">
+          <div class="ph-left">
+            <div class="ph-av" id="waAv">AM</div>
+            <div><strong id="waHandle">Aura Med WhatsApp</strong><span>Official WhatsApp Business API</span></div>
+          </div>
+          <span class="bot-tag">AUTO-CLOSER</span>
+        </div>
+        <div class="chat-body wa-bg" id="waChat"></div>
+        <div class="quick-triggers" id="waTriggers"></div>
+        <form class="chat-input-row" id="waForm">
+          <input class="chat-input" id="waInput" type="text" placeholder="Test WhatsApp message..." />
+          <button class="send-btn" type="submit" style="background:#16a34a;">Send</button>
+        </form>
+      </div>
+
+      <!-- PANEL 3: LIVE CRM CAPTURE BOARD -->
+      <div class="crm-card">
+        <h3>Live CRM Leads <span class="live-pill">SYNCING</span></h3>
+        <div class="crm-stats">
+          <div class="crm-stat"><span>Auto-Booked</span><strong id="bookedCount">18</strong></div>
+          <div class="crm-stat"><span>Response SLA</span><strong>0.8s</strong></div>
+        </div>
+        <div class="lead-feed" id="leadFeed">
+          <div class="lead-item">
+            <strong>Sarah Jenkins • London</strong>
+            <span>Commented "SKIN" → Booked 11:30 AM slot via WhatsApp</span>
+            <span class="lead-status">✓ Confirmed &amp; Paid</span>
+          </div>
+          <div class="lead-item">
+            <strong>Rohan Kapoor • Delhi</strong>
+            <span>Asked consultation fees on IG DM → Sent calendar link</span>
+            <span class="lead-status">✓ Slot Reserved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: ANIMATED AUTOMATION WORKFLOW GRAPH -->
+  <section class="flow-sec" id="workflow">
+    <div class="flow-inner">
+      <div class="flow-head">
+        <div>
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#16a34a;">HOW THE BOT WORKS 24/7</span>
+          <h2>One comment or DM triggers the entire closing pipeline.</h2>
+        </div>
+        <button id="pulseDemoBtn" class="send-btn" type="button" style="padding:11px 18px;">⚡ Simulate Live Lead Pulse</button>
+      </div>
+      <div class="flow-stage">
+        <canvas id="flowCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: MISSED-LEAD REVENUE CALCULATOR -->
+  <section class="calc-sec" id="roi">
+    <div class="calc-grid">
+      <div>
+        <div class="curr-toggle" id="currToggle">
+          <button class="curr-btn active" data-curr="USD" type="button">Global (USD $)</button>
+          <button class="curr-btn" data-curr="INR" type="button">India (INR ₹)</button>
+        </div>
+        <h2 style="font-family:var(--display);font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin-bottom:10px;">See how much revenue slow replies cost you.</h2>
+        <p style="font-size:14px;line-height:1.65;color:var(--muted);margin-bottom:24px;">
+          78% of buyers book with the first business that replies. Replying in 0.8 seconds instead of 4 hours lifts conversion by 35%+.
+        </p>
+
+        <div class="slider-row">
+          <label><span>Daily IG DMs &amp; WhatsApp Leads</span><span id="lblLeads">25 / day</span></label>
+          <input id="slLeads" type="range" min="5" max="120" value="25" />
+        </div>
+        <div class="slider-row">
+          <label><span>Average Client Order Value</span><span id="lblTicket">$350</span></label>
+          <input id="slTicket" type="range" min="20" max="2000" step="10" value="350" />
+        </div>
+      </div>
+
+      <div class="roi-box">
+        <small>ESTIMATED RECOVERED MONTHLY REVENUE</small>
+        <div class="roi-val" id="roiVal">$18,375 / mo</div>
+        <p>Based on capturing missed after-hours inquiries, automated comment-to-DM funnels, and 1-tap WhatsApp slot confirmations.</p>
+        <a id="waBotCta" class="wa-cta" href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I%20tested%20the%20AutoPulse%20WhatsApp%20%26%20Instagram%20Bot%20demo%20and%20want%20this%20set%20up%20for%20my%20business!" target="_blank" rel="noopener">Get This Bot Built on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    WhatsApp Business &amp; Instagram AI Automation Demo crafted by <a href="https://cleanlybuilt.in" target="_blank" rel="noopener">CleanlyBuilt Studio</a>
+  </footer>
+
+  <script>
+    const INDUSTRIES = {
+      clinic: {
+        av: "AM", igName: "@auramed.clinic", waName: "Aura Med Clinic",
+        igInit: "Hi! 👋 Comment 'BOOK' on any Reel or ask about treatments, consultation fees, or tomorrow's doctor slots.",
+        waInit: "Welcome to Aura Med Concierge 🩺 Reply with your preferred treatment or tap below to lock a 1:1 consultation.",
+        igTriggers: [
+          ["Commented \"PRICE\"", "Thanks for commenting! ✨ Our Harley St. / Video Consultation starts with a full biomarker review. Want me to send tomorrow's available doctor slots on WhatsApp?"],
+          ["Slots tomorrow?", "We have 2 private openings tomorrow with Dr. Elena Vance: 11:30 AM & 04:00 PM. I've synced both to your WhatsApp booking card! 📅"],
+          ["Clinic location?", "We have clinics in Harley St. (London), Zurich & Dubai — plus global telehealth. Tap 'Book Video' to connect in 60 seconds!"]
+        ],
+        waTriggers: [
+          ["Book 11:30 AM slot", "✅ Confirmed! Dr. Elena Vance — Tomorrow 11:30 AM. Calendar invite & pre-visit form sent automatically. See you then!"],
+          ["Send fee guide", "Here is our 2026 Longevity & Aesthetics Fee Guide 📄 Need a custom treatment plan? Reply with your concern and our MD will review."],
+          ["Reschedule visit", "No problem! Pick a new time: Thu 2:00 PM or Fri 10:30 AM — I'll update your doctor's calendar immediately."]
+        ]
+      },
+      realestate: {
+        av: "SV", igName: "@skyline.villas", waName: "Skyline Realty VIP",
+        igInit: "Welcome! 🏢 Ask for floorplans, pricing, or schedule a private site tour in under 30 seconds.",
+        waInit: "Hi! Skyline Luxury Residences here. Tap below to receive the instant PDF brochure + private walkthrough slots.",
+        igTriggers: [
+          ["Commented \"BROCHURE\"", "Sent! 📩 Here's the 4BHK Sea-View Sky Villa brochure + payment plan. Would you like a private site tour this weekend?"],
+          ["Price & EMI?", "Sky Villas start with flexible 20:80 construction-linked plans. I've sent the full cost sheet directly to your WhatsApp!"],
+          ["Book site visit", "Booked! 🚗 Our chauffeur-assisted private viewing is reserved for Saturday 4:00 PM. Pin location sent on WhatsApp."]
+        ],
+        waTriggers: [
+          ["Send PDF floorplan", "📐 4,200 sq.ft Duplex Floorplan PDF attached! Want to see live drone views of the view deck?"],
+          ["Book Sat 4 PM tour", "✅ Site Visit Confirmed for Saturday 4:00 PM! Relationship Manager assigned & Google Maps pin shared."],
+          ["NRI / Global buyer?", "Yes! We assist Dubai, UK & US buyers with virtual 3D walkthroughs & remote paperwork end-to-end."]
+        ]
+      },
+      salon: {
+        av: "LV", igName: "@lumiere.medspa", waName: "Lumière MedSpa",
+        igInit: "Hey gorgeous ✨ Ask about HydraFacial, hair gloss, bridal packages, or grab a same-day chair!",
+        waInit: "Welcome to Lumière MedSpa ✨ Instant booking active 24/7 — zero waiting on hold.",
+        igTriggers: [
+          ["Commented \"GLOW\"", "Here's our Signature Glass-Skin HydraFacial menu + 15% first-visit VIP pass! Want to lock a slot today? ✨"],
+          ["Weekend availability?", "Saturday has 1:00 PM & 5:30 PM open with our Senior Aesthetician. Tap to hold your chair instantly!"],
+          ["Bridal packages?", "Our 6-week Bridal Radiance Suite includes skin mapping & trial styling. Sent full lookbook to your WhatsApp!"]
+        ],
+        waTriggers: [
+          ["Hold Sat 5:30 PM", "✅ Chair Reserved for Saturday 5:30 PM! Automated reminder will ping you 2 hours before arrival."],
+          ["Send treatment menu", "📋 Full Facial, Laser & Hair Spa Menu delivered! Reply with any treatment number to book in 1 tap."],
+          ["Gift voucher?", "Digital luxury gift cards are generated instantly with custom recipient name & WhatsApp delivery!"]
+        ]
+      },
+      ecom: {
+        av: "ZV", igName: "@zafran.atelier", waName: "Zafran D2C Orders",
+        igInit: "Hi! 🛍️ Ask for bestsellers, bulk gifting quotes, or track your order automatically in 1 second.",
+        waInit: "Welcome! Shop directly inside WhatsApp with instant UPI / Card checkout & live shipping updates.",
+        igTriggers: [
+          ["Commented \"LINK\"", "Just sent the direct checkout link + 10% welcome code WELCOME10 to your inbox! 🎁"],
+          ["Track my order", "Order #CB-8492 is out for express delivery today by 6:00 PM! Live courier link sent on WhatsApp 🚚"],
+          ["Wholesale / Bulk?", "We ship custom branded corporate boxes worldwide (MOQ 25). Our WhatsApp bot just shared tiered pricing!"]
+        ],
+        waTriggers: [
+          ["Send bestseller pack", "🛒 Heritage Gift Trio added! Tap Pay Now (UPI / Apple Pay / Card) to dispatch today before 5 PM."],
+          ["Cash on Delivery?", "Yes! COD & Express Prepaid (free shipping) are both active across 19,000+ pin codes."],
+          ["Talk to founder", "Routing your chat + order history to our specialist right now — average human pickup under 2 mins!"]
+        ]
+      }
+    };
+
+    let currentInd = "clinic";
+    let leadsCount = 142;
+    let bookedCount = 18;
+    let pulseBoost = 0;
+
+    function addBubble(el, text, cls) {
+      const div = document.createElement("div");
+      div.className = "bubble " + cls;
+      const now = new Date();
+      const ts = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      div.innerHTML = `${text}<span class="bubble-time">${ts}</span>`;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function addLeadEntry(channel, promptText) {
+      leadsCount++; bookedCount++;
+      document.getElementById("topLeadsCount").textContent = leadsCount;
+      document.getElementById("bookedCount").textContent = bookedCount;
+      const feed = document.getElementById("leadFeed");
+      const item = document.createElement("div");
+      item.className = "lead-item";
+      item.innerHTML = `
+        <strong>Live Visitor • ${channel}</strong>
+        <span>"${promptText}" → Auto-replied in 0.8s &amp; synced</span>
+        <span class="lead-status">✓ Lead Captured</span>
+      `;
+      feed.prepend(item);
+      if (feed.children.length > 5) feed.lastElementChild.remove();
+      pulseBoost = 1.0;
+    }
+
+    function loadIndustry(key) {
+      currentInd = key;
+      const d = INDUSTRIES[key];
+      document.getElementById("igAv").textContent = d.av;
+      document.getElementById("waAv").textContent = d.av;
+      document.getElementById("igHandle").textContent = d.igName;
+      document.getElementById("waHandle").textContent = d.waName;
+
+      const igChat = document.getElementById("igChat");
+      const waChat = document.getElementById("waChat");
+      igChat.innerHTML = ""; waChat.innerHTML = "";
+      addBubble(igChat, d.igInit, "bot");
+      addBubble(waChat, d.waInit, "bot");
+
+      const igTrig = document.getElementById("igTriggers");
+      igTrig.innerHTML = "";
+      d.igTriggers.forEach(([label, reply]) => {
+        const b = document.createElement("button");
+        b.className = "trig-btn"; b.type = "button"; b.textContent = label;
+        b.onclick = () => runBotReply("ig", label, reply);
+        igTrig.appendChild(b);
+      });
+
+      const waTrig = document.getElementById("waTriggers");
+      waTrig.innerHTML = "";
+      d.waTriggers.forEach(([label, reply]) => {
+        const b = document.createElement("button");
+        b.className = "trig-btn"; b.type = "button"; b.textContent = label;
+        b.onclick = () => runBotReply("wa", label, reply);
+        waTrig.appendChild(b);
+      });
+    }
+
+    function runBotReply(channel, userText, forcedReply) {
+      const chat = document.getElementById(channel === "ig" ? "igChat" : "waChat");
+      addBubble(chat, userText, channel === "ig" ? "user" : "wa-user");
+      const typing = document.createElement("div");
+      typing.className = "bubble bot";
+      typing.textContent = "AutoPulse AI is replying (0.8s)...";
+      chat.appendChild(typing);
+      chat.scrollTop = chat.scrollHeight;
+      pulseBoost = 1.0;
+
+      setTimeout(() => {
+        typing.remove();
+        const reply = forcedReply ||
+          `Instant AI Reply ⚡ Thanks for asking about "${userText}"! I've pulled live availability & pricing for ${INDUSTRIES[currentInd].waName} — would you like to confirm a 1-tap booking right now?`;
+        addBubble(chat, reply, "bot");
+        addLeadEntry(channel === "ig" ? "Instagram DM" : "WhatsApp API", userText);
+      }, 650);
+    }
+
+    document.querySelectorAll("#indPills .ind-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#indPills .ind-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadIndustry(btn.dataset.ind);
+      });
+    });
+
+    document.getElementById("igForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("igInput");
+      if (!inp.value.trim()) return;
+      runBotReply("ig", inp.value.trim());
+      inp.value = "";
+    });
+    document.getElementById("waForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("waInput");
+      if (!inp.value.trim()) return;
+      runBotReply("wa", inp.value.trim());
+      inp.value = "";
+    });
+
+    loadIndustry("clinic");
+
+    // ROI Calculator (Global USD + India INR)
+    let curr = "USD";
+    const slLeads = document.getElementById("slLeads");
+    const slTicket = document.getElementById("slTicket");
+
+    function updateRoi() {
+      const leads = parseInt(slLeads.value, 10);
+      const rawTicket = parseInt(slTicket.value, 10);
+      const ticket = curr === "USD" ? rawTicket : rawTicket * 25;
+      document.getElementById("lblLeads").textContent = `${leads} / day`;
+      document.getElementById("lblTicket").textContent = curr === "USD" ? `$${ticket.toLocaleString()}` : `₹${ticket.toLocaleString("en-IN")}`;
+      // Assume 7% incremental closed leads per month from instant 0.8s response
+      const monthly = Math.round(leads * 30 * 0.07 * ticket);
+      document.getElementById("roiVal").textContent = curr === "USD"
+        ? `$${monthly.toLocaleString()} / mo`
+        : `₹${monthly.toLocaleString("en-IN")} / mo`;
+    }
+
+    document.querySelectorAll("#currToggle .curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#currToggle .curr-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        curr = btn.dataset.curr;
+        updateRoi();
+      });
+    });
+    slLeads.addEventListener("input", updateRoi);
+    slTicket.addEventListener("input", updateRoi);
+    updateRoi();
+
+    // Animated Workflow Node Canvas
+    const flowCanvas = document.getElementById("flowCanvas");
+    const fCtx = flowCanvas.getContext("2d");
+    let fSize = { w: 1100, h: 240 };
+    function resizeFlow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const r = flowCanvas.getBoundingClientRect();
+      flowCanvas.width = Math.max(1, Math.round(r.width * dpr));
+      flowCanvas.height = Math.max(1, Math.round(r.height * dpr));
+      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fSize = { w: r.width, h: r.height };
+    }
+    window.addEventListener("resize", resizeFlow);
+    resizeFlow();
+    document.getElementById("pulseDemoBtn").addEventListener("click", () => {
+      pulseBoost = 1.0;
+      runBotReply("ig", "Commented \"INFO\" on Reel", INDUSTRIES[currentInd].igTriggers[0][1]);
+    });
+
+    function drawFlow(now) {
+      const { w, h } = fSize;
+      const t = now * 0.001;
+      pulseBoost = Math.max(0, pulseBoost - 0.012);
+      fCtx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      fCtx.strokeStyle = "rgba(148,163,184,0.07)"; fCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 32) { fCtx.beginPath(); fCtx.moveTo(x, 0); fCtx.lineTo(x, h); fCtx.stroke(); }
+
+      const nodes = [
+        { x: w * 0.13, y: h * 0.5, title: "01 IG COMMENT / DM", sub: "Trigger detected", col: "#e1306c" },
+        { x: w * 0.38, y: h * 0.5, title: "02 AI REPLY (0.8s)", sub: "Qualifies & quotes", col: "#38bdf8" },
+        { x: w * 0.63, y: h * 0.5, title: "03 WHATSAPP HANDOFF", sub: "Sends slot & pay link", col: "#22c55e" },
+        { x: w * 0.87, y: h * 0.5, title: "04 BOOKED IN CRM", sub: "Calendar + Reminder", col: "#f59e0b" }
+      ];
+
+      // Draw connecting glowing pipes + moving data packets
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const a = nodes[i], b = nodes[i + 1];
+        fCtx.strokeStyle = "rgba(148,163,184,0.28)"; fCtx.lineWidth = 2.5;
+        fCtx.beginPath(); fCtx.moveTo(a.x, a.y); fCtx.lineTo(b.x, b.y); fCtx.stroke();
+
+        const p = (t * (0.65 + pulseBoost * 0.9) + i * 0.33) % 1;
+        const px = a.x + (b.x - a.x) * p;
+        fCtx.save();
+        fCtx.globalAlpha = 0.28;
+        fCtx.fillStyle = b.col;
+        fCtx.beginPath(); fCtx.arc(px, a.y, 11 + pulseBoost * 4, 0, Math.PI * 2); fCtx.fill();
+        fCtx.globalAlpha = 1;
+        fCtx.beginPath(); fCtx.arc(px, a.y, 5.5 + pulseBoost * 2, 0, Math.PI * 2); fCtx.fill();
+        fCtx.restore();
+      }
+
+      // Draw node cards
+      const nw = Math.min(205, w * 0.21), nh = 84;
+      nodes.forEach((n) => {
+        fCtx.save();
+        fCtx.fillStyle = "#141d31";
+        fCtx.strokeStyle = n.col; fCtx.lineWidth = 1.6 + pulseBoost * 0.8;
+        fCtx.beginPath(); fCtx.roundRect(n.x - nw / 2, n.y - nh / 2, nw, nh, 16); fCtx.fill(); fCtx.stroke();
+        fCtx.fillStyle = n.col; fCtx.font = "800 11px 'Plus Jakarta Sans', sans-serif"; fCtx.textAlign = "center";
+        fCtx.fillText(n.title, n.x, n.y - 8);
+        fCtx.fillStyle = "#cbd5e1"; fCtx.font = "500 12px 'Plus Jakarta Sans', sans-serif";
+        fCtx.fillText(n.sub, n.x, n.y + 15);
+        fCtx.restore();
+      });
+
+      if (flowVisible && !document.hidden) flowRaf = requestAnimationFrame(drawFlow);
+      else flowRaf = null;
+    }
+    let flowVisible = true, flowRaf = null;
+    const startFlow = () => { if (!flowRaf && flowVisible && !document.hidden) flowRaf = requestAnimationFrame(drawFlow); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { flowVisible = es[0].isIntersecting; if (flowVisible) startFlow(); }).observe(flowCanvas);
+    }
+    document.addEventListener("visibilitychange", startFlow);
+    startFlow();
+  </script>
+</body>
+</html>

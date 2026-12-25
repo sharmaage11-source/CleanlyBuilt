@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zafran — Origins of Kashmir Saffron | Interactive Scrollytelling by CleanlyBuilt</title>
+<meta name="description" content="Organic visual storytelling website tracing Kashmiri Mongra saffron from golden-hour valley blooms and living soil to hand-harvested crimson threads and GI-certified purity." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --soil: #23160f;
+    --umber: #673d27;
+    --cream: #ebe3d5;
+    --alabaster: #f7f4ee;
+    --ink: #221d1a;
+    --crimson: #b51d32;
+    --saffron: #e69228;
+    --violet: #7e52a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--soil);
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+    padding: 18px 34px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: color 0.35s ease;
+  }
+  .nav.on-light { color: var(--ink); }
+  .brand-script {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 26px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .nav-links a { color: inherit; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    text-decoration: none;
+    background: #ff4d00; color: #fff;
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  }
+
+  /* Continuous 4-Chapter Scroll-Driven Organic Storytelling Track */
+  .story-track {
+    position: relative;
+    height: 460vh;
+  }
+  .story-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+  }
+  #storyCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  }
+  .story-copy-layer {
+    position: absolute; inset: 0; z-index: 5;
+    pointer-events: none;
+    display: flex; align-items: center;
+    padding: 0 7vw;
+  }
+  .story-block {
+    max-width: 470px;
+    transition: opacity 0.35s ease, transform 0.45s ease;
+  }
+  .story-block.align-center { margin: 0 auto; text-align: center; max-width: 680px; }
+  .story-block.align-right { margin-left: auto; text-align: left; }
+  .story-block.align-left { margin-right: auto; text-align: left; }
+  .story-block.align-top-left { margin-right: auto; align-self: flex-start; margin-top: 15vh; }
+
+  .story-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    margin-bottom: 12px; opacity: 0.85;
+  }
+  .story-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    margin-bottom: 16px;
+  }
+  .story-title em { font-style: italic; }
+  .story-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    opacity: 0.9;
+  }
+  .chapter-meter {
+    position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+    z-index: 8; display: flex; flex-direction: column; gap: 12px;
+  }
+  .meter-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.32); transition: all 0.25s ease;
+  }
+  .meter-dot.active { background: #f5b952; transform: scale(1.55); box-shadow: 0 0 12px #f5b952; }
+
+  /* Chapter 5: Airy Alabaster Commitment & Certification Collage */
+  .purity-section {
+    position: relative;
+    background: var(--alabaster);
+    color: var(--ink);
+    padding: 120px 7vw 96px;
+    overflow: hidden;
+  }
+  .purity-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .purity-center { text-align: center; padding: 12px; }
+  .purity-center .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--crimson); margin-bottom: 16px;
+  }
+  .purity-center h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 600; line-height: 1.12; margin-bottom: 18px;
+  }
+  .purity-center p {
+    font-size: 0.94rem; line-height: 1.68; color: #574c45; margin-bottom: 28px;
+  }
+  .order-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    background: var(--ink); color: #fff;
+    padding: 14px 28px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .order-btn:hover { background: var(--crimson); transform: translateY(-2px); }
+
+  .collage-col { display: flex; flex-direction: column; gap: 22px; }
+  .cert-card {
+    background: #ffffff;
+    border: 1px solid #e6ded0;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(34, 29, 26, 0.06);
+  }
+  .cert-seal {
+    width: 66px; height: 66px; border-radius: 50%;
+    border: 1.5px dashed var(--saffron);
+    background: #fdf6e9;
+    color: var(--crimson);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.9rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .cert-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.35rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .cert-card p { font-size: 0.82rem; line-height: 1.55; color: #63574f; }
+
+  .harvest-tile {
+    border-radius: 22px;
+    padding: 24px;
+    color: #fff;
+    background: linear-gradient(145deg, #75222f, #3b1318);
+    box-shadow: 0 18px 40px rgba(59, 19, 24, 0.16);
+  }
+  .harvest-tile.earth { background: linear-gradient(145deg, #7c4a2d, #3a2113); }
+  .harvest-tile small { display: block; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #f6cd7d; margin-bottom: 8px; }
+  .harvest-tile strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; font-weight: 600; line-height: 1.15; margin-bottom: 6px; }
+  .harvest-tile span { font-size: 0.8rem; opacity: 0.85; }
+
+  .purity-foot {
+    max-width: 1120px; margin: 72px auto 0; padding-top: 24px;
+    border-top: 1px solid #e2d9ca;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 0.78rem; color: #6b5f56;
+  }
+  .purity-foot a { color: #ff4d00; text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .purity-inner { grid-template-columns: 1fr; }
+    .story-block { max-width: 90vw; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav" id="topNav">
+    <div class="brand-script">Zafran Valley</div>
+    <nav class="nav-links">
+      <a href="#story">Origins</a>
+      <a href="#purity">Naturally</a>
+      <a href="#purity">Purity</a>
+    </nav>
+    <a href="https://cleanlybuilt.in/quote.html" target="_blank" rel="noopener noreferrer" class="nav-cta">Built by CleanlyBuilt →</a>
+  </header>
+
+  <section class="story-track" id="story">
+    <div class="story-sticky">
+      <canvas id="storyCanvas"></canvas>
+      <div class="story-copy-layer">
+        <div class="story-block align-center" id="storyBlock">
+          <div class="story-eyebrow" id="stEyebrow">PAMPORE, KASHMIR &bull; 1,600M ELEVATION</div>
+          <h1 class="story-title" id="stTitle"><em>Zafran</em> — Pure Gold<br />Born of Autumn Mist.</h1>
+          <p class="story-text" id="stText">Scroll gently through the living story of single-origin Kashmiri saffron — from purple crocus fields at sunrise to luminous crimson threads.</p>
+        </div>
+      </div>
+      <div class="chapter-meter" id="chapterMeter">
+        <span class="meter-dot active"></span>
+        <span class="meter-dot"></span>
+        <span class="meter-dot"></span>
+        <span class="meter-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="purity-section" id="purity">
+    <div class="purity-inner">
+      <div class="collage-col">
+        <div class="cert-card">
+          <div class="cert-seal">GI TAG<br/>KASHMIR</div>
+          <h3>Geographical Indication</h3>
+          <p>Traceable directly to family-owned Karewa highlands in Pampore with batch harvest verification.</p>
+        </div>
+        <div class="harvest-tile">
+          <small>HARVEST RATIO</small>
+          <strong>150,000 Blooms = 1 kg</strong>
+          <span>Hand-plucked before dawn so sunlight never dulls the crimson crocin pigment.</span>
+        </div>
+      </div>
+
+      <div class="purity-center">
+        <span class="tag">Our Commitment</span>
+        <h2>Zafran Valley is committed to the highest standards of purity, soil regeneration &amp; dignity.</h2>
+        <p>Every glass apothecary jar contains 100% pure Mongra Grade A+ crimson stigmas — zero yellow styles, zero artificial dyes, fair-trade direct from grower cooperatives.</p>
+        <a href="https://wa.me/918744882317?text=Hi%20CleanlyBuilt!%20I%20loved%20the%20ZAFRAN%20organic%20storytelling%20website%20and%20want%20one%20for%20my%20brand." target="_blank" rel="noopener noreferrer" class="order-btn">Reserve Harvest Tin on WhatsApp →</a>
+      </div>
+
+      <div class="collage-col">
+        <div class="harvest-tile earth">
+          <small>ISO 3632 LAB TESTED</small>
+          <strong>Crocin 265+ Grade A+</strong>
+          <span>Verified deepest aroma (safranal) &amp; pure golden-amber infusion strength.</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-seal">100%<br/>ORGANIC</div>
+          <h3>Living Soil Grown</h3>
+          <p>Zero synthetic pesticides, rain-fed Himalayan terraces, and 100% plastic-free heirloom packaging.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="purity-foot">
+      <span>Zafran Valley — Organic Storytelling Concept</span>
+      <span>Crafted by <a href="https://cleanlybuilt.in" target="_blank" rel="noopener noreferrer">CleanlyBuilt.in</a></span>
+    </div>
+  </section>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const canvas = document.getElementById("storyCanvas");
+const ctx = canvas.getContext("2d");
+const track = document.getElementById("story");
+const topNav = document.getElementById("topNav");
+const block = document.getElementById("storyBlock");
+const stEyebrow = document.getElementById("stEyebrow");
+const stTitle = document.getElementById("stTitle");
+const stText = document.getElementById("stText");
+const dots = Array.from(document.querySelectorAll(".meter-dot"));
+
+const SPORES = Array.from({ length: 42 }, (_, i) => ({
+  a: (i / 42) * Math.PI * 2,
+  r: 40 + (i % 7) * 28,
+  sp: 0.4 + (i % 5) * 0.2,
+  sz: 2 + (i % 3) * 1.5
+}));
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(canvas.clientWidth * dpr);
+  canvas.height = Math.floor(canvas.clientHeight * dpr);
+}
+window.addEventListener("resize", resize, { passive: true });
+resize();
+
+function drawCrocusFlower(g, cx, cy, sc, rot) {
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(rot);
+  g.scale(sc, sc);
+  // 6 violet saffron petals
+  const petals = [-0.72, 0.72, -0.38, 0.38, -0.14, 0.14];
+  petals.forEach((ang, idx) => {
+    g.save();
+    g.rotate(ang);
+    const pg = g.createLinearGradient(0, 0, 0, -96);
+    pg.addColorStop(0, "#4c1d70");
+    pg.addColorStop(0.55, idx % 2 === 0 ? "#8a56b5" : "#a876cf");
+    pg.addColorStop(1, "#e1c4f7");
+    g.fillStyle = pg;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(26, -42, 0, -98);
+    g.quadraticCurveTo(-26, -42, 0, 0);
+    g.fill();
+    g.restore();
+  });
+  // 3 Iconic Glowing Crimson Saffron Stigmas!
+  [-0.24, 0, 0.24].forEach((a) => {
+    g.save(); g.rotate(a);
+    g.strokeStyle = "#d9162d"; g.lineWidth = 4.2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, -10); g.quadraticCurveTo(a * 42, -56, a * 70, -108); g.stroke();
+    g.fillStyle = "#ff4d00";
+    g.beginPath(); g.arc(a * 70, -108, 4.5, 0, Math.PI * 2); g.fill();
+    g.restore();
+  });
+  g.restore();
+}
+
+let prog = 0;
+let lastChapter = -1;
+
+function updateCopy(ch) {
+  if (ch === lastChapter) return;
+  lastChapter = ch;
+  dots.forEach((d, i) => d.classList.toggle("active", i === ch));
+  topNav.classList.toggle("on-light", ch === 3);
+
+  if (ch === 0) {
+    block.className = "story-block align-center";
+    block.style.color = "#ffffff";
+    stEyebrow.textContent = "PAMPORE, KASHMIR • 1,600M ELEVATION";
+    stTitle.innerHTML = "<em>Zafran</em> — Pure Gold<br />Born of Autumn Mist.";
+    stText.textContent = "Scroll gently through the living story of single-origin Kashmiri saffron — from purple crocus fields at sunrise to luminous crimson threads.";
+  } else if (ch === 1) {
+    block.className = "story-block align-right";
+    block.style.color = "#ffffff";
+    stEyebrow.textContent = "01 / LIVING SOIL";
+    stTitle.innerHTML = "Exceptional saffron<br />from the <em>very start.</em>";
+    stText.textContent = "Organically grown in mineral-rich Kashmiri Karewa earth. Rooted in living soil without synthetic chemicals or forced irrigation.";
+  } else if (ch === 2) {
+    block.className = "story-block align-left";
+    block.style.color = "#fff7eb";
+    stEyebrow.textContent = "02 / DAWN HARVEST";
+    stTitle.innerHTML = "Purity begins<br />with <em>three threads.</em>";
+    stText.textContent = "Each violet saffron crocus blooms for only two weeks a year — yielding exactly three hand-separated crimson Mongra stigmas.";
+  } else {
+    block.className = "story-block align-top-left";
+    block.style.color = "#231914";
+    stEyebrow.textContent = "03 / LIQUID GOLD INFUSION";
+    stTitle.innerHTML = "This harvest is<br /><em>true to nature.</em>";
+    stText.textContent = "As every thread unfurls, pure crocin radiates into luminous liquid gold — fair trade, safe harvests, dignity for every grower.";
+  }
+}
+
+function drawStory(t) {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  if (prog < 0.26) {
+    // CHAPTER 1: GOLDEN-HOUR KASHMIR VALLEY + FOREGROUND PARALLAX CROCUS BLOOMS
+    updateCopy(0);
+    const p = prog / 0.26;
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#3b2330");
+    sky.addColorStop(0.38, "#c26d42");
+    sky.addColorStop(0.65, "#f5be74");
+    sky.addColorStop(0.7, "#3a452b");
+    sky.addColorStop(1, "#1e2618");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+    // Golden-hour sun glow
+    const sun = ctx.createRadialGradient(w * 0.5, h * 0.52, 20, w * 0.5, h * 0.52, w * 0.48);
+    sun.addColorStop(0, "rgba(255, 245, 205, 0.85)");
+    sun.addColorStop(0.5, "rgba(245, 168, 72, 0.35)");
+    sun.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+
+    // Distant Himalayan ridges
+    ctx.fillStyle = "rgba(62, 42, 54, 0.65)";
+    ctx.beginPath(); ctx.moveTo(0, h * 0.68);
+    ctx.lineTo(w * 0.22, h * 0.44); ctx.lineTo(w * 0.48, h * 0.58);
+    ctx.lineTo(w * 0.76, h * 0.4); ctx.lineTo(w, h * 0.62); ctx.lineTo(w, h * 0.72); ctx.lineTo(0, h * 0.72);
+    ctx.fill();
+
+    // Rolling saffron field rows
+    ctx.fillStyle = "#2b331e";
+    ctx.fillRect(0, h * 0.66, w, h * 0.34);
+
+    // Depth-layered foreground saffron crocus blooms rising in parallax as user scrolls!
+    const rise = p * h * 0.42;
+    const scBase = Math.min(w, h) / 760;
+    drawCrocusFlower(ctx, w * 0.16, h * 0.96 - rise * 1.15, scBase * 1.45, -0.18 + Math.sin(t) * 0.04);
+    drawCrocusFlower(ctx, w * 0.84, h * 0.92 - rise * 0.95, scBase * 1.35, 0.2 + Math.cos(t * 0.9) * 0.04);
+    drawCrocusFlower(ctx, w * 0.5, h * 1.06 - rise * 1.35, scBase * 1.15, Math.sin(t * 0.8) * 0.03);
+  } else if (prog < 0.52) {
+    // CHAPTER 2: LIVING SOIL MACRO + GLOWING GOLDEN PARTICLE AURA
+    updateCopy(1);
+    const p = (prog - 0.26) / 0.26;
+    const bg = ctx.createRadialGradient(w * 0.36, h * 0.58, 30, w * 0.38, h * 0.55, w * 0.75);
+    bg.addColorStop(0, "#4a2c1c");
+    bg.addColorStop(0.55, "#26160e");
+    bg.addColorStop(1, "#120a07");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Living dark earth mound
+    const soilY = h * 0.74;
+    ctx.fillStyle = "#190e09";
+    ctx.beginPath(); ctx.moveTo(0, soilY + 30);
+    ctx.quadraticCurveTo(w * 0.35, soilY - 45, w, soilY + 40);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    // Sprouting emerald stem & golden glowing root halo!
+    const sx = w * 0.35, sy = soilY;
+    const aura = ctx.createRadialGradient(sx, sy - 20, 10, sx, sy - 20, 210);
+    aura.addColorStop(0, "rgba(245, 185, 82, 0.45)");
+    aura.addColorStop(1, "rgba(245, 185, 82, 0)");
+    ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(sx, sy - 20, 210, 0, Math.PI * 2); ctx.fill();
+
+    // Growing stem + leaf shoots
+    const stemH = lerp(120, 250, p) * (h / 800);
+    ctx.strokeStyle = "#76a355"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx - 18, sy - stemH * 0.5, sx, sy - stemH); ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(sx, sy - stemH * 0.35); ctx.quadraticCurveTo(sx - 56, sy - stemH * 0.68, sx - 76, sy - stemH * 0.85); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx, sy - stemH * 0.45); ctx.quadraticCurveTo(sx + 54, sy - stemH * 0.72, sx + 72, sy - stemH * 0.9); ctx.stroke();
+
+    // Pulsing golden soil spore particles orbiting the stem base!
+    SPORES.forEach((sp, i) => {
+      const ang = sp.a + t * sp.sp;
+      const px = sx + Math.cos(ang) * sp.r * (1 + p * 0.35);
+      const py = sy - 35 + Math.sin(ang) * sp.r * 0.55 - ((t * 24 + i * 11) % 70);
+      ctx.fillStyle = `rgba(255, 224, 138, ${0.4 + 0.5 * Math.sin(t * 3 + i)})`;
+      ctx.beginPath(); ctx.arc(px, py, sp.sz, 0, Math.PI * 2); ctx.fill();
+    });
+  } else if (prog < 0.74) {
+    // CHAPTER 3: WARM TERRACOTTA STUDIO MACRO — SINGLE CRIMSON SAFFRON BLOOM
+    updateCopy(2);
+    const p = (prog - 0.52) / 0.22;
+    const bg = ctx.createRadialGradient(w * 0.62, h * 0.52, 40, w * 0.6, h * 0.5, w * 0.72);
+    bg.addColorStop(0, "#8f5436");
+    bg.addColorStop(0.55, "#59301e");
+    bg.addColorStop(1, "#2e170e");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Rim-lit macro bloom right-of-center scaling smoothly!
+    const sc = (Math.min(w, h) / 480) * lerp(1.0, 1.24, p);
+    drawCrocusFlower(ctx, w * 0.64, h * 0.74, sc, Math.sin(t * 0.7) * 0.05);
+  } else {
+    // CHAPTER 4: SCROLL-DRIVEN RADIAL SAFFRON THREAD LOOM -> GOLDEN SILK CANOPY!
+    // (Directly inspired by Love Always's viral cotton-boll-to-fabric weave!)
+    updateCopy(3);
+    const p = clamp((prog - 0.74) / 0.26);
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, "#f2ebe0");
+    bg.addColorStop(1, "#e6d8c3");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Expanding horizontal woven golden-saffron silk canopy across the top!
+    const bandH = lerp(h * 0.1, h * 0.36, p);
+    const cg = ctx.createLinearGradient(0, 0, w, bandH);
+    cg.addColorStop(0, "#d97706");
+    cg.addColorStop(0.45, "#f5b952");
+    cg.addColorStop(0.75, "#c92a3e");
+    cg.addColorStop(1, "#e08e26");
+    ctx.fillStyle = cg;
+    ctx.fillRect(0, 0, w, bandH);
+
+    // Fine horizontal woven warp texture inside the golden canopy
+    ctx.strokeStyle = "rgba(255, 250, 235, 0.26)";
+    ctx.lineWidth = 1.5;
+    for (let wy = 8; wy < bandH; wy += 9) {
+      ctx.beginPath(); ctx.moveTo(0, wy); ctx.lineTo(w, wy); ctx.stroke();
+    }
+
+    // Dozens of luminous crimson & gold threads fanning upward in a V-shaped radial loom from the bottom bloom!
+    const originX = w * 0.5, originY = h * 0.86;
+    const threadCount = 54;
+    for (let i = 0; i < threadCount; i++) {
+      const frac = i / (threadCount - 1);
+      const topX = lerp(w * 0.04, w * 0.96, frac);
+      const wave = Math.sin(t * 2.2 + i * 0.45) * 14 * (1 - p * 0.4);
+      const col = i % 3 === 0 ? "rgba(181, 29, 50, 0.58)" : (i % 3 === 1 ? "rgba(230, 146, 40, 0.62)" : "rgba(255, 255, 255, 0.72)");
+      ctx.strokeStyle = col;
+      ctx.lineWidth = i % 4 === 0 ? 2.6 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(originX + (frac - 0.5) * 44, originY - 26);
+      ctx.quadraticCurveTo(lerp(originX, topX, 0.48) + wave, lerp(originY, bandH, 0.5), topX, bandH);
+      ctx.stroke();
+    }
+
+    // Anchored saffron crocus bloom at bottom-center feeding the loom!
+    const sc = Math.min(w, h) / 680;
+    drawCrocusFlower(ctx, originX, originY + 26, sc * 1.18, Math.sin(t) * 0.03);
+  }
+}
+
+function onScroll() {
+  const r = track.getBoundingClientRect();
+  prog = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+function loop(ms) {
+  drawStory(ms * 0.001);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

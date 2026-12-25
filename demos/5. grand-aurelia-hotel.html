@@ -3,266 +3,1239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE GRAND AURELIA — Luxury Hotel &amp; Resort Suite Preview | CleanlyBuilt</title>
-  <meta name="description" content="Interactive luxury hotel & resort website concept by CleanlyBuilt — look through a panoramic suite arch window and switch Morning Mist, Golden Sunset, and Starry Bonfire Night live." />
+  <title>THE GRAND AURELIA — Real Suites, 360° Inside Room Tours &amp; Live Booking | CleanlyBuilt</title>
+  <meta name="description" content="Luxury 5-star hotel & resort website concept by CleanlyBuilt — click any suite or facility to step inside a real 360-degree cursor-rotatable room viewer (Suites, Grand Lobby, Gym, Game Room, Banquet Hall & Indoor Pool), plus live floor-wing availability and add-ons." />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1218;
-      --ink: #faf6ee;
-      --gold: #e6bf73;
-      --line: rgba(250, 246, 238, 0.14);
+      --bg: #0e1014;
+      --surface: #161920;
+      --surface-2: #1d212b;
+      --cream: #f7f4ee;
+      --ink: #f5f2eb;
+      --muted: #a6aab5;
+      --gold: #e2bd72;
+      --gold-soft: rgba(226, 189, 114, 0.14);
+      --green: #4ade80;
+      --line: rgba(245, 242, 235, 0.11);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
 
-    /* Full-Screen Panoramic Suite Window Canvas */
-    #hotelCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
-
+    /* Sticky Luxury Header */
     .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between; padding: 16px 36px;
-      background: linear-gradient(180deg, rgba(10,12,18,0.72) 0%, rgba(10,12,18,0) 100%);
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 32px;
+      background: rgba(14, 16, 20, 0.94);
+      border-bottom: 1px solid var(--line);
     }
-    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: 0.14em; color: #fff; text-decoration: none; }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: 0.16em;
+      color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 22px; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.16s; }
+    .nav-links a:hover { color: var(--gold); }
     .cb-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
-      background: rgba(15,18,24,0.72); border: 1px solid rgba(255,77,0,0.55); color: #fff;
-      text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700; backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 999px;
+      background: var(--gold); color: #161108; text-decoration: none;
+      font-size: 0.75rem; font-weight: 800;
     }
-    .cb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d00; }
 
-    /* Center Floating Editorial Title & Mood Switcher */
-    .overlay {
-      position: relative; z-index: 10; min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-      padding: 86px 24px 26px; text-align: center; pointer-events: none;
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 32px 54px; }
+
+    /* Hero Header */
+    .hero-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .hero-copy { max-width: 720px; pointer-events: auto; }
-    .kicker { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); font-weight: 700; display: block; margin-bottom: 8px; }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 0.98; text-shadow: 0 12px 36px rgba(0,0,0,0.55); margin-bottom: 14px; }
+    .kicker {
+      display: block; font-size: 0.69rem; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 3.8vw, 3.25rem); font-weight: 600; line-height: 1.03;
+    }
     h1 em { font-style: italic; color: var(--gold); }
+    .hero-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .space-tab {
+      padding: 8px 15px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--muted); font-family: inherit; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s;
+    }
+    .space-tab:hover { border-color: var(--gold); color: var(--ink); }
+    .space-tab.active { background: var(--gold); color: #161108; border-color: var(--gold); }
 
-    .mood-pills {
-      display: inline-flex; gap: 8px; padding: 6px; border-radius: 999px;
-      background: rgba(12, 15, 22, 0.72); border: 1px solid var(--line); backdrop-filter: blur(12px); flex-wrap: wrap; justify-content: center;
+    /* Main Workspace Grid: Left Real Suite Stage + Right Live Booking & Floor-Wing Availability */
+    .suite-grid {
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.82fr);
+      gap: 24px; align-items: start;
     }
-    .mood-btn {
-      padding: 9px 16px; border-radius: 999px; border: none; background: transparent; color: rgba(255,255,255,0.78);
-      font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .mood-btn.active { background: var(--gold); color: #161006; }
 
-    /* Bottom Floating Glass Hotel Suite Booking Bar */
-    .book-bar {
-      pointer-events: auto; width: 100%; max-width: 940px;
-      padding: 16px 20px; border-radius: 24px;
-      background: rgba(14, 17, 24, 0.82); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(16px);
-      display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 14px; align-items: center; text-align: left;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    /* Real Photo Stage */
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
     }
-    .b-field label { display: block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 700; }
-    .b-field select, .b-field input {
-      width: 100%; background: rgba(255,255,255,0.08); border: 1px solid var(--line); border-radius: 10px;
-      padding: 9px 10px; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 600; outline: none;
+    .photo-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 10.2; overflow: hidden; background: #0a0c10;
+      cursor: pointer;
     }
-    .b-field select option { background: #141720; color: #fff; }
-    .book-cta {
-      padding: 14px 22px; border-radius: 14px; border: none; background: linear-gradient(135deg, #e6bf73, #c48e31);
-      color: #171005; font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    .photo-box:hover img { transform: scale(1.03); }
+    .tour-cta-float {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.84); border: 1.5px solid var(--gold);
+      color: var(--gold); font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer; z-index: 6;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      transition: background 0.18s, color 0.18s, transform 0.18s;
     }
-    .credit { font-size: 0.72rem; color: rgba(255,255,255,0.65); margin-top: 10px; pointer-events: auto; }
+    .photo-box:hover .tour-cta-float, .tour-cta-float:hover {
+      background: var(--gold); color: #161108; transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    /* True 360° × 180° Inside-the-Room Interactive Sphere Viewer Modal */
+    .tour-modal {
+      position: fixed; inset: 0; z-index: 90;
+      background: #07090d;
+      display: none; flex-direction: column;
+      overflow: hidden;
+    }
+    .tour-modal.open { display: flex; }
+
+    .tour-viewport {
+      position: relative; flex: 1; width: 100%; height: 100%;
+      overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+      background: #0a0d13;
+    }
+    .tour-viewport:active { cursor: grabbing; }
+    #panoCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .pano-fallback {
+      position: absolute; inset: 0; display: none;
+      background-repeat: repeat-x; background-size: auto 155%;
+      background-position: 0px 50%;
+      will-change: background-position;
+    }
+    .pano-fallback.active { display: block; }
+
+    .tour-top-hud {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 12;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      padding: 18px 24px 28px;
+      background: linear-gradient(180deg, rgba(7,9,13,0.86) 0%, rgba(7,9,13,0.42) 60%, transparent 100%);
+      pointer-events: none;
+    }
+    .tour-top-hud > * { pointer-events: auto; }
+    .tour-top-hud small {
+      display: block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+    }
+    .tour-top-hud h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 2.15rem); color: #fff; line-height: 1.05;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+    .tour-sub-line {
+      font-size: 0.74rem; color: rgba(245,242,235,0.82); margin-top: 3px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+    .tour-head-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .tour-pill-btn {
+      padding: 8px 13px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.88); border: 1px solid rgba(245,242,235,0.22);
+      color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .tour-pill-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .tour-pill-btn.active { background: var(--gold); color: #161108; border-color: var(--gold); }
+    .compass-badge {
+      padding: 8px 13px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.9); border: 1px solid rgba(226, 189, 114, 0.45);
+      color: var(--gold); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-close {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(245,242,235,0.25);
+      background: rgba(14, 16, 20, 0.9); color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+    .tour-close:hover { background: var(--gold); color: #161108; border-color: var(--gold); }
+
+    .tour-drag-hint {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 10; pointer-events: none;
+      padding: 11px 20px; border-radius: 999px;
+      background: rgba(10, 12, 16, 0.78); border: 1.5px solid rgba(226, 189, 114, 0.65);
+      color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+      transition: opacity 0.4s ease;
+    }
+    .tour-drag-hint.hidden { opacity: 0; }
+    .tour-drag-hint span { color: var(--gold); font-weight: 800; }
+
+    .tour-loader {
+      position: absolute; inset: 0; z-index: 11;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+      background: rgba(8, 10, 14, 0.72); color: var(--gold); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .tour-loader.show { display: flex; }
+    .tour-spin {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2.5px solid rgba(226, 189, 114, 0.25); border-top-color: var(--gold);
+      animation: tspin 0.75s linear infinite;
+    }
+    @keyframes tspin { to { transform: rotate(360deg); } }
+
+    .tour-bottom-dock {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 12;
+      padding: 26px 20px 16px;
+      background: linear-gradient(0deg, rgba(7,9,13,0.92) 0%, rgba(7,9,13,0.56) 65%, transparent 100%);
+      pointer-events: none;
+    }
+    .tour-thumbs {
+      pointer-events: auto;
+      max-width: 1260px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+    }
+    .tour-thumbs::-webkit-scrollbar { display: none; }
+    .t-thumb {
+      display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+      padding: 4px 10px 4px 4px; border-radius: 12px;
+      background: rgba(16, 19, 26, 0.9); border: 1.5px solid rgba(245,242,235,0.16);
+      color: var(--muted); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      transition: border-color 0.16s, background 0.16s, color 0.16s;
+    }
+    .t-thumb:hover { border-color: rgba(226, 189, 114, 0.55); color: #fff; }
+    .t-thumb.active { border-color: var(--gold); color: #161108; background: var(--gold); }
+    .t-thumb img { width: 34px; height: 24px; border-radius: 7px; object-fit: cover; }
+
+    .fac-img-wrap { cursor: pointer; }
+    .fac-3d-chip {
+      position: absolute; bottom: 10px; right: 12px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.88); border: 1px solid rgba(226, 189, 114, 0.55);
+      color: var(--gold); font-size: 0.67rem; font-weight: 800; pointer-events: none;
+    }
+    .photo-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s ease, opacity 0.24s ease;
+    }
+    .photo-box img.fading { opacity: 0.35; }
+    .photo-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10,12,16,0.34) 0%, transparent 28%, transparent 62%, rgba(10,12,16,0.88) 100%);
+    }
+    .photo-badge-tl {
+      position: absolute; top: 16px; left: 16px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.84); border: 1px solid rgba(226, 189, 114, 0.4);
+      font-size: 0.71rem; font-weight: 700; color: var(--gold); letter-spacing: 0.08em;
+    }
+    .photo-badge-tr {
+      position: absolute; top: 16px; right: 16px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.84); border: 1px solid var(--line);
+      font-size: 0.71rem; font-weight: 700; color: #fff;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .photo-bottom {
+      position: absolute; bottom: 16px; left: 18px; right: 18px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .photo-bottom h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem; font-weight: 700; line-height: 1.05; color: #fff;
+    }
+    .photo-bottom p { font-size: 0.78rem; color: rgba(245,242,235,0.82); margin-top: 3px; }
+    .rate-pill {
+      padding: 9px 15px; border-radius: 14px;
+      background: rgba(14, 16, 20, 0.86); border: 1px solid rgba(226, 189, 114, 0.45);
+      text-align: right;
+    }
+    .rate-pill strong { display: block; font-size: 1.15rem; color: var(--gold); }
+    .rate-pill span { font-size: 0.67rem; color: var(--muted); }
+
+    /* Suite Amenities Strip */
+    .amenities-strip {
+      padding: 16px 18px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .am-chip {
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      font-size: 0.72rem; font-weight: 600; color: var(--ink);
+    }
+
+    /* Modern Architectural Floor-Wing Availability Selector (No Basic 1,2,3 Numbers!) */
+    .wing-box {
+      padding: 16px 18px; border-top: 1px solid var(--line);
+      background: #12151c;
+    }
+    .wing-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .wing-head small {
+      display: block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .wing-head strong { font-size: 0.86rem; color: #fff; }
+    .demand-pill {
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(226, 189, 114, 0.15); border: 1px solid rgba(226, 189, 114, 0.4);
+      font-size: 0.69rem; font-weight: 700; color: var(--gold);
+    }
+    .demand-meter {
+      height: 5px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      overflow: hidden; margin-bottom: 13px;
+    }
+    .demand-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #c9973b, #f3d287);
+      transition: width 0.35s ease;
+    }
+    .wing-slots {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+    }
+    .wing-slot {
+      padding: 9px 6px; border-radius: 11px; text-align: center;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      font-family: inherit; transition: all 0.18s;
+    }
+    .wing-slot.reserved {
+      opacity: 0.35; cursor: not-allowed; color: var(--muted);
+    }
+    .wing-slot.open {
+      cursor: pointer; border-color: rgba(226, 189, 114, 0.45);
+      background: rgba(226, 189, 114, 0.09); color: #fff;
+    }
+    .wing-slot.open:hover { background: rgba(226, 189, 114, 0.2); }
+    .wing-slot.selected {
+      background: var(--gold); color: #161108; border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(226, 189, 114, 0.35);
+    }
+    .wing-slot strong { display: block; font-size: 0.72rem; font-weight: 800; }
+    .wing-slot span { display: block; font-size: 0.6rem; margin-top: 2px; opacity: 0.85; }
+    .wing-legend {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.68rem; color: var(--muted); flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Right Panel: Add-Ons & Live Reservation Builder */
+    .book-panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 24px; padding: 20px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .sec-title {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 9px;
+    }
+    .sec-title span {
+      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .sec-title strong { font-size: 0.76rem; color: var(--ink); }
+
+    .stay-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .f-box label {
+      display: block; font-size: 0.66rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px;
+    }
+    .f-box select, .f-box input {
+      width: 100%; padding: 10px 11px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 600; outline: none;
+    }
+    .f-box select:focus, .f-box input:focus { border-color: var(--gold); }
+
+    /* Interactive Add-Ons List */
+    .addons-list { display: grid; gap: 8px; }
+    .addon-btn {
+      width: 100%; padding: 10px 12px; border-radius: 13px;
+      background: var(--surface-2); border: 1.5px solid var(--line);
+      color: var(--ink); font-family: inherit; text-align: left;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .addon-btn:hover { border-color: rgba(226, 189, 114, 0.5); }
+    .addon-btn.active {
+      border-color: var(--gold); background: rgba(226, 189, 114, 0.12);
+    }
+    .addon-btn strong { display: block; font-size: 0.77rem; }
+    .addon-btn span { display: block; font-size: 0.67rem; color: var(--muted); margin-top: 1px; }
+    .addon-price { font-size: 0.75rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+
+    /* Live Total & Confirm CTA */
+    .total-box {
+      padding: 14px 16px; border-radius: 16px;
+      background: #10131a; border: 1px solid rgba(226, 189, 114, 0.28);
+    }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px;
+      font-size: 0.76rem; color: var(--muted);
+    }
+    .total-grand {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--line);
+    }
+    .total-grand span { font-size: 0.76rem; font-weight: 700; color: #fff; }
+    .total-grand strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem; color: var(--gold); line-height: 1;
+    }
+    .cta-reserve {
+      width: 100%; padding: 13px 18px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #e7c47a, #c79438); color: #171106;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+      transition: transform 0.14s, filter 0.14s;
+    }
+    .cta-reserve:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .confirm-pass {
+      display: none; padding: 13px 14px; border-radius: 14px;
+      background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35);
+      font-size: 0.74rem; line-height: 1.55; color: #e2fbe9;
+    }
+    .confirm-pass.show { display: block; }
+
+    /* Section 2: Real Hotel Spaces & Facilities (Lobby, Game Room, Gathering Hall, Gym, Pool) */
+    .facilities-sec {
+      margin-top: 46px; padding-top: 38px; border-top: 1px solid var(--line);
+    }
+    .fac-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .fac-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1.05;
+    }
+    .fac-head p { font-size: 0.82rem; color: var(--muted); max-width: 420px; }
+
+    .fac-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .fac-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+    .fac-card:hover { border-color: rgba(226, 189, 114, 0.5); transform: translateY(-3px); }
+    .fac-card.featured { grid-column: span 2; }
+    .fac-img-wrap { position: relative; height: 225px; overflow: hidden; }
+    .fac-card.featured .fac-img-wrap { height: 245px; }
+    .fac-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fac-tag {
+      position: absolute; top: 12px; left: 12px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(14, 16, 20, 0.84); border: 1px solid rgba(226, 189, 114, 0.4);
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .fac-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .fac-body h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem; font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .fac-body p { font-size: 0.77rem; line-height: 1.55; color: var(--muted); }
+    .fac-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 0.7rem; color: var(--gold); font-weight: 700;
+    }
+    .fac-btn {
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: #fff; font-family: inherit; font-size: 0.69rem; font-weight: 700; cursor: pointer;
+    }
+    .fac-btn:hover { background: var(--gold); color: #161108; border-color: var(--gold); }
+
+    .foot-credit {
+      text-align: center; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--line);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .foot-credit a { color: var(--gold); font-weight: 700; text-decoration: none; }
+
     .toast {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-16px);
-      opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px;
-      background: #e6bf73; color: #161006; font-size: 0.82rem; font-weight: 700; transition: 0.3s; z-index: 40;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px);
+      opacity: 0; pointer-events: none; z-index: 60;
+      padding: 11px 20px; border-radius: 999px;
+      background: var(--gold); color: #161108; font-size: 0.8rem; font-weight: 800;
+      transition: 0.25s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 820px) {
-      .nav { padding: 12px 16px; }
-      .book-bar { grid-template-columns: 1fr; text-align: left; }
-      .hide-xs { display: none; }
+    @media (max-width: 980px) {
+      .suite-grid, .fac-grid { grid-template-columns: 1fr; }
+      .fac-card.featured { grid-column: span 1; }
+      .wing-slots { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { display: none; }
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="hotelCanvas"></canvas>
-
   <header class="nav">
-    <a href="../portfolio.html" class="logo">THE GRAND AURELIA</a>
-    <a href="../quote.html?service=Multi-Page%20Business%20Website" class="cb-pill">
-      <span class="cb-dot"></span>
-      <span><span class="hide-xs">Built by CleanlyBuilt &bull; </span>Want This? Get a Quote &rarr;</span>
-    </a>
+    <a href="../portfolio.html" class="logo">THE GRAND <span>AURELIA</span></a>
+    <nav class="nav-links">
+      <a href="#suites">Real Suites</a>
+      <a href="#facilities">Lobby &amp; Facilities</a>
+      <a href="#suites">Add-Ons &amp; Booking</a>
+    </nav>
+    <a href="../quote.html?service=Business%20Website" class="cb-pill">Built by CleanlyBuilt &rarr;</a>
   </header>
 
-  <main class="overlay">
-    <div class="hero-copy">
-      <span class="kicker">5-Star Lakeview Resort &amp; Heritage Suites • Udaipur &amp; Himalayas</span>
-      <h1>Wake up to <em>Pure Serenity.</em></h1>
-      <div class="mood-pills">
-        <button type="button" class="mood-btn" data-mood="mist">🌫️ Morning Mist</button>
-        <button type="button" class="mood-btn active" data-mood="sunset">🌅 Golden Sunset</button>
-        <button type="button" class="mood-btn" data-mood="night">✨ Starry Bonfire Night</button>
+  <main class="wrap">
+    <!-- SECTION 1: REAL SUITES + MODERN FLOOR-WING AVAILABILITY + ADD-ONS -->
+    <section id="suites">
+      <div class="hero-top">
+        <div>
+          <span class="kicker">5-Star Palace Resort &bull; Udaipur &amp; Goa</span>
+          <h1>Explore real <em>suites &amp; resort spaces.</em></h1>
+        </div>
+        <div class="hero-tabs" id="suiteTabs"></div>
       </div>
-    </div>
 
-    <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
-      <div class="book-bar">
-        <div class="b-field">
-          <label for="suiteSel">Select Luxury Suite</label>
-          <select id="suiteSel">
-            <option value="14500">Lakeview Pavilion Suite — ₹14,500/night</option>
-            <option value="22000">Private Heated-Pool Villa — ₹22,000/night</option>
-            <option value="34000">Maharaja Penthouse — ₹34,000/night</option>
-          </select>
+      <div class="suite-grid">
+        <!-- Left: Real Suite Photo + Amenities + Modern Floor-Wing Availability -->
+        <div class="stage-card">
+          <div class="photo-box" id="suitePhotoTrigger" title="Click to step inside 360° rotatable room view">
+            <img id="suitePhoto" src="./assets/aurelia/suite-villa.jpg" alt="The Grand Aurelia Luxury Suite" />
+            <div class="photo-grad"></div>
+            <button type="button" class="tour-cta-float" id="openSuiteTourBtn">&#x1F310; Step Inside 360&deg; Room View &rarr;</button>
+            <span class="photo-badge-tl" id="suiteFloorBadge">HERITAGE WING &bull; FLOOR 12</span>
+            <span class="photo-badge-tr"><span class="pulse-dot"></span><span id="suiteSizeBadge">920 sq.ft &bull; King Suite</span></span>
+            <div class="photo-bottom">
+              <div>
+                <h2 id="suiteTitle">Royal Heritage Salon Suite</h2>
+                <p id="suiteDesc">Separate tufted parlour, tall draped windows, hand-loomed rugs &amp; 24/7 private butler.</p>
+              </div>
+              <div class="rate-pill">
+                <strong id="suiteNightRate">&#8377;24,500</strong>
+                <span>per night &bull; incl. breakfast</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curated Suite Amenities -->
+          <div class="amenities-strip" id="amenitiesStrip"></div>
+
+          <!-- Modern Visual Floor-Wing Suite Availability (Pick Your Glowing Suite!) -->
+          <div class="wing-box">
+            <div class="wing-head">
+              <div>
+                <small>Live Architectural Wing Occupancy</small>
+                <strong id="wingHeadline">Select an available glowing suite on Floor 12</strong>
+              </div>
+              <span class="demand-pill" id="demandPill">High Demand &bull; 67% Reserved Tonight</span>
+            </div>
+            <div class="demand-meter"><div class="demand-fill" id="demandFill" style="width:67%;"></div></div>
+            <div class="wing-slots" id="wingSlots"></div>
+            <div class="wing-legend">
+              <span id="selectedWingNote">Selected: <strong>Suite 1204 (Corner Balcony)</strong></span>
+              <span>&#9679; Gold = Available Now &nbsp;&bull;&nbsp; Dim = Reserved</span>
+            </div>
+          </div>
         </div>
-        <div class="b-field">
-          <label for="nightsSel">Stay Duration</label>
-          <select id="nightsSel">
-            <option value="1">1 Night</option>
-            <option value="2" selected>2 Nights</option>
-            <option value="3">3 Nights (Save 10%)</option>
-          </select>
-        </div>
-        <div class="b-field">
-          <label>Instant Direct Rate</label>
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;padding:6px 2px;" id="rateVal">₹29,000</div>
-        </div>
-        <button type="button" class="book-cta" id="reserveBtn">Reserve Suite &rarr;</button>
+
+        <!-- Right: Stay Details, Curated Add-Ons & Live Reservation Total -->
+        <aside class="book-panel">
+          <div>
+            <div class="sec-title"><span>01 Stay Preferences</span><strong id="staySummaryTop">2 Nights &bull; 2 Guests</strong></div>
+            <div class="stay-inputs">
+              <div class="f-box">
+                <label for="nightsSel">Nights</label>
+                <select id="nightsSel">
+                  <option value="1">1 Night</option>
+                  <option value="2" selected>2 Nights</option>
+                  <option value="3">3 Nights</option>
+                  <option value="5">5 Nights (Resort Retreat)</option>
+                </select>
+              </div>
+              <div class="f-box">
+                <label for="guestsSel">Guests</label>
+                <select id="guestsSel">
+                  <option value="2 Adults" selected>2 Adults</option>
+                  <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
+                  <option value="4 Adults (Family)">4 Adults (Family)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-title"><span>02 Luxury Stay Add-Ons</span><strong id="addonCountLabel">1 Selected</strong></div>
+            <div class="addons-list" id="addonsList"></div>
+          </div>
+
+          <div class="total-box">
+            <div class="total-row"><span id="baseCalcLabel">Royal Heritage Salon Suite &times; 2 nights</span><span id="baseCalcVal">&#8377;49,000</span></div>
+            <div class="total-row"><span>Selected Experiences &amp; Add-Ons</span><span id="addonCalcVal">&#8377;4,500</span></div>
+            <div class="total-grand"><span>Estimated Direct Total</span><strong id="grandTotalVal">&#8377;53,500</strong></div>
+          </div>
+
+          <button type="button" class="cta-reserve" id="reserveBtn">Hold Selected Suite &amp; Add-Ons &rarr;</button>
+          <div class="confirm-pass" id="confirmPass"></div>
+        </aside>
       </div>
-      <div class="credit">Luxury Hotel &amp; Resort Concept by <a href="../index.html" style="color:#ff783d;font-weight:700;text-decoration:none;">CleanlyBuilt.in</a></div>
+    </section>
+
+    <!-- SECTION 2: REAL RESORT LOBBY, GAME ROOM, GATHERING HALL, GYM & POOL -->
+    <section class="facilities-sec" id="facilities">
+      <div class="fac-head">
+        <div>
+          <span class="kicker">Real Architectural Facilities &amp; Social Spaces</span>
+          <h2>Beyond the suite — <em>lobby, lounges &amp; wellness.</em></h2>
+        </div>
+        <p>Every public space at The Grand Aurelia is open to resident guests — from the grand stone arrival lobby and billiards game club to the crystal banquet gathering hall and glass fitness studio.</p>
+      </div>
+
+      <div class="fac-grid">
+        <!-- 1. Grand Arrival Lobby (Featured Wide Card) -->
+        <article class="fac-card featured">
+          <div class="fac-img-wrap" data-open-pano="lobby">
+            <img src="./assets/aurelia/lobby.jpg" alt="Grand Arrival Lobby & Concierge Atrium" loading="lazy" decoding="async" />
+            <span class="fac-tag">Arrival &bull; 24/7 Concierge</span>
+            <span class="fac-3d-chip">360&deg; Look Inside &rarr;</span>
+          </div>
+          <div class="fac-body">
+            <div>
+              <h3>Grand Arrival Lobby &amp; Atrium Lounge</h3>
+              <p>Double-height teak colonnade, sculptural ring chandeliers, welcome saffron-rose tea service, private check-in desks, and direct valet EV drop-off.</p>
+            </div>
+            <div class="fac-foot">
+              <span>Open 24 Hours &bull; Private Butler Desk</span>
+              <button type="button" class="fac-btn" data-fac="Private Lobby Check-In &amp; Welcome Lounge">Request VIP Arrival</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Executive Glass Fitness Gym -->
+        <article class="fac-card">
+          <div class="fac-img-wrap" data-open-pano="gym">
+            <img src="./assets/aurelia/gym.jpg" alt="Executive Fitness & Wellness Gym" loading="lazy" decoding="async" />
+            <span class="fac-tag">Wellness &bull; Floor 03</span>
+            <span class="fac-3d-chip">360&deg; Look Inside &rarr;</span>
+          </div>
+          <div class="fac-body">
+            <div>
+              <h3>Executive Glass Fitness Gym</h3>
+              <p>Daylit strength &amp; cardio studio featuring Olympic free weights, Technogym machines, mobility turf, and on-demand personal trainers.</p>
+            </div>
+            <div class="fac-foot">
+              <span>5:30 AM – 11:00 PM &bull; Complimentary</span>
+              <button type="button" class="fac-btn" data-fac="Personal Trainer Gym Session">Book Trainer</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Billiards & Club Game Room -->
+        <article class="fac-card">
+          <div class="fac-img-wrap" data-open-pano="gameroom">
+            <img src="./assets/aurelia/gameroom.jpg" alt="Billiards, Darts & Club Game Room" loading="lazy" decoding="async" />
+            <span class="fac-tag">Recreation &bull; Club Level</span>
+            <span class="fac-3d-chip">360&deg; Look Inside &rarr;</span>
+          </div>
+          <div class="fac-body">
+            <div>
+              <h3>Billiards, Darts &amp; Club Game Room</h3>
+              <p>Tournament-slate pool tables, dartboards, console lounge, live sports screens, and craft mocktail/cocktail bar for late-night social play.</p>
+            </div>
+            <div class="fac-foot">
+              <span>12:00 PM – 1:00 AM &bull; Resident Club</span>
+              <button type="button" class="fac-btn" data-fac="Private Billiards Table in Game Room">Reserve Table</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Grand Gathering & Banquet Hall -->
+        <article class="fac-card">
+          <div class="fac-img-wrap" data-open-pano="gathering">
+            <img src="./assets/aurelia/gathering.jpg" alt="Grand Gathering & Banquet Hall" loading="lazy" decoding="async" />
+            <span class="fac-tag">Events &bull; Up to 350 Guests</span>
+            <span class="fac-3d-chip">360&deg; Look Inside &rarr;</span>
+          </div>
+          <div class="fac-body">
+            <div>
+              <h3>The Aurelia Gathering &amp; Banquet Hall</h3>
+              <p>Crystal-chandelier ballroom for destination weddings, family celebrations, private galas, and executive summits with bespoke chef menus.</p>
+            </div>
+            <div class="fac-foot">
+              <span>Private Hall &bull; Dedicated Event Planner</span>
+              <button type="button" class="fac-btn" data-fac="Grand Gathering &amp; Banquet Hall Inquiry">Inquire Venue</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Twilight Infinity Pool & Pavilion -->
+        <article class="fac-card">
+          <div class="fac-img-wrap" data-open-pano="pool">
+            <img src="./assets/aurelia/pool.jpg" alt="Twilight Infinity Pool & Cabana Pavilion" loading="lazy" decoding="async" />
+            <span class="fac-tag">Pool &amp; Spa &bull; Heated</span>
+            <span class="fac-3d-chip">360&deg; Look Inside &rarr;</span>
+          </div>
+          <div class="fac-body">
+            <div>
+              <h3>Twilight Pool &amp; Cabana Pavilion</h3>
+              <p>Temperature-controlled infinity pool bordered by private shaded cabanas, twilight lanterns, and an open-air poolside grill pavilion.</p>
+            </div>
+            <div class="fac-foot">
+              <span>6:00 AM – 10:00 PM &bull; Heated Water</span>
+              <button type="button" class="fac-btn" data-fac="Poolside Sunset Cabana">Hold Cabana</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="foot-credit">
+      Luxury Hotel &amp; Resort Flagship Concept crafted by <a href="../index.html">CleanlyBuilt.in</a>
     </div>
   </main>
-  <div class="toast" id="toast">Suite Reserved!</div>
 
+  <!-- TRUE 360° × 180° INSIDE-THE-ROOM INTERACTIVE SPHERE MODAL -->
+  <div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-label="360-Degree Inside Room Viewer">
+    <div class="tour-viewport" id="tourViewport">
+      <canvas id="panoCanvas"></canvas>
+      <div class="pano-fallback" id="panoFallback"></div>
+
+      <div class="tour-top-hud">
+        <div>
+          <small id="tourKicker">LIVE 360&deg; INSIDE ROOM &bull; DRAG CURSOR TO LOOK ALL AROUND</small>
+          <h3 id="tourTitle">Royal Heritage Salon Suite</h3>
+          <div class="tour-sub-line" id="tourSub">Drag left, right, up to the ceiling or down to the floor &bull; Scroll to zoom</div>
+        </div>
+        <div class="tour-head-btns">
+          <span class="compass-badge" id="compassBadge">000&deg; N</span>
+          <button type="button" class="tour-pill-btn active" id="autoLookBtn">Auto-Look: ON</button>
+          <button type="button" class="tour-pill-btn" id="zoomInBtn" aria-label="Zoom in">Zoom +</button>
+          <button type="button" class="tour-pill-btn" id="zoomOutBtn" aria-label="Zoom out">Zoom &minus;</button>
+          <button type="button" class="tour-close" id="tourCloseBtn" aria-label="Close 360 room viewer">&times;</button>
+        </div>
+      </div>
+
+      <div class="tour-drag-hint" id="tourDragHint"><span>&#8634; Drag cursor in any direction</span> to look 360&deg; around inside this room</div>
+      <div class="tour-loader" id="tourLoader"><div class="tour-spin"></div><span>Entering 360&deg; Room&hellip;</span></div>
+
+      <div class="tour-bottom-dock">
+        <div class="tour-thumbs" id="tourThumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated!</div>
+
+  <script src="./assets/aurelia/three.min.js"></script>
   <script>
-    const MOODS = {
-      mist: { sky1: "#94a3b8", sky2: "#e2e8f0", sky3: "#fef3c7", mtn1: "#475569", mtn2: "#334155", water: "#64748b", orb: "#fffbeb", stars: 0 },
-      sunset: { sky1: "#1e1b4b", sky2: "#be185d", sky3: "#fb923c", mtn1: "#31102f", mtn2: "#1c0a1e", water: "#4c1d3d", orb: "#fde047", stars: 0.25 },
-      night: { sky1: "#020617", sky2: "#0f172a", sky3: "#1e293b", mtn1: "#0f172a", mtn2: "#050a18", water: "#0a1428", orb: "#f8fafc", stars: 1 }
+    const SUITES = [
+      {
+        id: "royal", tab: "Royal Heritage Suite",
+        title: "Royal Heritage Salon Suite",
+        desc: "Separate tufted parlour, tall draped windows, hand-loomed rugs, marble soaking tub & 24/7 private butler.",
+        floor: "HERITAGE WING • FLOOR 12", size: "920 sq.ft • King Suite",
+        rate: 24500, img: "./assets/aurelia/suite-villa.jpg",
+        amenities: ["Private Salon Sofa", "24/7 Personal Butler", "Marble Rain Shower", "Nespresso & Tea Bar", "1 Gbps Fiber Wi-Fi", "Breakfast Buffet Included"],
+        occupancy: 67, demandText: "High Demand • 67% Reserved Tonight",
+        wingSlots: [
+          { code: "1201", label: "Booked", open: false },
+          { code: "1202", label: "Booked", open: false },
+          { code: "1204", label: "Corner View", open: true },
+          { code: "1205", label: "Booked", open: false },
+          { code: "1207", label: "Booked", open: false },
+          { code: "1208", label: "Sunset Wing", open: true }
+        ]
+      },
+      {
+        id: "executive", tab: "Executive Brass Suite",
+        title: "Executive Velvet & Brass Suite",
+        desc: "Architectural walnut louver walls, brushed brass pendant lighting, king pillow-top bed & executive work desk.",
+        floor: "SKY TOWER • FLOOR 16", size: "740 sq.ft • King Room",
+        rate: 18900, img: "./assets/aurelia/suite-heritage.jpg",
+        amenities: ["Smart Mood Dimming", "Walnut Louver Privacy", "Walk-In Rain Shower", "Gym & Pool Access", "1 Gbps Fiber Wi-Fi", "Breakfast Buffet Included"],
+        occupancy: 50, demandText: "Filling Fast • 50% Reserved Tonight",
+        wingSlots: [
+          { code: "1601", label: "Booked", open: false },
+          { code: "1602", label: "City Skyline", open: true },
+          { code: "1603", label: "Booked", open: false },
+          { code: "1604", label: "Quiet End", open: true },
+          { code: "1605", label: "Booked", open: false },
+          { code: "1606", label: "High Floor", open: true }
+        ]
+      },
+      {
+        id: "garden", tab: "Garden Pavilion Villa",
+        title: "Sunlit Garden Pavilion Villa",
+        desc: "Ground-level teakwood sanctuary with full-height French doors opening directly onto private resort gardens.",
+        floor: "COURTYARD VILLAS • GROUND", size: "1,180 sq.ft • Private Villa",
+        rate: 29500, img: "./assets/aurelia/suite-penthouse.jpg",
+        amenities: ["Private Garden Deck", "Solid Teak Architecture", "Outdoor Daybed", "Complimentary Spa Steam", "Butler Call Bell", "Breakfast in Villa"],
+        occupancy: 83, demandText: "Rare • Final Villa Open Tonight",
+        wingSlots: [
+          { code: "V-01", label: "Booked", open: false },
+          { code: "V-02", label: "Booked", open: false },
+          { code: "V-03", label: "Booked", open: false },
+          { code: "V-04", label: "Lotus Lawn", open: true },
+          { code: "V-05", label: "Booked", open: false },
+          { code: "V-06", label: "Booked", open: false }
+        ]
+      },
+      {
+        id: "club", tab: "Signature Club King",
+        title: "Signature Club King Room",
+        desc: "Warm oak fluted panelling, bespoke brass art niche, blackout velvet drapes & direct Club Game Room access.",
+        floor: "CLUB WING • FLOOR 08", size: "580 sq.ft • Club King",
+        rate: 14800, img: "./assets/aurelia/suite-lakeview.jpg",
+        amenities: ["Club Lounge Access", "Billiards Game Room", "Blackout Drapes", "Artisan Minibar", "Valet Parking", "Breakfast Buffet Included"],
+        occupancy: 50, demandText: "Popular Choice • 50% Reserved Tonight",
+        wingSlots: [
+          { code: "801", label: "Pool Facing", open: true },
+          { code: "802", label: "Booked", open: false },
+          { code: "803", label: "Booked", open: false },
+          { code: "804", label: "Club Wing", open: true },
+          { code: "805", label: "Booked", open: false },
+          { code: "806", label: "Balcony", open: true }
+        ]
+      }
+    ];
+
+    const ADDONS = [
+      { id: "airport", name: "Mercedes Chauffeur Airport Pickup", sub: "Meet & greet from arrival terminal", price: 4500, defaultOn: true },
+      { id: "spa", name: "Couple's Thermal Spa Ritual (90 min)", sub: "Aromatherapy massage & steam circuit", price: 6800, defaultOn: false },
+      { id: "dinner", name: "Candlelight Poolside Dinner for Two", sub: "5-course chef tasting menu by the water", price: 5200, defaultOn: false },
+      { id: "game", name: "Private Game Room & Billiards Slot", sub: "2-hr reserved table + craft mocktails", price: 2800, defaultOn: false },
+      { id: "late", name: "Late 4:00 PM Checkout & Lobby Lounge", sub: "Unrushed departure with high tea", price: 2900, defaultOn: false }
+    ];
+
+    const state = {
+      suiteId: "royal",
+      selectedRoomCode: "1204",
+      nights: 2,
+      guests: "2 Adults",
+      addons: new Set(["airport"])
     };
 
-    const canvas = document.getElementById("hotelCanvas");
-    const ctx = canvas.getContext("2d");
-    let W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function resize() {
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const suitePhoto = document.getElementById("suitePhoto");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
-    window.addEventListener("resize", resize); resize();
 
-    let curMood = "sunset", t = 0;
-    const starPts = Array.from({ length: 75 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.8 + Math.random() * 1.8, p: Math.random() * 6 }));
-    const clouds = Array.from({ length: 6 }, (_, i) => ({ x: i * 0.2, y: 0.2 + (i % 3) * 0.08, w: 140 + i * 25, spd: 0.00018 + (i % 3) * 0.00008 }));
-    const fireflies = Array.from({ length: 24 }, () => ({ x: Math.random(), y: 0.55 + Math.random() * 0.3, p: Math.random() * 6 }));
+    function curSuite() { return SUITES.find((s) => s.id === state.suiteId); }
 
-    function updateRate() {
-      const p = Number(document.getElementById("suiteSel").value);
-      const n = Number(document.getElementById("nightsSel").value);
-      const total = n >= 3 ? Math.round(p * n * 0.9) : p * n;
-      document.getElementById("rateVal").textContent = "₹" + total.toLocaleString("en-IN");
+    function buildTabsAndAddons() {
+      const tabsEl = document.getElementById("suiteTabs");
+      tabsEl.innerHTML = SUITES.map((s) => `
+        <button type="button" class="space-tab ${s.id === state.suiteId ? "active" : ""}" data-suite="${s.id}">${s.tab}</button>
+      `).join("");
+      tabsEl.querySelectorAll(".space-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.suiteId = btn.dataset.suite;
+          const firstOpen = curSuite().wingSlots.find((w) => w.open);
+          state.selectedRoomCode = firstOpen ? firstOpen.code : "";
+          tabsEl.querySelectorAll(".space-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          renderSuite(true);
+        });
+      });
+
+      const al = document.getElementById("addonsList");
+      al.innerHTML = ADDONS.map((a) => `
+        <button type="button" class="addon-btn ${state.addons.has(a.id) ? "active" : ""}" data-addon="${a.id}">
+          <div><strong>${a.name}</strong><span>${a.sub}</span></div>
+          <span class="addon-price">+&#8377;${a.price.toLocaleString("en-IN")}</span>
+        </button>
+      `).join("");
+      al.querySelectorAll(".addon-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.addon;
+          if (state.addons.has(id)) state.addons.delete(id);
+          else state.addons.add(id);
+          btn.classList.toggle("active", state.addons.has(id));
+          renderTotals();
+        });
+      });
     }
-    document.getElementById("suiteSel").addEventListener("change", updateRate);
-    document.getElementById("nightsSel").addEventListener("change", updateRate);
-    document.querySelectorAll(".mood-btn").forEach(btn => btn.addEventListener("click", () => {
-      curMood = btn.dataset.mood;
-      document.querySelectorAll(".mood-btn").forEach(b => b.classList.toggle("active", b === btn));
-    }));
 
-    const toast = document.getElementById("toast"); let tmr;
+    function renderSuite(animate) {
+      const s = curSuite();
+      if (animate) {
+        suitePhoto.classList.add("fading");
+        setTimeout(() => { suitePhoto.src = s.img; suitePhoto.classList.remove("fading"); }, 140);
+      } else {
+        suitePhoto.src = s.img;
+      }
+      document.getElementById("suiteFloorBadge").textContent = s.floor;
+      document.getElementById("suiteSizeBadge").textContent = s.size;
+      document.getElementById("suiteTitle").textContent = s.title;
+      document.getElementById("suiteDesc").textContent = s.desc;
+      document.getElementById("suiteNightRate").textContent = `₹${s.rate.toLocaleString("en-IN")}`;
+      document.getElementById("amenitiesStrip").innerHTML = s.amenities.map((a) => `<span class="am-chip">${a}</span>`).join("");
+
+      document.getElementById("demandPill").textContent = s.demandText;
+      document.getElementById("demandFill").style.width = `${s.occupancy}%`;
+      document.getElementById("wingHeadline").textContent = `Select a glowing open suite (${s.floor.split("•")[1].trim()})`;
+
+      const ws = document.getElementById("wingSlots");
+      ws.innerHTML = s.wingSlots.map((slot) => {
+        const isSel = slot.open && slot.code === state.selectedRoomCode;
+        const cls = slot.open ? (isSel ? "open selected" : "open") : "reserved";
+        return `<button type="button" class="wing-slot ${cls}" ${slot.open ? `data-code="${slot.code}"` : "disabled"}>
+          <strong>${slot.code}</strong><span>${slot.label}</span>
+        </button>`;
+      }).join("");
+
+      ws.querySelectorAll(".wing-slot.open").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedRoomCode = btn.dataset.code;
+          renderSuite(false);
+        });
+      });
+
+      const selSlot = s.wingSlots.find((w) => w.code === state.selectedRoomCode) || s.wingSlots.find((w) => w.open);
+      document.getElementById("selectedWingNote").innerHTML = `Selected: <strong>Suite ${selSlot.code} (${selSlot.label})</strong>`;
+      document.getElementById("confirmPass").classList.remove("show");
+      renderTotals();
+    }
+
+    function renderTotals() {
+      const s = curSuite();
+      const baseTotal = s.rate * state.nights;
+      let addonSum = 0;
+      ADDONS.forEach((a) => { if (state.addons.has(a.id)) addonSum += a.price; });
+      const grand = baseTotal + addonSum;
+
+      document.getElementById("staySummaryTop").textContent = `${state.nights} Night${state.nights > 1 ? "s" : ""} • ${state.guests}`;
+      document.getElementById("addonCountLabel").textContent = `${state.addons.size} Selected`;
+      document.getElementById("baseCalcLabel").textContent = `${s.tab} × ${state.nights} night${state.nights > 1 ? "s" : ""}`;
+      document.getElementById("baseCalcVal").textContent = `₹${baseTotal.toLocaleString("en-IN")}`;
+      document.getElementById("addonCalcVal").textContent = `₹${addonSum.toLocaleString("en-IN")}`;
+      document.getElementById("grandTotalVal").textContent = `₹${grand.toLocaleString("en-IN")}`;
+    }
+
+    document.getElementById("nightsSel").addEventListener("change", (e) => { state.nights = Number(e.target.value); renderTotals(); });
+    document.getElementById("guestsSel").addEventListener("change", (e) => { state.guests = e.target.value; renderTotals(); });
+
     document.getElementById("reserveBtn").addEventListener("click", () => {
-      const sel = document.getElementById("suiteSel");
-      toast.textContent = `Direct Booking Ready: ${sel.options[sel.selectedIndex].text.split("—")[0].trim()} • Concept by CleanlyBuilt`;
-      toast.classList.add("show"); clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove("show"), 2600);
+      const s = curSuite();
+      const chosenAddons = ADDONS.filter((a) => state.addons.has(a.id)).map((a) => a.name);
+      const pass = document.getElementById("confirmPass");
+      pass.innerHTML = `<strong>&#10003; Priority Hold Created — Suite ${state.selectedRoomCode} (${s.title})</strong><br/>${state.nights} Night(s) • ${state.guests}${chosenAddons.length ? " • Add-Ons: " + chosenAddons.join(", ") : ""}. Our concierge desk holds direct bookings with zero OTA commission.`;
+      pass.classList.add("show");
+      showToast(`Suite ${state.selectedRoomCode} held for ${state.nights} night(s)!`);
     });
-    updateRate();
 
-    function render() {
-      t += 0.02;
-      const m = MOODS[curMood];
-      ctx.clearRect(0, 0, W, H);
+    document.querySelectorAll(".fac-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showToast(`Concierge request noted: ${btn.dataset.fac}`);
+      });
+    });
 
-      // Sky gradient
-      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.65);
-      sky.addColorStop(0, m.sky1); sky.addColorStop(0.55, m.sky2); sky.addColorStop(1, m.sky3);
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * 0.65);
+    // ================= TRUE 360° × 180° INSIDE-ROOM THREE.JS SPHERE VIEWER =================
+    const PANO_SPACES = [
+      { id: "royal", short: "Heritage Suite", kicker: "360° INSIDE SUITE • HERITAGE WING FLOOR 12", title: "Royal Heritage Salon Suite", sub: "Look 360° around the tufted lounge, fireplace, tall drapes & heritage beds", pano: "./assets/aurelia/pano/royal.jpg", thumb: "./assets/aurelia/suite-villa.jpg", startLon: 180, startLat: -4 },
+      { id: "executive", short: "Seaview Suite", kicker: "360° INSIDE SUITE • SKY TOWER FLOOR 16", title: "Executive Velvet & Seaview Suite", sub: "Rotate 360° across the king bed, chaise lounge, chandelier & private ocean terrace", pano: "./assets/aurelia/pano/executive.jpg", thumb: "./assets/aurelia/suite-heritage.jpg", startLon: 175, startLat: -5 },
+      { id: "garden", short: "Garden Villa", kicker: "360° INSIDE VILLA • COURTYARD GROUND", title: "Sunlit Garden Glasshouse Villa", sub: "Spin 360° inside the panoramic glass pavilion surrounded by lush resort hills", pano: "./assets/aurelia/pano/garden.jpg", thumb: "./assets/aurelia/suite-penthouse.jpg", startLon: 180, startLat: -3 },
+      { id: "club", short: "Club King", kicker: "360° INSIDE ROOM • CLUB WING FLOOR 08", title: "Signature Club King Room", sub: "Look around the king suite, backlit velvet drapes, lounge chair & work desk", pano: "./assets/aurelia/pano/club.jpg", thumb: "./assets/aurelia/suite-lakeview.jpg", startLon: 180, startLat: -3 },
+      { id: "lobby", short: "Grand Lobby", kicker: "360° INSIDE LOBBY • ARRIVAL ATRIUM", title: "Grand Palace Lobby & Piano Foyer", sub: "Look up at the gilded ceiling chandelier, grand piano & arched palace galleries", pano: "./assets/aurelia/pano/lobby.jpg", thumb: "./assets/aurelia/lobby.jpg", startLon: 180, startLat: 2 },
+      { id: "gym", short: "Fitness Gym", kicker: "360° INSIDE GYM • WELLNESS FLOOR 03", title: "Executive Fitness & Strength Gym", sub: "Inspect the real training floor, machines, free weights & turf zone in 360°", pano: "./assets/aurelia/pano/gym.jpg", thumb: "./assets/aurelia/gym.jpg", startLon: 180, startLat: -3 },
+      { id: "gameroom", short: "Game Room", kicker: "360° INSIDE CLUB • RECREATION LEVEL", title: "Billiards & Club Game Room", sub: "Stand between tournament slate pool tables & brass club lights in full 360°", pano: "./assets/aurelia/pano/gameroom.jpg", thumb: "./assets/aurelia/gameroom.jpg", startLon: 170, startLat: -6 },
+      { id: "gathering", short: "Banquet Hall", kicker: "360° INSIDE HALL • UP TO 350 GUESTS", title: "The Aurelia Gathering & Banquet Hall", sub: "Rotate around the dressed reception tables, floral centerpieces & chandelier hall", pano: "./assets/aurelia/pano/gathering.jpg", thumb: "./assets/aurelia/gathering.jpg", startLon: 180, startLat: -2 },
+      { id: "pool", short: "Indoor Pool", kicker: "360° INSIDE POOL • HEATED PAVILION", title: "Heated Indoor Pool & Loungers", sub: "Look 360° across the warm illuminated pool deck, loungers & spa pavilion", pano: "./assets/aurelia/pano/pool.jpg", thumb: "./assets/aurelia/pool.jpg", startLon: 180, startLat: -4 }
+    ];
 
-      // Twinkling Stars (Night & Dusk)
-      if (m.stars > 0) {
-        for (const s of starPts) {
-          const a = m.stars * (0.45 + 0.55 * Math.sin(t * 2 + s.p));
-          ctx.fillStyle = `rgba(255,255,255,${a})`;
-          ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2); ctx.fill();
-        }
+    const tourModal = document.getElementById("tourModal");
+    const tourViewport = document.getElementById("tourViewport");
+    const panoCanvas = document.getElementById("panoCanvas");
+    const panoFallback = document.getElementById("panoFallback");
+    const tourThumbs = document.getElementById("tourThumbs");
+    const tourLoader = document.getElementById("tourLoader");
+    const tourDragHint = document.getElementById("tourDragHint");
+    const compassBadge = document.getElementById("compassBadge");
+    const autoLookBtn = document.getElementById("autoLookBtn");
+
+    let glRenderer = null, glScene = null, glCamera = null, glSphere = null, glMat = null;
+    const textureCache = new Map();
+    let useCssFallback = (location.protocol === "file:" || typeof THREE === "undefined");
+
+    let activeSpaceId = "royal";
+    let lon = 0, lat = 0, targetLon = 0, targetLat = 0, fov = 72, targetFov = 72;
+    let isDraggingPano = false, downX = 0, downY = 0, downLon = 0, downLat = 0;
+    let autoLook = true;
+    let rafId = null;
+
+    function initWebGLSphere() {
+      if (useCssFallback || glRenderer) return;
+      try {
+        glRenderer = new THREE.WebGLRenderer({ canvas: panoCanvas, antialias: true, powerPreference: "high-performance" });
+        glRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+        glRenderer.setSize(tourViewport.clientWidth || window.innerWidth, tourViewport.clientHeight || window.innerHeight, false);
+
+        glScene = new THREE.Scene();
+        glCamera = new THREE.PerspectiveCamera(72, (tourViewport.clientWidth || window.innerWidth) / Math.max(1, tourViewport.clientHeight || window.innerHeight), 0.1, 120);
+        glCamera.position.set(0, 0, 0);
+
+        const geo = new THREE.SphereGeometry(50, 48, 32);
+        geo.scale(-1, 1, 1); // Render on the inside surface of the sphere so camera sits inside the room!
+        glMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        glSphere = new THREE.Mesh(geo, glMat);
+        glScene.add(glSphere);
+      } catch (err) {
+        useCssFallback = true;
       }
-
-      // Glowing Sun / Moon over the Lake
-      const orbX = W * 0.5, orbY = curMood === "night" ? H * 0.28 : H * 0.44;
-      const og = ctx.createRadialGradient(orbX, orbY, 8, orbX, orbY, 150);
-      og.addColorStop(0, m.orb); og.addColorStop(0.35, "rgba(255,235,180,0.35)"); og.addColorStop(1, "rgba(255,235,180,0)");
-      ctx.fillStyle = og; ctx.beginPath(); ctx.arc(orbX, orbY, 150, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = m.orb; ctx.beginPath(); ctx.arc(orbX, orbY, curMood === "night" ? 26 : 42, 0, Math.PI*2); ctx.fill();
-
-      // Drifting Clouds / Mist
-      for (const c of clouds) {
-        c.x = (c.x + c.spd) % 1.2;
-        ctx.fillStyle = curMood === "mist" ? "rgba(255,255,255,0.38)" : "rgba(255,255,255,0.1)";
-        ctx.beginPath(); ctx.ellipse((c.x - 0.1) * W, c.y * H, c.w, 28, 0, 0, Math.PI*2); ctx.fill();
-      }
-
-      // Layered Mountain Silhouettes
-      ctx.fillStyle = m.mtn1;
-      ctx.beginPath(); ctx.moveTo(0, H * 0.64);
-      ctx.lineTo(W * 0.18, H * 0.42); ctx.lineTo(W * 0.36, H * 0.56);
-      ctx.lineTo(W * 0.62, H * 0.38); ctx.lineTo(W * 0.84, H * 0.54); ctx.lineTo(W, H * 0.45);
-      ctx.lineTo(W, H * 0.64); ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = m.mtn2;
-      ctx.beginPath(); ctx.moveTo(0, H * 0.64);
-      ctx.lineTo(W * 0.28, H * 0.50); ctx.lineTo(W * 0.52, H * 0.61);
-      ctx.lineTo(W * 0.78, H * 0.48); ctx.lineTo(W, H * 0.60); ctx.lineTo(W, H * 0.64);
-      ctx.closePath(); ctx.fill();
-
-      // Shimmering Lake Water & Reflections
-      ctx.fillStyle = m.water;
-      ctx.fillRect(0, H * 0.64, W, H * 0.36);
-
-      ctx.fillStyle = curMood === "night" ? "rgba(226, 232, 240, 0.25)" : "rgba(253, 224, 71, 0.38)";
-      for (let i = 0; i < 18; i++) {
-        const wy = H * 0.66 + i * 11;
-        const ww = 120 - i * 4 + Math.sin(t * 2 + i) * 24;
-        ctx.fillRect(orbX - ww / 2, wy, Math.max(18, ww), 3);
-      }
-
-      // Warm Bonfire Fireflies floating on Night Mode!
-      if (curMood === "night") {
-        for (const f of fireflies) {
-          const fx = f.x * W + Math.sin(t + f.p) * 20;
-          const fy = f.y * H + Math.cos(t * 1.3 + f.p) * 14;
-          const a = 0.35 + 0.65 * Math.sin(t * 3 + f.p);
-          ctx.fillStyle = `rgba(251, 191, 36, ${a})`;
-          ctx.beginPath(); ctx.arc(fx, fy, 2.8, 0, Math.PI*2); ctx.fill();
-        }
-      }
-
-      // Architectural Panoramic Arched Window Silhouette Framing the Suite!
-      ctx.save();
-      ctx.fillStyle = "rgba(10, 11, 15, 0.45)";
-      ctx.beginPath();
-      ctx.rect(0, 0, W, H);
-      ctx.roundRect(W * 0.04, 18, W * 0.92, H - 36, [Math.min(260, W * 0.25), Math.min(260, W * 0.25), 24, 24]);
-      ctx.fill("evenodd");
-      ctx.restore();
-
-      requestAnimationFrame(render);
     }
-    render();
+
+    function compassLabel(deg) {
+      const n = ((Math.round(deg) % 360) + 360) % 360;
+      const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+      const d = dirs[Math.round(n / 45) % 8];
+      return `${String(n).padStart(3, "0")}° ${d}`;
+    }
+
+    function renderThumbsBar() {
+      tourThumbs.innerHTML = PANO_SPACES.map((sp) => `
+        <button type="button" class="t-thumb ${sp.id === activeSpaceId ? "active" : ""}" data-space="${sp.id}">
+          <img src="${sp.thumb}" alt="${sp.short}" />
+          <span>${sp.short}</span>
+        </button>
+      `).join("");
+      tourThumbs.querySelectorAll(".t-thumb").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          loadPanoSpace(btn.dataset.space);
+        });
+      });
+    }
+
+    function activateFallback(url) {
+      useCssFallback = true;
+      panoCanvas.style.display = "none";
+      panoFallback.classList.add("active");
+      panoFallback.style.backgroundImage = `url("${url}")`;
+      tourLoader.classList.remove("show");
+    }
+
+    function loadPanoSpace(spaceId) {
+      const sp = PANO_SPACES.find((x) => x.id === spaceId) || PANO_SPACES[0];
+      activeSpaceId = sp.id;
+      document.getElementById("tourKicker").textContent = sp.kicker;
+      document.getElementById("tourTitle").textContent = sp.title;
+      document.getElementById("tourSub").textContent = sp.sub;
+
+      lon = targetLon = sp.startLon;
+      lat = targetLat = sp.startLat;
+      fov = targetFov = 72;
+      renderThumbsBar();
+
+      if (useCssFallback) {
+        activateFallback(sp.pano);
+        return;
+      }
+
+      initWebGLSphere();
+      if (useCssFallback) {
+        activateFallback(sp.pano);
+        return;
+      }
+
+      if (textureCache.has(sp.id)) {
+        glMat.map = textureCache.get(sp.id);
+        glMat.needsUpdate = true;
+        tourLoader.classList.remove("show");
+        return;
+      }
+
+      tourLoader.classList.add("show");
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const tex = new THREE.Texture(img);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          tex.needsUpdate = true;
+          textureCache.set(sp.id, tex);
+          if (activeSpaceId === sp.id) {
+            glMat.map = tex;
+            glMat.needsUpdate = true;
+            // Verify WebGL accepts texture without tainted-origin security error
+            glRenderer.render(glScene, glCamera);
+          }
+          tourLoader.classList.remove("show");
+        } catch (err) {
+          activateFallback(sp.pano);
+        }
+      };
+      img.onerror = () => { activateFallback(sp.pano); };
+      img.src = sp.pano;
+    }
+
+    function animatePano() {
+      if (!tourModal.classList.contains("open")) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animatePano);
+
+      if (autoLook && !isDraggingPano) {
+        targetLon += 0.085;
+      }
+      lon += (targetLon - lon) * 0.14;
+      lat += (targetLat - lat) * 0.14;
+      fov += (targetFov - fov) * 0.15;
+
+      compassBadge.textContent = compassLabel(lon);
+
+      if (useCssFallback) {
+        const w = tourViewport.clientWidth || window.innerWidth;
+        const zoomScale = 145 + (88 - fov) * 1.9;
+        const xPx = -(lon / 360) * (w * 2.4);
+        const yPct = Math.max(5, Math.min(95, 50 - lat * 0.85));
+        panoFallback.style.backgroundSize = `auto ${zoomScale}%`;
+        panoFallback.style.backgroundPosition = `${xPx.toFixed(1)}px ${yPct.toFixed(1)}%`;
+        return;
+      }
+
+      if (glRenderer && glCamera && glScene) {
+        const phi = THREE.MathUtils.degToRad(90 - lat);
+        const theta = THREE.MathUtils.degToRad(lon);
+        const lookX = 50 * Math.sin(phi) * Math.cos(theta);
+        const lookY = 50 * Math.cos(phi);
+        const lookZ = 50 * Math.sin(phi) * Math.sin(theta);
+        glCamera.fov = fov;
+        glCamera.updateProjectionMatrix();
+        glCamera.lookAt(lookX, lookY, lookZ);
+        glRenderer.render(glScene, glCamera);
+      }
+    }
+
+    function openPanoTour(spaceId) {
+      tourModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      tourDragHint.classList.remove("hidden");
+      autoLook = true;
+      autoLookBtn.classList.add("active");
+      autoLookBtn.textContent = "Auto-Look: ON";
+      loadPanoSpace(spaceId);
+      handlePanoResize();
+      if (!rafId) animatePano();
+    }
+
+    function closePanoTour() {
+      tourModal.classList.remove("open");
+      document.body.style.overflow = "";
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+
+    function handlePanoResize() {
+      if (!glRenderer || !glCamera || !tourModal.classList.contains("open")) return;
+      const w = tourViewport.clientWidth || window.innerWidth;
+      const h = Math.max(1, tourViewport.clientHeight || window.innerHeight);
+      glCamera.aspect = w / h;
+      glCamera.updateProjectionMatrix();
+      glRenderer.setSize(w, h, false);
+    }
+    window.addEventListener("resize", handlePanoResize);
+
+    // Click main Suite photo -> opens that exact suite in 360°!
+    document.getElementById("suitePhotoTrigger").addEventListener("click", () => {
+      openPanoTour(state.suiteId);
+    });
+    // Click any Facility photo -> opens that exact facility in 360°!
+    document.querySelectorAll("[data-open-pano]").forEach((el) => {
+      el.addEventListener("click", () => openPanoTour(el.dataset.openPano));
+    });
+
+    document.getElementById("tourCloseBtn").addEventListener("click", (e) => { e.stopPropagation(); closePanoTour(); });
+    autoLookBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      autoLook = !autoLook;
+      autoLookBtn.classList.toggle("active", autoLook);
+      autoLookBtn.textContent = autoLook ? "Auto-Look: ON" : "Auto-Look: OFF";
+    });
+    document.getElementById("zoomInBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      targetFov = Math.max(42, targetFov - 10);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      targetFov = Math.min(88, targetFov + 10);
+    });
+
+    // Smooth 360° × 180° Pointer & Touch Cursor Drag Look-Around
+    tourViewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.target.closest(".tour-thumbs")) return;
+      isDraggingPano = true;
+      autoLook = false;
+      autoLookBtn.classList.remove("active");
+      autoLookBtn.textContent = "Auto-Look: OFF";
+      tourDragHint.classList.add("hidden");
+      downX = e.clientX; downY = e.clientY;
+      downLon = targetLon; downLat = targetLat;
+      tourViewport.setPointerCapture(e.pointerId);
+    });
+    tourViewport.addEventListener("pointermove", (e) => {
+      if (!isDraggingPano) return;
+      const sens = 0.16 * (fov / 72);
+      targetLon = downLon + (downX - e.clientX) * sens;
+      targetLat = Math.max(-68, Math.min(68, downLat + (e.clientY - downY) * sens));
+    });
+    tourViewport.addEventListener("pointerup", () => { isDraggingPano = false; });
+    tourViewport.addEventListener("pointercancel", () => { isDraggingPano = false; });
+    tourViewport.addEventListener("wheel", (e) => {
+      if (!tourModal.classList.contains("open")) return;
+      e.preventDefault();
+      targetFov = Math.max(42, Math.min(88, targetFov + e.deltaY * 0.04));
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (!tourModal.classList.contains("open")) return;
+      if (e.key === "Escape") closePanoTour();
+      if (e.key === "ArrowRight") { autoLook = false; targetLon += 24; }
+      if (e.key === "ArrowLeft") { autoLook = false; targetLon -= 24; }
+      if (e.key === "ArrowUp") targetLat = Math.min(68, targetLat + 14);
+      if (e.key === "ArrowDown") targetLat = Math.max(-68, targetLat - 14);
+    });
+
+    buildTabsAndAddons();
+    renderSuite(false);
+
+    // Optional deep-link ?tour=<spaceId> (e.g. ?tour=executive, ?tour=gameroom, ?tour=lobby)
+    const tourParam = new URLSearchParams(location.search).get("tour");
+    if (tourParam) {
+      openPanoTour(tourParam === "suite" ? "royal" : tourParam);
+    }
   </script>
 </body>
 </html>

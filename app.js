@@ -341,16 +341,21 @@ const DEMO_THUMB_MAP = {
   "noir-atelier.html": "demos/thumbs/noir-atelier.jpg?v=2",
   "1.utsav-hampers.html": "demos/thumbs/1-utsav-hampers.jpg?v=2",
   "2. drape-clothing.html": "demos/thumbs/2-drape-clothing.jpg?v=2",
-  "3. tiny-cloud-kids.html": "demos/thumbs/3-tiny-cloud-kids.jpg?v=2",
-  "4. atelier-vastu-interiors.html": "demos/thumbs/4-atelier-vastu-interiors.jpg?v=2",
-  "5. grand-aurelia-hotel.html": "demos/thumbs/5-grand-aurelia-hotel.jpg?v=2",
-  "6. ocular-studio-eyewear.html": "demos/thumbs/6-ocular-studio-eyewear.jpg?v=2",
+  "5. grand-aurelia-hotel.html": "demos/thumbs/5-grand-aurelia-hotel.jpg?v=3",
+  "6. ocular-studio-eyewear.html": "demos/thumbs/6-ocular-studio-eyewear.jpg?v=3",
   "7. velvet-crumb-bakery-6.html": "demos/thumbs/7-velvet-crumb-bakery-6.jpg?v=2",
-  "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg?v=2",
+  "8. zari-loom-ethnic.html": "demos/thumbs/8-zari-loom-ethnic.jpg?v=3",
   "9. roast-lab-coffee.html": "demos/thumbs/9-roast-lab-coffee.jpg?v=2",
   "10. packcraft-packaging-4.html": "demos/thumbs/10-packcraft-packaging-4.jpg?v=2",
-  "11. apex-gloss-detailing.html": "demos/thumbs/11-apex-gloss-detailing.jpg?v=2",
-  "12. royal-wedding-invite.html": "demos/thumbs/12-royal-wedding-invite.jpg?v=2"
+  "12. royal-wedding-invite.html": "demos/thumbs/12-royal-wedding-invite.jpg?v=2",
+  "13. aura-longevity-clinic.html": "demos/thumbs/13-aura-longevity-clinic.jpg?v=3",
+  "14. solstice-architecture-studio.html": "demos/thumbs/14-solstice-architecture-studio.jpg?v=3",
+  "15. zafran-kashmir-origins.html": "demos/thumbs/15-zafran-kashmir-origins.jpg?v=2",
+  "16. autopulse-whatsapp-ig-bot.html": "demos/thumbs/16-autopulse-whatsapp-ig-bot.jpg?v=2",
+  "18. wanderlux-tour-voyage.html": "demos/thumbs/18-wanderlux-tour-voyage.jpg?v=2",
+  "19. elysian-skyline-real-estate.html": "demos/thumbs/19-elysian-skyline-real-estate.jpg?v=1",
+  "20. lumine-dental-smile-studio.html": "demos/thumbs/20-lumine-dental-smile-studio.jpg?v=1",
+  "21. ember-saffron-dining.html": "demos/thumbs/21-ember-saffron-dining.jpg?v=1"
 };
 
 const HOST_THUMB_MAP = {
@@ -362,19 +367,19 @@ let thumbsPreloaded = false;
 function warmThumbCache() {
   if (thumbsPreloaded) return;
   thumbsPreloaded = true;
-  const all = [...Object.values(DEMO_THUMB_MAP), ...Object.values(HOST_THUMB_MAP)];
-  const run = () => {
-    all.forEach((src) => {
+  // Gently warm only a few upcoming thumbnails one-by-one after initial paint so main thread never spikes
+  const nextThumbs = [...Object.values(DEMO_THUMB_MAP), ...Object.values(HOST_THUMB_MAP)].slice(0, 6);
+  let i = 0;
+  const pump = () => {
+    if (i >= nextThumbs.length) return;
+    if (document.visibilityState === "visible") {
       const img = new Image();
       img.decoding = "async";
-      img.src = src;
-    });
+      img.src = nextThumbs[i++];
+    }
+    setTimeout(pump, 220);
   };
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(run, { timeout: 1200 });
-  } else {
-    setTimeout(run, 350);
-  }
+  setTimeout(pump, 2400);
 }
 
 function getFastThumbPath(url) {
@@ -695,8 +700,14 @@ function renderPortfolioCards() {
           portfolioGrid.scrollTo({ left: idx * getStep(), behavior: "smooth" });
         });
       }
+      let carouselScrollQueued = false;
       portfolioGrid.addEventListener("scroll", () => {
-        if (activeSyncCarousel) activeSyncCarousel();
+        if (carouselScrollQueued) return;
+        carouselScrollQueued = true;
+        requestAnimationFrame(() => {
+          carouselScrollQueued = false;
+          if (activeSyncCarousel) activeSyncCarousel();
+        });
       }, { passive: true });
       window.addEventListener("resize", () => {
         syncPreviewScales();

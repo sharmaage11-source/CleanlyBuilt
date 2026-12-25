@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINÉ DENTAL — Real Smile Makeover, Shade &amp; Treatment Studio | CleanlyBuilt</title>
+  <meta name="description" content="Luxury cosmetic dental clinic demo by CleanlyBuilt — interactive real-photo Before/After smile makeover drag slider, natural tooth shade preview, Veneers/Aligners/Implant cost estimator & instant 3D scan booking." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-2: #efede7;
+      --ink: #16201f;
+      --muted: #5f6d6b;
+      --teal: #1d645c;
+      --teal-soft: #e6f2ef;
+      --line: rgba(22, 32, 31, 0.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 32px; background: rgba(246, 245, 241, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--teal); }
+    .nav-right { display: flex; align-items: center; gap: 14px; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .cb-pill {
+      padding: 8px 15px; border-radius: 999px; background: var(--teal); color: #fff;
+      text-decoration: none; font-size: 0.75rem; font-weight: 800;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 30px 54px; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .kicker {
+      display: block; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.2rem); font-weight: 600; line-height: 1.03;
+    }
+    h1 em { font-style: italic; color: var(--teal); }
+    .case-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .case-btn {
+      padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff;
+      color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .case-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+      gap: 24px; align-items: start;
+    }
+
+    /* Left: Real-Photo Interactive Before / After Drag Slider */
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+      overflow: hidden; box-shadow: 0 24px 56px rgba(22, 32, 31, 0.08);
+    }
+    .compare-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; background: #141918;
+      overflow: hidden; user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    .compare-box img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+    }
+    /* Real photographic Before layer: subtle natural warm staining/lower tooth luminance ONLY via masked canvas or calibrated filter */
+    .before-wrap {
+      position: absolute; inset: 0; width: 50%; overflow: hidden;
+      border-right: 2.5px solid #ffffff; z-index: 4;
+    }
+    .before-wrap img {
+      position: absolute; top: 0; left: 0; width: var(--stage-w, 720px); height: 100%; max-width: none; object-fit: cover;
+      filter: sepia(0.24) saturate(1.12) brightness(0.92) contrast(0.98);
+    }
+    .after-img { transition: filter 0.25s ease; }
+    .after-img.shade-bl1 { filter: brightness(1.06) contrast(1.04) saturate(0.96); }
+    .after-img.shade-bl3 { filter: brightness(1.02) contrast(1.02); }
+    .after-img.shade-a1  { filter: brightness(0.99) sepia(0.05); }
+
+    .drag-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 8;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #ffffff; color: var(--teal); border: 2.5px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+    .ba-tag {
+      position: absolute; top: 14px; z-index: 6; padding: 6px 13px; border-radius: 999px;
+      background: rgba(18, 28, 27, 0.84); color: #fff; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.1em;
+    }
+    .ba-tag.left { left: 14px; }
+    .ba-tag.right { right: 14px; background: var(--teal); }
+    .ba-hint {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 6;
+      padding: 6px 14px; border-radius: 999px; background: rgba(18, 28, 27, 0.82);
+      color: #fff; font-size: 0.71rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+    }
+
+    /* Shade Bar & Clinic Suite Preview Toggle */
+    .stage-controls {
+      padding: 16px 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .shade-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .shade-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .shade-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .shade-pill.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .tooth-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); }
+
+    /* Real Clinic Suite Banner Below */
+    .clinic-card {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; display: grid; grid-template-columns: 230px 1fr; align-items: stretch;
+    }
+    .clinic-card img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 155px; }
+    .clinic-body { padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .clinic-body small { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
+    .clinic-body h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; }
+    .clinic-body p { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+    /* Right Panel: Treatment Estimator & Instant 3D Scan Booking */
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+      padding: 22px; box-shadow: 0 24px 56px rgba(22, 32, 31, 0.08);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+    .sec-head span { font-size: 0.67rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+    .sec-head strong { font-size: 0.77rem; color: var(--ink); }
+
+    .treat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .t-btn {
+      padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg);
+      text-align: left; font-family: inherit; cursor: pointer; transition: 0.15s;
+    }
+    .t-btn:hover { border-color: var(--teal); }
+    .t-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+    .t-btn strong { display: block; font-size: 0.78rem; color: var(--ink); }
+    .t-btn span { display: block; font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+
+    .range-box { padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+    .range-top { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; margin-bottom: 6px; }
+    .range-top b { color: var(--teal); }
+    input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+
+    .est-card {
+      padding: 15px 16px; border-radius: 16px; background: #142220; color: #fff;
+    }
+    .est-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 9px; }
+    .est-top span { font-size: 0.74rem; color: #b9d4cf; }
+    .est-top strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.85rem; color: #7ee3c7; line-height: 1; }
+    .est-row { display: flex; justify-content: space-between; font-size: 0.73rem; color: #cde2de; margin-bottom: 3px; }
+
+    .rx-note {
+      padding: 10px 12px; border-radius: 12px; background: #fff8eb; border: 1px solid #eab308;
+      font-size: 0.7rem; line-height: 1.48; color: #713f12; font-weight: 600;
+    }
+
+    .book-form { display: grid; gap: 9px; }
+    .book-form input, .book-form select {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.79rem; outline: none;
+    }
+    .book-form input:focus, .book-form select:focus { border-color: var(--teal); }
+    .cta-btn {
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      background: var(--teal); color: #fff; font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+    }
+    .cta-btn:hover { filter: brightness(1.08); }
+    .confirm-box {
+      display: none; padding: 12px 14px; border-radius: 12px;
+      background: var(--teal-soft); border: 1px solid rgba(29, 100, 92, 0.35);
+      font-size: 0.73rem; line-height: 1.5; color: #123e39;
+    }
+    .confirm-box.show { display: block; }
+
+    .foot-credit {
+      text-align: center; margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .foot-credit a { color: var(--teal); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .grid, .clinic-card { grid-template-columns: 1fr; }
+      .nav-right span { display: none; }
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">LUMIN&Eacute; <span>DENTAL</span></a>
+    <div class="nav-right">
+      <span>Digital Smile Design &bull; South Delhi &amp; Dubai</span>
+      <a href="../quote.html?service=Business%20Website" class="cb-pill">Built by CleanlyBuilt &rarr;</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="kicker">Cosmetic Dentistry &bull; 3D Digital Smile Studio</span>
+        <h1>Preview your <em>natural smile transformation.</em></h1>
+      </div>
+      <div class="case-tabs">
+        <button type="button" class="case-btn active" data-patient="ananya">Case 01: Porcelain Veneers</button>
+        <button type="button" class="case-btn" data-patient="kabir">Case 02: Clear Aligners &amp; Whitening</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <!-- REAL-PHOTO BEFORE / AFTER INTERACTIVE SLIDER -->
+        <section class="stage-card">
+          <div class="compare-box" id="compareBox">
+            <img id="afterImg" class="after-img shade-bl3" src="./assets/lumine/smile-1.jpg" alt="After Dental Smile Makeover" />
+            <div class="before-wrap" id="beforeWrap">
+              <img id="beforeImg" src="./assets/lumine/smile-1.jpg" alt="Before Dental Treatment" />
+            </div>
+            <span class="ba-tag left">BEFORE &bull; INITIAL SHADE</span>
+            <span class="ba-tag right" id="afterTag">AFTER &bull; BL3 NATURAL IVORY</span>
+            <div class="drag-handle" id="dragHandle">&harr;</div>
+            <span class="ba-hint">Drag slider left / right to compare real smile shade</span>
+          </div>
+
+          <div class="stage-controls">
+            <div class="shade-group">
+              <span class="shade-label">Clinical Shade:</span>
+              <button type="button" class="shade-pill" data-shade="bl1" data-label="BL1 HOLLYWOOD PEARL"><span class="tooth-dot" style="background:#ffffff;"></span>BL1 Pearl</button>
+              <button type="button" class="shade-pill active" data-shade="bl3" data-label="BL3 NATURAL IVORY"><span class="tooth-dot" style="background:#f8f5ec;"></span>BL3 Natural</button>
+              <button type="button" class="shade-pill" data-shade="a1" data-label="A1 WARM RADIANT"><span class="tooth-dot" style="background:#efe8d5;"></span>A1 Warm</button>
+            </div>
+            <span style="font-size:0.72rem;font-weight:700;color:var(--teal);" id="caseSummary">8 Ultra-Thin E.max Veneers &bull; 2 Visits</span>
+          </div>
+        </section>
+
+        <!-- REAL BOUTIQUE CLINIC SUITE PHOTO -->
+        <article class="clinic-card">
+          <img src="./assets/lumine/clinic.jpg" alt="Luminé Dental Digital Treatment Suite" loading="lazy" decoding="async" />
+          <div class="clinic-body">
+            <small>Inside Our Digital Smile Suite</small>
+            <h3>iTero 3D Intraoral Scanning &amp; Painless Care</h3>
+            <p>Zero messy putty impressions — we capture a 3D digital scan of your teeth in 90 seconds so you preview your exact finished smile before treatment begins.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT: TREATMENT COST & TIMELINE ESTIMATOR + INSTANT BOOKING -->
+      <aside class="panel">
+        <div>
+          <div class="sec-head"><span>01 Select Treatment</span><strong id="treatNameTop">Ultra-Thin Veneers</strong></div>
+          <div class="treat-grid">
+            <button type="button" class="t-btn active" data-treat="veneers"><strong>Porcelain Veneers</strong><span>E.max Swiss Ceramic</span></button>
+            <button type="button" class="t-btn" data-treat="aligners"><strong>Clear Aligners</strong><span>Invisible 3D Trays</span></button>
+            <button type="button" class="t-btn" data-treat="whitening"><strong>Laser Whitening</strong><span>60-Min In-Clinic</span></button>
+            <button type="button" class="t-btn" data-treat="implants"><strong>Dental Implants</strong><span>Titanium + Zirconia</span></button>
+          </div>
+        </div>
+
+        <div class="range-box" id="countBox">
+          <div class="range-top"><span id="countTitle">Number of Teeth (Smile Zone)</span><b id="countVal">6 Veneers</b></div>
+          <input type="range" id="countSlider" min="2" max="10" step="2" value="6" />
+        </div>
+
+        <div class="est-card">
+          <div class="est-top"><span>Transparent Treatment Estimate</span><strong id="estTotal">&#8377;1,08,000</strong></div>
+          <div class="est-row"><span>Clinic Visits Required</span><b id="estVisits">2 Visits (7 Days)</b></div>
+          <div class="est-row"><span>No-Cost EMI Available</span><b id="estEmi">From &#8377;9,000 / mo</b></div>
+        </div>
+
+        <div class="rx-note">
+          &#9888; Clinical Note: Visual shade &amp; cost figures are indicative only. Exact treatment eligibility is confirmed only after an in-clinic 3D digital scan &amp; specialist dentist examination.
+        </div>
+
+        <form class="book-form" id="dentalForm">
+          <div class="sec-head" style="margin-bottom:2px;"><span>02 Book 3D Smile Scan</span><strong>Dr. Meera Sethi, MDS</strong></div>
+          <input type="text" id="pName" placeholder="Patient Full Name" required />
+          <select id="pSlot">
+            <option>Tomorrow • 11:00 AM (In-Clinic 3D Scan)</option>
+            <option>Tomorrow • 4:30 PM (Evening Consult)</option>
+            <option>Video Smile Assessment (International)</option>
+          </select>
+          <button type="submit" class="cta-btn">Reserve 3D Smile Consultation &rarr;</button>
+          <div class="confirm-box" id="confirmBox"></div>
+        </form>
+      </aside>
+    </div>
+
+    <div class="foot-credit">
+      Cosmetic Dental &amp; Aesthetic Clinic Demo crafted by <a href="../index.html">CleanlyBuilt.in</a>
+    </div>
+  </main>
+
+  <script>
+    const PATIENTS = {
+      ananya: { img: "./assets/lumine/smile-1.jpg", summary: "8 Ultra-Thin E.max Veneers • 2 Visits" },
+      kabir:  { img: "./assets/lumine/smile-2.jpg", summary: "14-Week Clear Aligners + Laser Polish" }
+    };
+    const TREATS = {
+      veneers:   { name: "Porcelain Veneers", unitPrice: 18000, unitWord: "Veneers", min: 2, max: 10, step: 2, def: 6, visits: "2 Visits (7 Days)", showSlider: true },
+      aligners:  { name: "Clear Aligners",    unitPrice: 78000, unitWord: "Arches",  min: 1, max: 2,  step: 1, def: 2, visits: "14–22 Weeks (Monthly Check)", showSlider: true },
+      whitening: { name: "Laser Whitening",   unitPrice: 16500, unitWord: "Session", min: 1, max: 1,  step: 1, def: 1, visits: "1 Visit (60 Minutes)", showSlider: false },
+      implants:  { name: "Dental Implants",   unitPrice: 38000, unitWord: "Implants",min: 1, max: 4,  step: 1, def: 1, visits: "2 Stages • Lifetime Warranty", showSlider: true }
+    };
+
+    const st = { patient: "ananya", shade: "bl3", treat: "veneers", count: 6, split: 50 };
+    const compareBox = document.getElementById("compareBox");
+    const beforeWrap = document.getElementById("beforeWrap");
+    const dragHandle = document.getElementById("dragHandle");
+    const afterImg = document.getElementById("afterImg");
+    const beforeImg = document.getElementById("beforeImg");
+    const countSlider = document.getElementById("countSlider");
+
+    function syncStageWidth() {
+      compareBox.style.setProperty("--stage-w", compareBox.clientWidth + "px");
+    }
+    window.addEventListener("resize", syncStageWidth);
+    syncStageWidth();
+
+    function setSplit(pct) {
+      st.split = Math.max(8, Math.min(92, pct));
+      beforeWrap.style.width = st.split + "%";
+      dragHandle.style.left = st.split + "%";
+    }
+
+    let dragging = false;
+    function moveAt(clientX) {
+      const r = compareBox.getBoundingClientRect();
+      setSplit(((clientX - r.left) / Math.max(1, r.width)) * 100);
+    }
+    compareBox.addEventListener("pointerdown", (e) => {
+      dragging = true; compareBox.setPointerCapture(e.pointerId); moveAt(e.clientX);
+    });
+    compareBox.addEventListener("pointermove", (e) => { if (dragging) moveAt(e.clientX); });
+    compareBox.addEventListener("pointerup", () => { dragging = false; });
+
+    function renderEstimator() {
+      const t = TREATS[st.treat];
+      const total = t.unitPrice * st.count;
+      document.getElementById("treatNameTop").textContent = t.name;
+      document.getElementById("countBox").style.display = t.showSlider ? "block" : "none";
+      document.getElementById("countVal").textContent = `${st.count} ${t.unitWord}`;
+      document.getElementById("estTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("estVisits").textContent = t.visits;
+      document.getElementById("estEmi").textContent = `From ₹${Math.round(total / 12).toLocaleString("en-IN")} / mo`;
+    }
+
+    document.querySelectorAll(".case-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.patient = btn.dataset.patient;
+        const p = PATIENTS[st.patient];
+        afterImg.src = p.img; beforeImg.src = p.img;
+        document.getElementById("caseSummary").textContent = p.summary;
+        document.querySelectorAll(".case-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll(".shade-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.shade = btn.dataset.shade;
+        afterImg.className = "after-img shade-" + st.shade;
+        document.getElementById("afterTag").textContent = "AFTER • " + btn.dataset.label;
+        document.querySelectorAll(".shade-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll(".t-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.treat = btn.dataset.treat;
+        const t = TREATS[st.treat];
+        countSlider.min = t.min; countSlider.max = t.max; countSlider.step = t.step;
+        st.count = t.def; countSlider.value = t.def;
+        document.querySelectorAll(".t-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderEstimator();
+      });
+    });
+
+    countSlider.addEventListener("input", (e) => { st.count = Number(e.target.value); renderEstimator(); });
+
+    document.getElementById("dentalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim() || "Patient";
+      const slot = document.getElementById("pSlot").value;
+      const box = document.getElementById("confirmBox");
+      box.innerHTML = `<strong>&#10003; 3D Smile Scan Reserved for ${name}</strong><br/>${TREATS[st.treat].name} • ${slot}. Our clinical coordinator will confirm on WhatsApp shortly.`;
+      box.classList.add("show");
+    });
+
+    setSplit(50);
+    renderEstimator();
+  </script>
+</body>
+</html>

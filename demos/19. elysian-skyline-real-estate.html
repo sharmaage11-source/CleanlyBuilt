@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELYSIAN SKYLINE — Luxury High-Rise Tower &amp; Floor-View Portal | CleanlyBuilt</title>
+  <meta name="description" content="Interactive luxury real estate pre-launch portal by CleanlyBuilt — click any floor on the 40-story tower to inspect the real balcony view at that height, switch 3BHK/4BHK/Penthouse plans, calculate live EMI, and book a VIP site visit." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141821;
+      --surface-2: #1c222e;
+      --ink: #f6f4ef;
+      --muted: #9aa3b2;
+      --gold: #dfb870;
+      --line: rgba(246, 244, 239, 0.11);
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 32px; background: rgba(12, 15, 20, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: 0.16em; color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+    .nav-meta { display: flex; gap: 22px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .nav-meta span b { color: var(--gold); }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px;
+      background: var(--gold); color: #161108; text-decoration: none; font-size: 0.75rem; font-weight: 800;
+    }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 30px 54px; }
+    .hero-bar {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .kicker {
+      display: block; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.15rem); font-weight: 600; line-height: 1.03;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .unit-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .unit-tab {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: 0.16s;
+    }
+    .unit-tab:hover { border-color: var(--gold); color: #fff; }
+    .unit-tab.active { background: var(--gold); color: #161108; border-color: var(--gold); }
+
+    /* Main 3-Part Architectural Grid: Tower Elevation Picker | Live Floor Balcony View | EMI & Site Visit */
+    .main-grid {
+      display: grid; grid-template-columns: 270px minmax(0, 1.15fr) 360px;
+      gap: 20px; align-items: start;
+    }
+
+    /* 1. Interactive Real Tower Elevation Picker */
+    .tower-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+    }
+    .tower-head {
+      padding: 13px 16px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tower-head span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .tower-head small { font-size: 0.68rem; color: var(--muted); }
+    .tower-stage {
+      position: relative; width: 100%; aspect-ratio: 3 / 4.25; background: #0a0c10; overflow: hidden;
+    }
+    .tower-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tower-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10,12,18,0.12) 0%, transparent 35%, rgba(10,12,18,0.68) 100%);
+    }
+    .floor-band {
+      position: absolute; left: 10px; right: 10px; height: 42px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      border-radius: 12px; border: 1.5px solid rgba(223, 184, 112, 0.48);
+      background: rgba(12, 15, 22, 0.78); color: #fff;
+      font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.16s, background 0.16s, border-color 0.16s;
+    }
+    .floor-band:hover { background: rgba(223, 184, 112, 0.28); border-color: var(--gold); transform: scale(1.02); }
+    .floor-band.active {
+      background: var(--gold); color: #161108; border-color: #fff2cf;
+      box-shadow: 0 0 22px rgba(223, 184, 112, 0.55);
+    }
+    .floor-band small { font-size: 0.64rem; opacity: 0.85; font-weight: 800; }
+    .tower-foot {
+      padding: 12px 14px; font-size: 0.71rem; color: var(--muted); line-height: 1.45;
+      background: #10141c; border-top: 1px solid var(--line);
+    }
+    .tower-foot strong { color: var(--gold); }
+
+    /* 2. Center: Live Balcony View Stage + Floor Specs */
+    .view-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      overflow: hidden; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.46);
+    }
+    .balcony-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 10.4; overflow: hidden; background: #090b10;
+    }
+    .balcony-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: opacity 0.25s ease, filter 0.35s ease, transform 0.55s ease;
+    }
+    .balcony-box img.fading { opacity: 0.3; }
+    .balcony-box.sky-twilight img { filter: brightness(0.84) contrast(1.08) saturate(1.15); }
+    .balcony-box.sky-golden img { filter: brightness(1.03) saturate(1.12) sepia(0.08); }
+    .balcony-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10,12,18,0.42) 0%, transparent 32%, transparent 58%, rgba(10,12,18,0.92) 100%);
+    }
+    .view-top-row {
+      position: absolute; top: 14px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .view-badge {
+      padding: 7px 13px; border-radius: 999px; background: rgba(12, 15, 22, 0.88);
+      border: 1px solid rgba(223, 184, 112, 0.45); color: var(--gold);
+      font-size: 0.69rem; font-weight: 800; letter-spacing: 0.1em;
+    }
+    .sky-pills { display: flex; gap: 6px; }
+    .sky-btn {
+      padding: 6px 11px; border-radius: 999px; background: rgba(12, 15, 22, 0.86);
+      border: 1px solid rgba(255,255,255,0.2); color: #e5e7eb;
+      font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+    }
+    .sky-btn.active { background: var(--gold); color: #161108; border-color: var(--gold); }
+    .view-bottom {
+      position: absolute; bottom: 16px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+    }
+    .view-bottom h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1.04; color: #fff;
+    }
+    .view-bottom p { font-size: 0.78rem; color: rgba(246,244,239,0.84); margin-top: 3px; max-width: 440px; }
+    .price-tag {
+      padding: 9px 15px; border-radius: 14px; background: rgba(12, 15, 22, 0.9);
+      border: 1px solid rgba(223, 184, 112, 0.48); text-align: right;
+    }
+    .price-tag strong { display: block; font-size: 1.25rem; color: var(--gold); }
+    .price-tag span { font-size: 0.67rem; color: var(--muted); }
+
+    /* Architectural Specs & Room Dimensions Grid */
+    .specs-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      padding: 16px 18px; border-top: 1px solid var(--line);
+    }
+    .spec-box {
+      padding: 11px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .spec-box small { display: block; font-size: 0.63rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .spec-box strong { display: block; font-size: 0.95rem; color: #fff; margin-top: 3px; }
+
+    .plan-strip {
+      padding: 16px 18px 18px; border-top: 1px solid var(--line); background: #10141c;
+    }
+    .plan-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .plan-head span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .plan-head strong { font-size: 0.76rem; color: var(--green); }
+    .rooms-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .room-chip {
+      padding: 10px 11px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .room-chip strong { display: block; font-size: 0.76rem; color: #fff; }
+    .room-chip span { display: block; font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+
+    /* 3. Right Column: Live EMI Calculator & VIP Site Visit Pass */
+    .calc-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 20px; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sec-head span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+    .sec-head strong { font-size: 0.78rem; color: #fff; }
+
+    .slider-row { margin-bottom: 11px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 5px; }
+    .slider-top b { color: #fff; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--gold); cursor: pointer;
+    }
+
+    .emi-summary {
+      padding: 15px 16px; border-radius: 16px; background: #0e121a;
+      border: 1px solid rgba(223, 184, 112, 0.34);
+    }
+    .emi-big { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+    .emi-big span { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .emi-big strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; color: var(--gold); line-height: 1; }
+    .emi-line { display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--muted); margin-bottom: 4px; }
+    .emi-line b { color: #fff; }
+
+    .plan-milestones {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    }
+    .ms-pill {
+      padding: 9px 7px; border-radius: 11px; text-align: center;
+      background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .ms-pill strong { display: block; font-size: 0.82rem; color: var(--gold); }
+    .ms-pill span { display: block; font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+
+    .visit-form { display: grid; gap: 9px; }
+    .visit-form input, .visit-form select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: #fff; font-family: inherit; font-size: 0.79rem; outline: none;
+    }
+    .visit-form input:focus, .visit-form select:focus { border-color: var(--gold); }
+    .cta-btn {
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #e7c47a, #c79438); color: #161108;
+      font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+    }
+    .cta-btn:hover { filter: brightness(1.06); }
+    .pass-box {
+      display: none; padding: 12px 14px; border-radius: 13px;
+      background: rgba(74, 222, 128, 0.11); border: 1px solid rgba(74, 222, 128, 0.36);
+      font-size: 0.73rem; line-height: 1.55; color: #e2fbe9;
+    }
+    .pass-box.show { display: block; }
+
+    .foot-credit {
+      text-align: center; margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .foot-credit a { color: var(--gold); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .tower-stage { aspect-ratio: 16 / 10; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .rooms-row { grid-template-columns: 1fr; }
+      .nav-meta { display: none; }
+      .nav, .wrap { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../portfolio.html" class="logo">ELYSIAN <span>SKYLINE</span></a>
+    <div class="nav-meta">
+      <span>RERA ID: <b>GGM/784/2026</b></span>
+      <span>Possession: <b>Dec 2028</b></span>
+      <span>40-Story Iconic Tower</span>
+    </div>
+    <a href="../quote.html?service=Business%20Website" class="cb-pill">Built by CleanlyBuilt &rarr;</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-bar">
+      <div>
+        <span class="kicker">Pre-Launch Residences &bull; Golf Course Extension &amp; Dubai Marina Concept</span>
+        <h1>Pick your floor. <em>See the actual balcony view.</em></h1>
+      </div>
+      <div class="unit-tabs" id="unitTabs">
+        <button type="button" class="unit-tab active" data-unit="3bhk">3BHK Signature &bull; 2,450 sq.ft</button>
+        <button type="button" class="unit-tab" data-unit="4bhk">4BHK Sky Corner &bull; 3,480 sq.ft</button>
+        <button type="button" class="unit-tab" data-unit="penthouse">5BHK Sky Penthouse &bull; 5,200 sq.ft</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- 1. REAL TOWER ELEVATION FLOOR PICKER -->
+      <section class="tower-card">
+        <div class="tower-head">
+          <span>01 Tower Elevation</span>
+          <small>Click any floor</small>
+        </div>
+        <div class="tower-stage">
+          <img src="./assets/elysian/tower.jpg" alt="Elysian Skyline 40-Story Glass Tower" />
+          <div class="tower-grad"></div>
+          <button type="button" class="floor-band" style="top:14%;" data-floor="36"><span>Floor 36 &bull; Penthouse</span><small>1 Left</small></button>
+          <button type="button" class="floor-band" style="top:37%;" data-floor="28"><span>Floor 28 &bull; Sky Deck</span><small>2 Left</small></button>
+          <button type="button" class="floor-band active" style="top:58%;" data-floor="18"><span>Floor 18 &bull; Marina</span><small>3 Left</small></button>
+          <button type="button" class="floor-band" style="top:79%;" data-floor="6"><span>Floor 06 &bull; Gardens</span><small>4 Left</small></button>
+        </div>
+        <div class="tower-foot">
+          <strong>Interactive Height Preview:</strong> Tap any level on the tower facade above to switch the real balcony outlook &amp; elevation pricing.
+        </div>
+      </section>
+
+      <!-- 2. REAL FLOOR-HEIGHT BALCONY VIEW + ARCHITECTURAL FLOOR SPECS -->
+      <section class="view-card">
+        <div class="balcony-box" id="balconyBox">
+          <img id="balconyImg" src="./assets/elysian/view-mid.jpg" alt="Actual Balcony View from Selected Floor" />
+          <div class="balcony-grad"></div>
+          <div class="view-top-row">
+            <span class="view-badge" id="floorBadge">FLOOR 18 &bull; ELEVATION 198 FT &bull; WEST FACING</span>
+            <div class="sky-pills">
+              <button type="button" class="sky-btn active" data-sky="day">Daylight</button>
+              <button type="button" class="sky-btn" data-sky="golden">Golden Hour</button>
+              <button type="button" class="sky-btn" data-sky="twilight">Twilight</button>
+            </div>
+          </div>
+          <div class="view-bottom">
+            <div>
+              <h2 id="viewTitle">Marina Skyline &amp; Canal Horizon</h2>
+              <p id="viewDesc">Unobstructed 180-degree waterfront &amp; tower vistas from your 9-ft deep travertine glass balcony.</p>
+            </div>
+            <div class="price-tag">
+              <strong id="unitPriceVal">&#8377;4.65 Cr</strong>
+              <span id="priceMeta">All-inclusive &bull; Floor Rise Included</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-box"><small>Super Area</small><strong id="specArea">2,450 sq.ft</strong></div>
+          <div class="spec-box"><small>Ceiling Height</small><strong id="specCeil">11.5 ft Clear</strong></div>
+          <div class="spec-box"><small>Deck Balcony</small><strong id="specDeck">240 sq.ft</strong></div>
+          <div class="spec-box"><small>Availability</small><strong id="specAvail" style="color:#4ade80;">3 Units Open</strong></div>
+        </div>
+
+        <div class="plan-strip">
+          <div class="plan-head">
+            <span>Residence Layout &amp; Key Room Dimensions</span>
+            <strong id="reraStatus">Vastu Compliant &bull; Private Lift Lobby</strong>
+          </div>
+          <div class="rooms-row" id="roomsRow"></div>
+        </div>
+      </section>
+
+      <!-- 3. LIVE EMI & 30:40:30 PAYMENT PLAN + VIP SITE VISIT PASS -->
+      <aside class="calc-panel">
+        <div>
+          <div class="sec-head"><span>02 Live EMI &amp; Payment Plan</span><strong id="loanUnitTag">3BHK • Floor 18</strong></div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Down Payment</span><b id="dpLabel">20% (₹93.0 L)</b></div>
+            <input type="range" id="dpSlider" min="15" max="45" step="5" value="20" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Loan Tenure</span><b id="yrLabel">20 Years • 8.5% p.a.</b></div>
+            <input type="range" id="yrSlider" min="10" max="25" step="5" value="20" />
+          </div>
+          <div class="emi-summary">
+            <div class="emi-big"><span>Estimated Monthly EMI</span><strong id="emiVal">&#8377;3.23 L/mo</strong></div>
+            <div class="emi-line"><span>Booking Token (Today)</span><b id="tokenVal">&#8377;15.0 Lakhs</b></div>
+            <div class="emi-line"><span>Loan Amount</span><b id="loanAmtVal">&#8377;3.72 Cr</b></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-head"><span>Construction-Linked Plan</span><strong>Zero Pre-EMI Option</strong></div>
+          <div class="plan-milestones">
+            <div class="ms-pill"><strong>30%</strong><span>Booking &amp; Structure</span></div>
+            <div class="ms-pill"><strong>40%</strong><span>Superstructure &amp; Glass</span></div>
+            <div class="ms-pill"><strong>30%</strong><span>On Key Handover</span></div>
+          </div>
+        </div>
+
+        <form class="visit-form" id="visitForm">
+          <div class="sec-head" style="margin-bottom:2px;"><span>03 Book Private Experience Centre</span><strong>Chauffeur Pickup</strong></div>
+          <input type="text" id="buyerName" placeholder="Your Full Name" required />
+          <select id="visitSlot">
+            <option>This Saturday • 11:30 AM (Show Flat)</option>
+            <option>This Sunday • 4:00 PM (Sunset Sky Deck)</option>
+            <option>Weekday Private Video Walkthrough</option>
+          </select>
+          <button type="submit" class="cta-btn">Generate VIP Site-Visit Pass &rarr;</button>
+          <div class="pass-box" id="passBox"></div>
+        </form>
+      </aside>
+    </div>
+
+    <div class="foot-credit">
+      Luxury Real Estate Pre-Launch Portal Concept crafted by <a href="../index.html">CleanlyBuilt.in</a>
+    </div>
+  </main>
+
+  <script>
+    const FLOORS = {
+      6: {
+        badge: "FLOOR 06 • ELEVATION 68 FT • GARDEN FACING",
+        title: "Resort Reflection Pools & Palm Courtyard",
+        desc: "Elevated above the treetops with serene views across 4 acres of landscaped gardens & reflection pools.",
+        img: "./assets/elysian/view-low.jpg",
+        riseCr: 0, avail: "4 Units Open"
+      },
+      18: {
+        badge: "FLOOR 18 • ELEVATION 198 FT • WEST FACING",
+        title: "Marina Skyline & Canal Horizon",
+        desc: "Unobstructed 180-degree waterfront & tower vistas from your 9-ft deep travertine glass balcony.",
+        img: "./assets/elysian/view-mid.jpg",
+        riseCr: 0.35, avail: "3 Units Open"
+      },
+      28: {
+        badge: "FLOOR 28 • ELEVATION 308 FT • SKY GARDEN LEVEL",
+        title: "High-Altitude Skyline & Sky Deck",
+        desc: "Direct private access to the double-height resident sky garden with panoramic sunset horizon views.",
+        img: "./assets/elysian/view-mid.jpg",
+        riseCr: 0.72, avail: "2 Units Open"
+      },
+      36: {
+        badge: "FLOOR 36 • ELEVATION 410 FT • CLOUD PENTHOUSE",
+        title: "360° Golden-Hour Sky Penthouse Horizon",
+        desc: "Commanding above-the-clouds sunset panorama across the entire metropolitan skyline with plunge deck.",
+        img: "./assets/elysian/view-penthouse.jpg",
+        riseCr: 1.45, avail: "Final 1 Unit"
+      }
+    };
+
+    const UNITS = {
+      "3bhk": {
+        label: "3BHK Signature", area: "2,450 sq.ft", ceil: "11.5 ft Clear", deck: "240 sq.ft", baseCr: 4.30,
+        rooms: [
+          ["Grand Living & Dining", "24' × 16' • Italian Marble"],
+          ["Master Suite + Walk-In", "17' × 14' • Balcony Access"],
+          ["Modular Chef Kitchen", "13' × 10' • Miele Appliances"]
+        ]
+      },
+      "4bhk": {
+        label: "4BHK Sky Corner", area: "3,480 sq.ft", ceil: "12.0 ft Clear", deck: "380 sq.ft", baseCr: 6.10,
+        rooms: [
+          ["Corner Glass Salon", "28' × 18' • 270° Skyline"],
+          ["Primary + 3 Suites", "All En-Suite • Teak Flooring"],
+          ["Private Lift Foyer", "Biometric Direct Entry"]
+        ]
+      },
+      "penthouse": {
+        label: "5BHK Sky Penthouse", area: "5,200 sq.ft", ceil: "14.5 ft Double", deck: "820 sq.ft", baseCr: 10.40,
+        rooms: [
+          ["Double-Height Atrium", "32' × 22' • Private Plunge Deck"],
+          ["5 Panoramic Suites", "Private Study & Bar Lounge"],
+          ["Dedicated Staff Wing", "3 EV Basement Bays Included"]
+        ]
+      }
+    };
+
+    const st = { floor: 18, unit: "3bhk", sky: "day", dpPct: 20, yrs: 20 };
+    const balconyImg = document.getElementById("balconyImg");
+    const balconyBox = document.getElementById("balconyBox");
+
+    function renderAll(animateImg) {
+      const f = FLOORS[st.floor];
+      const u = UNITS[st.unit];
+      const totalCr = u.baseCr + f.riseCr;
+
+      if (animateImg && balconyImg.getAttribute("src") !== f.img) {
+        balconyImg.classList.add("fading");
+        setTimeout(() => { balconyImg.src = f.img; balconyImg.classList.remove("fading"); }, 150);
+      } else {
+        balconyImg.src = f.img;
+      }
+
+      document.getElementById("floorBadge").textContent = f.badge;
+      document.getElementById("viewTitle").textContent = f.title;
+      document.getElementById("viewDesc").textContent = f.desc;
+      document.getElementById("unitPriceVal").textContent = `₹${totalCr.toFixed(2)} Cr`;
+      document.getElementById("specArea").textContent = u.area;
+      document.getElementById("specCeil").textContent = u.ceil;
+      document.getElementById("specDeck").textContent = u.deck;
+      document.getElementById("specAvail").textContent = f.avail;
+      document.getElementById("loanUnitTag").textContent = `${u.label} • Floor ${st.floor}`;
+
+      document.getElementById("roomsRow").innerHTML = u.rooms.map(([n, d]) => `
+        <div class="room-chip"><strong>${n}</strong><span>${d}</span></div>
+      `).join("");
+
+      // Live EMI math (8.5% p.a.)
+      const dpCr = totalCr * (st.dpPct / 100);
+      const loanCr = totalCr - dpCr;
+      const P = loanCr * 1e7;
+      const r = 0.085 / 12;
+      const n = st.yrs * 12;
+      const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+      document.getElementById("dpLabel").textContent = `${st.dpPct}% (₹${(dpCr * 100).toFixed(0)} L)`;
+      document.getElementById("yrLabel").textContent = `${st.yrs} Years • 8.5% p.a.`;
+      document.getElementById("emiVal").textContent = `₹${(emi / 1e5).toFixed(2)} L/mo`;
+      document.getElementById("loanAmtVal").textContent = `₹${loanCr.toFixed(2)} Cr`;
+      document.getElementById("tokenVal").textContent = st.unit === "penthouse" ? "₹25.0 Lakhs" : "₹15.0 Lakhs";
+    }
+
+    document.querySelectorAll(".floor-band").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.floor = Number(btn.dataset.floor);
+        if (st.floor === 36) st.unit = "penthouse";
+        document.querySelectorAll(".floor-band").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".unit-tab").forEach((b) => b.classList.toggle("active", b.dataset.unit === st.unit));
+        renderAll(true);
+      });
+    });
+
+    document.querySelectorAll(".unit-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.unit = btn.dataset.unit;
+        if (st.unit === "penthouse") st.floor = 36;
+        else if (st.floor === 36) st.floor = 18;
+        document.querySelectorAll(".unit-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".floor-band").forEach((b) => b.classList.toggle("active", Number(b.dataset.floor) === st.floor));
+        renderAll(true);
+      });
+    });
+
+    document.querySelectorAll(".sky-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st.sky = btn.dataset.sky;
+        document.querySelectorAll(".sky-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        balconyBox.classList.remove("sky-golden", "sky-twilight");
+        if (st.sky === "golden") balconyBox.classList.add("sky-golden");
+        if (st.sky === "twilight") balconyBox.classList.add("sky-twilight");
+      });
+    });
+
+    document.getElementById("dpSlider").addEventListener("input", (e) => { st.dpPct = Number(e.target.value); renderAll(false); });
+    document.getElementById("yrSlider").addEventListener("input", (e) => { st.yrs = Number(e.target.value); renderAll(false); });
+
+    document.getElementById("visitForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("buyerName").value.trim() || "VIP Guest";
+      const slot = document.getElementById("visitSlot").value;
+      const code = "ELY-" + Math.floor(1000 + Math.random() * 9000);
+      const box = document.getElementById("passBox");
+      box.innerHTML = `<strong>&#10003; VIP Pass ${code} Confirmed for ${name}</strong><br/>Floor ${st.floor} • ${UNITS[st.unit].label} • ${slot}. Floor plan brochure & location pin ready on WhatsApp.`;
+      box.classList.add("show");
+    });
+
+    renderAll(false);
+  </script>
+</body>
+</html>

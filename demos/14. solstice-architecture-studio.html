@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLSTICE RESIDENCES — Interactive 3BHK &amp; 4BHK Flat Interior Studio | Demo by CleanlyBuilt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --surface: #ffffff;
+      --ink: #171a21;
+      --muted: #646a76;
+      --accent: #b95e33;
+      --line: rgba(23, 26, 33, 0.1);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { overflow-x: hidden; background: var(--bg); }
+
+    /* Clean Architectural Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 26px;
+      background: rgba(244, 241, 235, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink);
+      font-size: 14px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .brand-sq { width: 16px; height: 16px; border-radius: 4px; background: var(--ink); display: inline-block; position: relative; }
+    .brand-sq::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .bhk-toggle {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: #e7e2d8; border: 1px solid var(--line);
+    }
+    .bhk-btn {
+      padding: 6px 15px; border-radius: 999px; border: none; background: transparent;
+      font-family: var(--sans); font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer;
+    }
+    .bhk-btn.active { background: var(--ink); color: #fff; }
+    .cb-pill {
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--ink); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+
+    /* ================= MAIN LIVE APARTMENT WORKSPACE ================= */
+    .studio-wrap {
+      max-width: 1400px; margin: 0 auto;
+      padding: 82px 22px 54px;
+    }
+    .studio-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .studio-head h1 {
+      font-family: var(--serif); font-size: clamp(32px, 3.8vw, 50px);
+      line-height: 1.02; font-weight: 600;
+    }
+    .studio-head h1 em { font-style: italic; color: var(--accent); }
+
+    .room-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .room-tab {
+      padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: #fff; color: var(--ink); font-family: var(--sans);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .room-tab:hover { border-color: var(--accent); }
+    .room-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .room-tab.hidden-3bhk { display: none; }
+
+    /* Split Workspace: Left Photorealistic Room Viewport + Right Tactile Controls */
+    .workspace {
+      display: grid; grid-template-columns: 1.45fr 380px; gap: 22px; align-items: start;
+    }
+
+    /* ================= PHOTOREALISTIC INTERACTIVE ROOM VIEWPORT ================= */
+    .room-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #14171d;
+      box-shadow: 0 26px 65px rgba(23, 26, 33, 0.16);
+      border: 1px solid rgba(23, 26, 33, 0.12);
+    }
+    .room-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: filter 0.45s ease;
+    }
+
+    /* Layer 1: Optical Wall Paint Tint (Preserves real shadows via multiply!) */
+    .wall-paint-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.88) 54%, rgba(0,0,0,0.12) 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.88) 54%, rgba(0,0,0,0.12) 72%, transparent 100%);
+    }
+
+    /* Layer 2: Furniture Upholstery / Material Accent Zone */
+    .furniture-tint-layer {
+      position: absolute; left: 20%; right: 0; bottom: 0; top: 48%; pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0;
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+      mask-image: radial-gradient(ellipse at 65% 68%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 65% 68%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, transparent 80%);
+    }
+
+    /* Layer 3: Realistic Evening / Curtain Dimming Shade */
+    .ambiance-shade {
+      position: absolute; inset: 0; pointer-events: none;
+      background: #090e1c;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Layer 4: Motorized Pleated Curtains Drawn Over the Room's Window! */
+    .curtain-zone {
+      position: absolute; top: 0; bottom: 0; right: 0; width: 30%;
+      overflow: hidden; pointer-events: none;
+      transition: width 0.3s ease;
+    }
+    .curtain-panel {
+      position: absolute; top: 0; bottom: 0; right: 0;
+      width: 0%;
+      background-color: #ebe5d9;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(255, 255, 255, 0.14) 9px,
+        rgba(0, 0, 0, 0.18) 19px,
+        rgba(255, 255, 255, 0.08) 28px
+      );
+      box-shadow: -12px 0 28px rgba(0, 0, 0, 0.35);
+      transition: width 0.25s ease, background-color 0.3s ease;
+    }
+    .curtain-rod {
+      position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(180deg, #3c3631, #1c1917);
+      opacity: 0.75;
+    }
+
+    /* Layer 5: Architectural Lighting Overlays (Cove LED + Main Chandelier + Lamps!) */
+    .light-cove {
+      position: absolute; top: 0; left: 0; right: 0; height: 22%; pointer-events: none;
+      mix-blend-mode: screen; opacity: 0; transition: opacity 0.35s ease;
+    }
+    .light-main {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: screen; opacity: 0; transition: opacity 0.35s ease;
+    }
+    .light-lamps {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: screen; opacity: 0; transition: opacity 0.35s ease;
+    }
+
+    /* Floating Interactive Furniture Hotspot Badges on the Real Room */
+    .hotspot {
+      position: absolute; z-index: 12;
+      transform: translate(-50%, -50%);
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(17, 21, 30, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .hs-dot { width: 7px; height: 7px; border-radius: 50%; background: #f5b963; }
+
+    /* Top-left Room Status Badge */
+    .room-hud-top {
+      position: absolute; top: 16px; left: 16px; right: 16px; z-index: 15;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .hud-tag {
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(15, 20, 30, 0.82); color: #fff;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .day-night-pill {
+      pointer-events: auto;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(15, 20, 30, 0.86); color: #fff;
+      font-family: var(--sans); font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .day-night-pill:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Bottom Room Spec Strip beneath viewport */
+    .spec-strip {
+      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .spec-box {
+      padding: 13px 15px; border-radius: 16px; background: #fff; border: 1px solid var(--line);
+    }
+    .spec-box span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .spec-box strong { font-size: 13.5px; color: var(--ink); font-weight: 800; }
+
+    /* ================= RIGHT PANEL: REALISTIC INTERIOR CONTROLS & GLASS SWITCHBOARD ================= */
+    .controls-panel {
+      background: #fff; border-radius: 26px; padding: 20px;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 50px rgba(23, 26, 33, 0.07);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .ctrl-block { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .ctrl-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .ctrl-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .ctrl-title strong { color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+    /* Paint Swatches */
+    .swatch-grid { display: flex; gap: 9px; flex-wrap: wrap; }
+    .paint-dot {
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      border: 2px solid rgba(0, 0, 0, 0.12); transition: transform 0.18s;
+      position: relative;
+    }
+    .paint-dot:hover { transform: scale(1.1); }
+    .paint-dot.active { border: 3px solid var(--ink); box-shadow: 0 0 0 3px rgba(185, 94, 51, 0.25); }
+
+    /* Furniture Style Chips */
+    .furn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .furn-btn {
+      padding: 10px 11px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: var(--bg); text-align: left; cursor: pointer; font-family: var(--sans);
+      transition: all 0.18s;
+    }
+    .furn-btn:hover { border-color: var(--accent); }
+    .furn-btn.active { background: #fff8f3; border-color: var(--ink); }
+    .furn-btn strong { display: block; font-size: 12px; color: var(--ink); }
+    .furn-btn span { display: block; font-size: 10.5px; color: var(--muted); }
+
+    /* Tactile Smart Glass Wall Switchboard! */
+    .switchboard {
+      padding: 14px; border-radius: 18px;
+      background: linear-gradient(155deg, #1b202b 0%, #10131a 100%);
+      border: 1.5px solid #2c3342;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.12);
+    }
+    .sb-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .switch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .touch-sw {
+      padding: 11px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04); color: #94a3b8;
+      font-family: var(--sans); font-size: 10.5px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .sw-led {
+      width: 22px; height: 4px; border-radius: 999px; background: #334155;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .touch-sw.on { background: rgba(255, 255, 255, 0.11); color: #fff; border-color: rgba(245, 185, 99, 0.55); }
+    .touch-sw.on .sw-led { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+
+    .kelvin-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .kel-btn {
+      flex: 1; padding: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+      background: transparent; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .kel-btn.active { background: #fff; color: #0f172a; border-color: #fff; }
+
+    .dimmer-row { display: flex; align-items: center; gap: 10px; font-size: 10.5px; color: #cbd5e1; font-weight: 700; }
+    .dimmer-row input { flex: 1; accent-color: #fbbf24; cursor: pointer; }
+
+    /* Curtains Slider & Fabric Selector */
+    .curtain-slider { width: 100%; accent-color: var(--accent); cursor: pointer; margin-bottom: 10px; }
+    .fabric-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .fab-btn {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); font-size: 11px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .fab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .wa-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 14px 18px; border-radius: 999px;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-size: 13.5px; font-weight: 800; transition: background 0.2s;
+    }
+    .wa-cta:hover { background: #9c4a24; }
+
+    footer {
+      text-align: center; padding: 24px 20px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--line); background: #ece7de;
+    }
+    footer a { color: var(--ink); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 1060px) {
+      .workspace { grid-template-columns: 1fr; }
+      .spec-strip { grid-template-columns: 1fr 1fr; }
+      .cb-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-sq"></span>SOLSTICE</a>
+    <div class="bhk-toggle" id="bhkToggle">
+      <button class="bhk-btn" data-bhk="3BHK" type="button">3BHK • 2,150 sq.ft</button>
+      <button class="bhk-btn active" data-bhk="4BHK" type="button">4BHK • 2,980 sq.ft</button>
+    </div>
+    <a class="cb-pill" href="https://cleanlybuilt.in/quote.html" target="_blank" rel="noopener">Built by CleanlyBuilt →</a>
+  </header>
+
+  <main class="studio-wrap">
+    <div class="studio-head">
+      <div>
+        <div class="eyebrow">Real-Apartment Live Interior Configurator</div>
+        <h1>Customize your <em>3BHK / 4BHK flat</em> live.</h1>
+      </div>
+      <div class="room-tabs" id="roomTabs">
+        <button class="room-tab active" data-room="living" type="button">01 Living Room</button>
+        <button class="room-tab" data-room="master" type="button">02 Master Bedroom</button>
+        <button class="room-tab" data-room="kitchen" type="button">03 Modular Kitchen</button>
+        <button class="room-tab" data-room="study" id="tab4thRoom" type="button">04 4BHK Family Lounge</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: PHOTOREALISTIC APARTMENT VIEWPORT -->
+      <div>
+        <div class="room-viewport" id="roomViewport">
+          <img class="room-photo" id="roomPhoto" src="assets/solstice/1-living.jpg" alt="Luxury Apartment Room" />
+          <div class="wall-paint-layer" id="wallPaintLayer"></div>
+          <div class="furniture-tint-layer" id="furnTintLayer"></div>
+          <div class="ambiance-shade" id="ambianceShade"></div>
+
+          <!-- Motorized Curtain Drapes positioned on the real window side -->
+          <div class="curtain-zone" id="curtainZone">
+            <div class="curtain-rod"></div>
+            <div class="curtain-panel" id="curtainPanel"></div>
+          </div>
+
+          <!-- Real Optical Lighting Overlays -->
+          <div class="light-cove" id="lightCove"></div>
+          <div class="light-main" id="lightMain"></div>
+          <div class="light-lamps" id="lightLamps"></div>
+
+          <!-- Floating Room & Furniture Spec Pins -->
+          <div id="hotspotsWrap"></div>
+
+          <div class="room-hud-top">
+            <span class="hud-tag" id="hudRoomTag">4BHK SKY RESIDENCE • LIVING ROOM</span>
+            <button id="dayNightBtn" class="day-night-pill" type="button">☀️ Daytime • Switch to Evening</button>
+          </div>
+        </div>
+
+        <div class="spec-strip">
+          <div class="spec-box"><span>Configuration</span><strong id="spBhk">4BHK (2,980 sq.ft)</strong></div>
+          <div class="spec-box"><span>Wall Paint</span><strong id="spPaint">Warm Alabaster</strong></div>
+          <div class="spec-box"><span>Furniture Finish</span><strong id="spFurn">Cognac Leather &amp; Oak</strong></div>
+          <div class="spec-box"><span>Lighting &amp; Drapes</span><strong id="spLight">Cove + Lamps • 2700K</strong></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TACTILE INTERIOR CUSTOMIZER CONTROLS -->
+      <aside class="controls-panel">
+        <!-- 1. WALL PAINT COLOUR -->
+        <div class="ctrl-block">
+          <div class="ctrl-title"><span>01 Wall Paint Colour</span><strong id="lblPaint">Warm Alabaster</strong></div>
+          <div class="swatch-grid" id="paintGrid">
+            <button class="paint-dot active" data-name="Warm Alabaster" data-col="transparent" data-op="0" style="background:#f3efe6;" title="Warm Alabaster"></button>
+            <button class="paint-dot" data-name="Sage Mist" data-col="#8ea897" data-op="0.48" style="background:#9eb8a7;" title="Sage Mist"></button>
+            <button class="paint-dot" data-name="Terracotta Clay" data-col="#cf8b6d" data-op="0.46" style="background:#d99577;" title="Terracotta Clay"></button>
+            <button class="paint-dot" data-name="Nordic Slate" data-col="#7e94a8" data-op="0.50" style="background:#8aa1b5;" title="Nordic Slate"></button>
+            <button class="paint-dot" data-name="Sandstone Taupe" data-col="#bfa78b" data-op="0.48" style="background:#c9b296;" title="Sandstone Taupe"></button>
+            <button class="paint-dot" data-name="Blush Cashmere" data-col="#d6a8a8" data-op="0.42" style="background:#e0b6b6;" title="Blush Cashmere"></button>
+          </div>
+        </div>
+
+        <!-- 2. FURNITURE & UPHOLSTERY -->
+        <div class="ctrl-block">
+          <div class="ctrl-title"><span>02 Furniture &amp; Finish</span><strong id="lblFurn">Cognac &amp; Oak</strong></div>
+          <div class="furn-grid" id="furnGrid">
+            <button class="furn-btn active" data-name="Cognac Leather & Oak" data-col="transparent" data-op="0" type="button"><strong>Cognac &amp; Oak</strong><span>Tan leather + warm wood</span></button>
+            <button class="furn-btn" data-name="Emerald Velvet & Brass" data-col="#136b54" data-op="0.62" type="button"><strong>Emerald Velvet</strong><span>Jewel plush + brushed brass</span></button>
+            <button class="furn-btn" data-name="Ivory Bouclé & Teak" data-col="#fff8eb" data-op="0.55" type="button"><strong>Ivory Bouclé</strong><span>Soft cloud weave + teak</span></button>
+            <button class="furn-btn" data-name="Obsidian Linen & Ash" data-col="#1f2937" data-op="0.65" type="button"><strong>Charcoal Linen</strong><span>Architectural dark weave</span></button>
+          </div>
+        </div>
+
+        <!-- 3. TACTILE SMART GLASS SWITCHBOARD -->
+        <div class="ctrl-block">
+          <div class="ctrl-title"><span>03 Smart Glass Switchboard</span><strong id="lblDim">85% Brightness</strong></div>
+          <div class="switchboard">
+            <div class="sb-top"><span>SOLSTICE TOUCH • 4-GANG</span><span style="color:#4ade80;">● LIVE</span></div>
+            <div class="switch-row">
+              <button class="touch-sw on" id="swCove" type="button"><span class="sw-led"></span>Cove LED</button>
+              <button class="touch-sw" id="swMain" type="button"><span class="sw-led"></span>Chandelier</button>
+              <button class="touch-sw on" id="swLamps" type="button"><span class="sw-led"></span>Lamps</button>
+            </div>
+            <div class="kelvin-row" id="kelvinRow">
+              <button class="kel-btn active" data-k="2700K" data-rgb="255, 194, 108" type="button">2700K Warm</button>
+              <button class="kel-btn" data-k="4000K" data-rgb="255, 236, 204" type="button">4000K Natural</button>
+              <button class="kel-btn" data-k="6000K" data-rgb="206, 232, 255" type="button">6000K Cool</button>
+            </div>
+            <div class="dimmer-row">
+              <span>Dimmer</span>
+              <input id="dimSlider" type="range" min="20" max="100" value="85" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. MOTORIZED CURTAINS -->
+        <div class="ctrl-block">
+          <div class="ctrl-title"><span>04 Motorized Curtains</span><strong id="lblCurtain">25% Drawn</strong></div>
+          <input id="curtainSlider" class="curtain-slider" type="range" min="0" max="100" value="25" />
+          <div class="fabric-row" id="fabricRow">
+            <button class="fab-btn active" data-fab="Cream Linen" data-col="#ece5d8" type="button">Cream Sheer</button>
+            <button class="fab-btn" data-fab="Champagne Silk" data-col="#d7c29e" type="button">Champagne</button>
+            <button class="fab-btn" data-fab="Olive Velvet" data-col="#5c6b57" type="button">Olive Velvet</button>
+            <button class="fab-btn" data-fab="Charcoal Blackout" data-col="#2a2e36" type="button">Blackout</button>
+          </div>
+        </div>
+
+        <a id="waDesignBtn" class="wa-cta" href="#" target="_blank" rel="noopener">Get Free 3BHK / 4BHK Design Quote on WhatsApp →</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Interactive Real-Apartment 3BHK / 4BHK Interior Configurator crafted by <a href="https://cleanlybuilt.in" target="_blank" rel="noopener">CleanlyBuilt Studio</a>
+  </footer>
+
+  <script>
+    const ROOMS = {
+      living: {
+        name: "Living Room", img: "assets/solstice/1-living.jpg", winWidth: "24%",
+        mainLight: "radial-gradient(circle at 48% 18%, rgba(RGB, A) 0%, rgba(RGB, 0) 58%)",
+        lampLight: "radial-gradient(circle at 31% 48%, rgba(RGB, A) 0%, transparent 22%), radial-gradient(circle at 48% 48%, rgba(RGB, A) 0%, transparent 22%)",
+        pins: [{ x: "78%", y: "66%", t: "Italian Sectional Sofa" }, { x: "50%", y: "74%", t: "Oak Coffee Table" }]
+      },
+      master: {
+        name: "Master Bedroom", img: "assets/solstice/2-master.jpg", winWidth: "36%",
+        mainLight: "radial-gradient(circle at 54% 16%, rgba(RGB, A) 0%, rgba(RGB, 0) 46%)",
+        lampLight: "radial-gradient(circle at 8% 48%, rgba(RGB, A) 0%, transparent 25%), radial-gradient(circle at 61% 46%, rgba(RGB, A) 0%, transparent 25%)",
+        pins: [{ x: "42%", y: "66%", t: "Channel-Tufted King Bed" }, { x: "54%", y: "18%", t: "Brass Sputnik Chandelier" }]
+      },
+      kitchen: {
+        name: "Modular Kitchen", img: "assets/solstice/3-kitchen.jpg", winWidth: "0%",
+        mainLight: "radial-gradient(circle at 44% 12%, rgba(RGB, A) 0%, rgba(RGB, 0) 56%)",
+        lampLight: "linear-gradient(180deg, transparent 42%, rgba(RGB, A) 50%, transparent 62%)",
+        pins: [{ x: "45%", y: "82%", t: "Honed Marble Island" }, { x: "38%", y: "34%", t: "Handleless Matte Cabinetry" }]
+      },
+      study: {
+        name: "4BHK Family Lounge", img: "assets/solstice/4-study.jpg", winWidth: "18%",
+        mainLight: "radial-gradient(circle at 63% 43%, rgba(RGB, A) 0%, rgba(RGB, 0) 42%)",
+        lampLight: "radial-gradient(circle at 63% 43%, rgba(RGB, A) 0%, transparent 28%), radial-gradient(circle at 18% 46%, rgba(RGB, A) 0%, transparent 24%)",
+        pins: [{ x: "48%", y: "68%", t: "Modular Linen Lounge Sofa" }, { x: "63%", y: "41%", t: "Brushed Brass Arc Lamp" }]
+      }
+    };
+
+    let bhk = "4BHK";
+    let currentRoom = "living";
+    let isEvening = false;
+    let paint = { name: "Warm Alabaster", col: "transparent", op: 0 };
+    let furn = { name: "Cognac Leather & Oak", col: "transparent", op: 0 };
+    let sw = { cove: true, main: false, lamps: true };
+    let kelvin = { k: "2700K", rgb: "255, 194, 108" };
+    let dim = 0.85;
+    let curtainPct = 25;
+    let curtainFab = { name: "Cream Linen", col: "#ece5d8" };
+
+    function renderAll() {
+      const r = ROOMS[currentRoom];
+      document.getElementById("roomPhoto").src = r.img;
+      document.getElementById("hudRoomTag").textContent = `${bhk} SKY RESIDENCE • ${r.name.toUpperCase()}`;
+
+      // Wall Paint Layer
+      const wp = document.getElementById("wallPaintLayer");
+      wp.style.backgroundColor = paint.col;
+      wp.style.opacity = paint.op;
+
+      // Furniture Upholstery Tint Layer
+      const ft = document.getElementById("furnTintLayer");
+      ft.style.backgroundColor = furn.col;
+      ft.style.opacity = furn.op;
+
+      // Curtains drawn across window + subtle daylight dimming when closed
+      const cz = document.getElementById("curtainZone");
+      cz.style.width = r.winWidth;
+      const cp = document.getElementById("curtainPanel");
+      cp.style.width = curtainPct + "%";
+      cp.style.backgroundColor = curtainFab.col;
+
+      // Ambiance (Day vs Evening + Blackout curtain effect)
+      const blackoutBoost = curtainFab.name === "Charcoal Blackout" ? (curtainPct / 100) * 0.22 : (curtainPct / 100) * 0.08;
+      const baseDark = (isEvening ? 0.44 : 0) + blackoutBoost;
+      document.getElementById("ambianceShade").style.opacity = baseDark.toFixed(2);
+      document.getElementById("roomPhoto").style.filter = isEvening ? "brightness(0.76) contrast(1.06)" : "brightness(1)";
+
+      // Real Optical Lighting (Cove LED, Chandelier/Main, Lamps)
+      const lightStrength = dim * (isEvening ? 0.78 : 0.44);
+      const coveEl = document.getElementById("lightCove");
+      coveEl.style.background = `linear-gradient(180deg, rgba(${kelvin.rgb}, ${(lightStrength * 0.92).toFixed(2)}) 0%, rgba(${kelvin.rgb}, 0) 100%)`;
+      coveEl.style.opacity = sw.cove ? 1 : 0;
+
+      const mainEl = document.getElementById("lightMain");
+      mainEl.style.background = r.mainLight.replaceAll("RGB", kelvin.rgb).replaceAll("A", (lightStrength * 0.95).toFixed(2));
+      mainEl.style.opacity = sw.main ? 1 : 0;
+
+      const lampEl = document.getElementById("lightLamps");
+      lampEl.style.background = r.lampLight.replaceAll("RGB", kelvin.rgb).replaceAll("A", (lightStrength * 0.88).toFixed(2));
+      lampEl.style.opacity = sw.lamps ? 1 : 0;
+
+      // Hotspots
+      document.getElementById("hotspotsWrap").innerHTML = r.pins.map((p) => `
+        <span class="hotspot" style="left:${p.x};top:${p.y};"><span class="hs-dot"></span>${p.t}</span>
+      `).join("");
+
+      // Update Spec Strip & Labels
+      document.getElementById("spBhk").textContent = bhk === "4BHK" ? "4BHK (2,980 sq.ft)" : "3BHK (2,150 sq.ft)";
+      document.getElementById("spPaint").textContent = paint.name;
+      document.getElementById("lblPaint").textContent = paint.name;
+      document.getElementById("spFurn").textContent = furn.name;
+      document.getElementById("lblFurn").textContent = furn.name.split(" & ")[0];
+      document.getElementById("lblDim").textContent = Math.round(dim * 100) + "% Brightness";
+      document.getElementById("lblCurtain").textContent = `${curtainPct}% Drawn (${curtainFab.name})`;
+
+      const onLights = [sw.cove && "Cove", sw.main && "Chandelier", sw.lamps && "Lamps"].filter(Boolean).join(" + ") || "All Off";
+      document.getElementById("spLight").textContent = `${onLights} • ${kelvin.k}`;
+
+      const msg = encodeURIComponent(
+        `Hi CleanlyBuilt! I designed a ${bhk} luxury apartment in SOLSTICE (${r.name}, ${paint.name} walls, ${furn.name} furniture, ${onLights} @ ${kelvin.k}, ${curtainFab.name} curtains). I'd love an interactive real-estate / interior website like this!`
+      );
+      document.getElementById("waDesignBtn").href = `https://wa.me/918744882317?text=${msg}`;
+    }
+
+    // BHK Switcher
+    document.querySelectorAll("#bhkToggle .bhk-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#bhkToggle .bhk-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        bhk = btn.dataset.bhk;
+        const tab4 = document.getElementById("tab4thRoom");
+        tab4.classList.toggle("hidden-3bhk", bhk === "3BHK");
+        if (bhk === "3BHK" && currentRoom === "study") {
+          currentRoom = "living";
+          document.querySelectorAll("#roomTabs .room-tab").forEach((t) => t.classList.toggle("active", t.dataset.room === "living"));
+        }
+        renderAll();
+      };
+    });
+
+    // Room Switcher
+    document.querySelectorAll("#roomTabs .room-tab").forEach((tab) => {
+      tab.onclick = () => {
+        document.querySelectorAll("#roomTabs .room-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentRoom = tab.dataset.room;
+        renderAll();
+      };
+    });
+
+    // Day / Evening toggle
+    document.getElementById("dayNightBtn").onclick = () => {
+      isEvening = !isEvening;
+      document.getElementById("dayNightBtn").textContent = isEvening ? "🌙 Evening Mode • Switch to Daytime" : "☀️ Daytime • Switch to Evening";
+      renderAll();
+    };
+
+    // Wall Paint
+    document.querySelectorAll("#paintGrid .paint-dot").forEach((dot) => {
+      dot.onclick = () => {
+        document.querySelectorAll("#paintGrid .paint-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        paint = { name: dot.dataset.name, col: dot.dataset.col, op: parseFloat(dot.dataset.op) };
+        renderAll();
+      };
+    });
+
+    // Furniture Finish
+    document.querySelectorAll("#furnGrid .furn-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#furnGrid .furn-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        furn = { name: btn.dataset.name, col: btn.dataset.col, op: parseFloat(btn.dataset.op) };
+        renderAll();
+      };
+    });
+
+    // Smart Switches
+    [["swCove", "cove"], ["swMain", "main"], ["swLamps", "lamps"]].forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      el.onclick = () => { sw[key] = !sw[key]; el.classList.toggle("on", sw[key]); renderAll(); };
+    });
+
+    // Kelvin & Dimmer
+    document.querySelectorAll("#kelvinRow .kel-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#kelvinRow .kel-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        kelvin = { k: btn.dataset.k, rgb: btn.dataset.rgb };
+        renderAll();
+      };
+    });
+    document.getElementById("dimSlider").oninput = (e) => { dim = parseInt(e.target.value, 10) / 100; renderAll(); };
+
+    // Motorized Curtains & Fabrics
+    document.getElementById("curtainSlider").oninput = (e) => { curtainPct = parseInt(e.target.value, 10); renderAll(); };
+    document.querySelectorAll("#fabricRow .fab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#fabricRow .fab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        curtainFab = { name: btn.dataset.fab, col: btn.dataset.col };
+        renderAll();
+      };
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

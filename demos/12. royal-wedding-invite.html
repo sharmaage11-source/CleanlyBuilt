@@ -34,6 +34,12 @@
     -webkit-tap-highlight-color: transparent;
   }
   body.gate-locked { overflow: hidden; height: 100vh; }
+  body.gate-locked .petal,
+  body.gate-locked .edge-mandala,
+  body.gate-locked .sacred-mandala-spin,
+  body.gate-locked .bell-wrap,
+  body.gate-locked .diya-flame { animation-play-state: paused; }
+  .royal-teal-section, .scratch-section, .rsvp-section { content-visibility: auto; contain-intrinsic-size: 900px; }
 
   /* Floating Agency Top Bar */
   .cb-bar {
@@ -50,8 +56,7 @@
     gap: 10px;
     padding: 8px 12px 8px 16px;
     border-radius: 999px;
-    background: rgba(8, 12, 14, 0.82);
-    backdrop-filter: blur(12px);
+    background: rgba(8, 12, 14, 0.94);
     border: 1px solid rgba(232, 196, 116, 0.34);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }

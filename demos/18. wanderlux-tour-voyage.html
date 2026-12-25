@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WANDERLUX — Live 360° Google Street View Tour Packages | Interactive Demo by CleanlyBuilt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f1520;
+      --cream: #f8f5ef;
+      --gold: #f5b963;
+      --accent: #e85d2a;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #070b14; color: #fff; font-family: var(--sans); }
+    body { overflow-x: hidden; background: #070b14; }
+
+    /* Clean Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(7, 11, 20, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+      font-family: var(--serif); font-size: 25px; font-weight: 700; letter-spacing: 0.12em;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .top-nav { display: flex; align-items: center; gap: 20px; font-size: 12.5px; font-weight: 700; }
+    .top-nav a { color: rgba(255,255,255,0.86); text-decoration: none; }
+    .top-nav a:hover { color: #fff; }
+    .cb-pill {
+      padding: 8px 16px; border-radius: 999px;
+      background: #fff; color: #0f1520 !important; font-weight: 800; font-size: 12px;
+    }
+
+    /* ================= HERO: LIVE 360° GOOGLE STREET VIEW EXPLORER ================= */
+    .sv-hero {
+      padding: 82px 24px 36px;
+      max-width: 1360px; margin: 0 auto;
+      min-height: 100vh;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .sv-header {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    }
+    .sv-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(245, 185, 99, 0.14); border: 1px solid rgba(245, 185, 99, 0.35);
+      color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sv-header h1 {
+      font-family: var(--serif); font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.02; font-weight: 600;
+    }
+    .sv-header h1 em { font-style: italic; color: var(--gold); }
+    .sv-sub-right {
+      max-width: 380px; font-size: 13.5px; line-height: 1.6; color: #94a3b8;
+    }
+
+    /* Main Street View Stage (Instant HD Backdrop + Real Interactive 360° Google Street View!) */
+    .sv-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: #0b1120;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .sv-backdrop {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: background-image 0.3s ease;
+    }
+    .sv-iframe {
+      position: relative; z-index: 2;
+      width: 100%; height: 100%; border: 0; display: block;
+    }
+
+    /* Floating Street Info Badge Top-Right (non-blocking pointer-events!) */
+    .sv-badge {
+      position: absolute; top: 16px; right: 16px; z-index: 5;
+      padding: 9px 15px; border-radius: 999px;
+      background: rgba(7, 11, 20, 0.88); border: 1px solid rgba(245, 185, 99, 0.55);
+      color: #fff; font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+
+    /* Bottom Street View Switcher Dock */
+    .sv-dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 20px;
+      background: #101726; border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sv-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sv-tab {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 14px 6px 6px; border-radius: 14px;
+      border: 1.5px solid transparent; background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1; font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .sv-tab img { width: 44px; height: 28px; object-fit: cover; border-radius: 8px; display: block; }
+    .sv-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .sv-tab.active { background: rgba(245, 185, 99, 0.18); border-color: var(--gold); color: #fff; }
+
+    .sv-dock-actions { display: flex; gap: 10px; align-items: center; }
+    .fs-btn {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: transparent; color: #fff; font-family: var(--sans);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .fs-btn:hover { background: #fff; color: #0f1520; }
+    .jump-pkg {
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-size: 12px; font-weight: 800;
+    }
+
+    /* ================= SECTION 2: REAL-PHOTO TOUR PACKAGES & LIVE BOARDING PASS ================= */
+    .packages-sec {
+      background: var(--cream); color: var(--ink);
+      padding: 88px 24px 108px;
+    }
+    .pkg-inner { max-width: 1260px; margin: 0 auto; }
+    .pkg-eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .pkg-head { margin-bottom: 30px; }
+    .pkg-head h2 { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; }
+    .pkg-head h2 em { font-style: italic; color: var(--accent); }
+
+    .composer-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: start; }
+    .photo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .photo-card {
+      border-radius: 20px; overflow: hidden; text-align: left;
+      background: #fff; border: 2px solid transparent;
+      box-shadow: 0 10px 26px rgba(15, 21, 32, 0.07);
+      cursor: pointer; font-family: var(--sans); transition: transform 0.2s, border-color 0.2s; padding: 0;
+      position: relative;
+    }
+    .photo-card:hover { transform: translateY(-3px); }
+    .photo-card.active { border-color: var(--accent); box-shadow: 0 16px 32px rgba(232, 93, 42, 0.16); }
+    .photo-card img { width: 100%; height: 116px; object-fit: cover; display: block; }
+    .card-360-tag {
+      position: absolute; top: 8px; right: 8px;
+      padding: 4px 8px; border-radius: 999px;
+      background: rgba(7, 11, 20, 0.86); color: var(--gold);
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .pc-body { padding: 12px 14px 14px; }
+    .pc-body small { display: block; font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    .pc-body strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
+    .pc-body span { display: block; font-size: 11.5px; color: #64748b; }
+
+    .opt-group { margin-bottom: 16px; }
+    .opt-label { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #64748b; margin-bottom: 8px; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .opt-pill {
+      padding: 9px 15px; border-radius: 999px; border: 1.5px solid rgba(15, 21, 32, 0.14);
+      background: #fff; color: var(--ink); font-family: var(--sans);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .opt-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Live Boarding Pass Card */
+    .boarding-pass {
+      border-radius: 26px; overflow: hidden;
+      background: #0f1520; color: #fff;
+      box-shadow: 0 24px 60px rgba(15, 21, 32, 0.18);
+    }
+    .bp-banner {
+      height: 150px; position: relative; background-size: cover; background-position: center;
+      display: flex; align-items: flex-end; padding: 16px 24px;
+    }
+    .bp-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,21,32,0.12) 0%, rgba(15,21,32,0.94) 100%);
+    }
+    .bp-banner-txt { position: relative; z-index: 2; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+    .bp-top { padding: 14px 24px 18px; border-bottom: 2px dashed rgba(255,255,255,0.16); }
+    .bp-route { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .bp-code { font-family: var(--serif); font-size: 44px; font-weight: 700; line-height: 1; }
+    .bp-line { flex: 1; height: 1.5px; background: rgba(255,255,255,0.25); margin: 0 16px; position: relative; }
+    .bp-line::after { content: "✈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #0f1520; padding: 0 8px; color: var(--gold); }
+    .bp-body { padding: 20px 24px 24px; }
+    .bp-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .bp-meta span { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #94a3b8; margin-bottom: 3px; }
+    .bp-meta strong { font-size: 13.5px; color: #fff; }
+    .bp-highlights {
+      padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.06);
+      font-size: 12.5px; line-height: 1.65; color: #cbd5e1; margin-bottom: 16px;
+    }
+    .bp-actions { display: grid; gap: 10px; }
+    .wa-trip-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      padding: 14px 20px; border-radius: 999px; background: var(--accent); color: #fff;
+      text-decoration: none; font-size: 13.5px; font-weight: 800;
+    }
+    .wa-trip-btn:hover { background: #f97316; }
+    .sv-jump-btn {
+      width: 100%; padding: 12px 18px; border-radius: 999px;
+      border: 1px solid rgba(245, 185, 99, 0.55); background: rgba(245, 185, 99, 0.12);
+      color: var(--gold); font-family: var(--sans); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .sv-jump-btn:hover { background: var(--gold); color: #0f1520; }
+
+    /* ================= FULL-SCREEN 360° STREET VIEW MODAL ================= */
+    .sv-modal {
+      position: fixed; inset: 0; z-index: 120; background: #050812;
+      display: none; flex-direction: column;
+    }
+    .sv-modal.open { display: flex; }
+    .sv-modal-bar {
+      padding: 14px 24px; background: #0b1120; border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .sv-modal-bar strong { font-size: 14px; color: var(--gold); }
+    .sv-modal-close {
+      padding: 9px 16px; border-radius: 999px; border: none;
+      background: #fff; color: #0f1520; font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .sv-modal-frame { flex: 1; width: 100%; border: 0; display: block; }
+
+    /* ================= ZERO-LAG FLOATING MINI iPOD CLASSIC ================= */
+    .ipod-widget {
+      position: fixed; right: 20px; bottom: 20px; z-index: 95;
+      width: 128px; padding: 10px 9px 13px; border-radius: 22px;
+      background: linear-gradient(155deg, #f8fafc 0%, #dcdfe4 58%, #c2c6ce 100%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+      user-select: none;
+    }
+    .ipod-screen {
+      height: 64px; border-radius: 9px; padding: 6px 8px;
+      background: #0d1524; border: 1.5px solid #293445; color: #e2f1ff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .ipod-top { display: flex; justify-content: space-between; font-size: 8px; font-weight: 800; color: var(--gold); }
+    .ipod-title { font-size: 9.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ipod-bars { display: flex; align-items: flex-end; gap: 2.5px; height: 13px; }
+    .ipod-bar { flex: 1; background: #4ade80; border-radius: 2px; height: 100%; transform-origin: bottom; transform: scaleY(0.22); }
+    .ipod-widget.is-playing .ipod-bar { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+    .ipod-widget.is-playing .ipod-bar:nth-child(2) { animation-delay: 0.12s; }
+    .ipod-widget.is-playing .ipod-bar:nth-child(3) { animation-delay: 0.28s; }
+    .ipod-widget.is-playing .ipod-bar:nth-child(4) { animation-delay: 0.08s; }
+    .ipod-widget.is-playing .ipod-bar:nth-child(5) { animation-delay: 0.36s; }
+    .ipod-widget.is-playing .ipod-bar:nth-child(6) { animation-delay: 0.19s; }
+    @keyframes eqBounce { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+    .click-wheel {
+      width: 82px; height: 82px; border-radius: 50%; margin: 0 auto;
+      background: #ffffff; border: 1px solid rgba(0,0,0,0.08);
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .cw-btn { position: absolute; border: none; background: transparent; font-size: 9px; font-weight: 800; color: #64748b; cursor: pointer; padding: 4px; }
+    .cw-btn:hover { color: #0f172a; }
+    .cw-menu { top: 4px; left: 50%; transform: translateX(-50%); font-size: 7px; }
+    .cw-prev { left: 4px; top: 50%; transform: translateY(-50%); }
+    .cw-next { right: 4px; top: 50%; transform: translateY(-50%); }
+    .cw-play { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .cw-center { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); background: #eef1f5; cursor: pointer; }
+
+    footer {
+      text-align: center; padding: 26px 20px; font-size: 12.5px; color: #64748b;
+      background: #efeae0; border-top: 1px solid rgba(15, 21, 32, 0.08);
+    }
+    footer a { color: var(--ink); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 1020px) {
+      .composer-grid, .photo-cards { grid-template-columns: 1fr; }
+      .sv-stage-wrap { height: 420px; }
+      .top-nav a:not(.cb-pill) { display: none; }
+      .ipod-widget { transform: scale(0.82); transform-origin: bottom right; right: 10px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#streetview"><span class="brand-dot"></span>WANDERLUX</a>
+    <nav class="top-nav">
+      <a href="#streetview">Live 360° Street View</a>
+      <a href="#packages">Tour Packages</a>
+      <a class="cb-pill" href="https://cleanlybuilt.in/quote.html" target="_blank" rel="noopener">Built by CleanlyBuilt →</a>
+    </nav>
+  </header>
+
+  <!-- SECTION 1: REAL INTERACTIVE 360° GOOGLE STREET VIEW EXPLORER (ZERO LAG!) -->
+  <section class="sv-hero" id="streetview">
+    <div class="sv-header">
+      <div>
+        <div class="sv-kicker">🌍 Live Google Maps 360° Street View • Drag to Look Around &amp; Walk</div>
+        <h1 id="svTitle">Stand right below <em>Burj Khalifa.</em></h1>
+      </div>
+      <p class="sv-sub-right" id="svDesc">
+        Drag inside the live 360° panorama below to look straight up at the 828m tower, spin toward Dubai Fountain, or switch cities in 1 click.
+      </p>
+    </div>
+
+    <div class="sv-stage-wrap">
+      <div class="sv-backdrop" id="svBackdrop" style="background-image:url('assets/wanderlux/1-dubai.jpg');"></div>
+      <span class="sv-badge" id="svBadge"><span class="live-dot"></span>LIVE 360° STREET VIEW • DUBAI FOUNTAIN PROMENADE</span>
+      <iframe
+        id="svIframe"
+        class="sv-iframe"
+        title="Live 360 Google Street View"
+        src="https://www.google.com/maps/embed?pb=!4v1798127424207!6m8!1m7!1sohe8Wc9DqJWHEa-ho1-NuA!2m2!1d25.19556906957293!2d55.27439602741747!3f353.6863589286398!4f31.055742209788235!5f0.7820865974627469"
+        allowfullscreen
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <div class="sv-dock">
+      <div class="sv-tabs" id="svTabs">
+        <button class="sv-tab active" data-key="dubai" type="button"><img src="assets/wanderlux/1-dubai.jpg" alt="Burj Khalifa" />Burj Khalifa</button>
+        <button class="sv-tab" data-key="alps" type="button"><img src="assets/wanderlux/2-swiss-alps.jpg" alt="Swiss Alps" />Swiss Alps</button>
+        <button class="sv-tab" data-key="santorini" type="button"><img src="assets/wanderlux/3-santorini.jpg" alt="Santorini" />Santorini Oia</button>
+        <button class="sv-tab" data-key="kyoto" type="button"><img src="assets/wanderlux/4-kyoto.jpg" alt="Kyoto" />Kyoto Street</button>
+        <button class="sv-tab" data-key="maldives" type="button"><img src="assets/wanderlux/5-maldives.jpg" alt="Maldives" />Maldives Pier</button>
+      </div>
+      <div class="sv-dock-actions">
+        <button id="openFsBtn" class="fs-btn" type="button">⤢ Full-Screen 360°</button>
+        <a class="jump-pkg" href="#packages">Customize Package ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: REAL-PHOTO TOUR PACKAGES & FIRST-CLASS BOARDING PASS -->
+  <section class="packages-sec" id="packages">
+    <div class="pkg-inner">
+      <div class="pkg-head">
+        <div class="pkg-eyebrow">Walk The Street First • Book With Confidence</div>
+        <h2>Pick your tour package &amp; generate your <em>boarding pass.</em></h2>
+      </div>
+
+      <div class="composer-grid">
+        <div>
+          <div class="opt-label">01 Select Destination (Updates Live 360° Street View &amp; Pass)</div>
+          <div class="photo-cards" id="destCards">
+            <button class="photo-card active" data-key="dubai" type="button">
+              <img src="assets/wanderlux/1-dubai.jpg" alt="Burj Khalifa" loading="lazy" />
+              <span class="card-360-tag">360° STREET</span>
+              <div class="pc-body"><small>Dubai, UAE</small><strong>Burj Khalifa VIP</strong><span>Downtown Suite • Yacht</span></div>
+            </button>
+            <button class="photo-card" data-key="alps" type="button">
+              <img src="assets/wanderlux/2-swiss-alps.jpg" alt="Swiss Alps" loading="lazy" />
+              <span class="card-360-tag">360° STREET</span>
+              <div class="pc-body"><small>Switzerland</small><strong>Lauterbrunnen Alps</strong><span>Staubbach Falls • Rail</span></div>
+            </button>
+            <button class="photo-card" data-key="santorini" type="button">
+              <img src="assets/wanderlux/3-santorini.jpg" alt="Santorini" loading="lazy" />
+              <span class="card-360-tag">360° WALKWAY</span>
+              <div class="pc-body"><small>Greece</small><strong>Santorini Oia</strong><span>Blue Domes • Caldera</span></div>
+            </button>
+            <button class="photo-card" data-key="kyoto" type="button">
+              <img src="assets/wanderlux/4-kyoto.jpg" alt="Kyoto" loading="lazy" />
+              <span class="card-360-tag">360° STREET</span>
+              <div class="pc-body"><small>Japan</small><strong>Kyoto Yasaka-dori</strong><span>Pagoda Alley • Ryokan</span></div>
+            </button>
+            <button class="photo-card" data-key="maldives" type="button">
+              <img src="assets/wanderlux/5-maldives.jpg" alt="Maldives" loading="lazy" />
+              <span class="card-360-tag">360° PIER</span>
+              <div class="pc-body"><small>Maldives</small><strong>Soneva Overwater</strong><span>Lagoon Villa • Seaplane</span></div>
+            </button>
+          </div>
+
+          <div class="opt-group">
+            <div class="opt-label">02 Duration</div>
+            <div class="pill-row" id="daysRow">
+              <button class="opt-pill" data-days="4 Nights" type="button">4 Nights</button>
+              <button class="opt-pill active" data-days="6 Nights" type="button">6 Nights</button>
+              <button class="opt-pill" data-days="9 Nights" type="button">9 Nights</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <div class="opt-label">03 Travelers</div>
+            <div class="pill-row" id="groupRow">
+              <button class="opt-pill active" data-grp="Couple / Honeymoon" type="button">Couple / Honeymoon</button>
+              <button class="opt-pill" data-grp="Family (4)" type="button">Family (4)</button>
+              <button class="opt-pill" data-grp="Private Group (6+)" type="button">Private Group (6+)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="boarding-pass">
+          <div class="bp-banner" id="bpBanner" style="background-image:url('assets/wanderlux/1-dubai.jpg');">
+            <div class="bp-banner-txt">
+              <span style="font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#f5b963;font-weight:800;">WANDERLUX BOARDING PASS</span>
+              <span style="font-size:11px;font-weight:700;color:#e2e8f0;" id="bpCountry">United Arab Emirates</span>
+            </div>
+          </div>
+          <div class="bp-top">
+            <div class="bp-route">
+              <span class="bp-code">DEL</span>
+              <span class="bp-line"></span>
+              <span class="bp-code" id="bpCode">DXB</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;">
+              <span>Departure Hub</span>
+              <span id="bpDestLabel">Dubai International</span>
+            </div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-meta">
+              <div><span>Package</span><strong id="bpTitle">Burj Khalifa VIP</strong></div>
+              <div><span>Duration</span><strong id="bpDays">6 Nights</strong></div>
+              <div><span>Guests</span><strong id="bpGrp">Couple / Honeymoon</strong></div>
+            </div>
+            <div class="bp-highlights" id="bpHighlights"></div>
+            <div class="bp-actions">
+              <button id="bpOpenStreetBtn" class="sv-jump-btn" type="button">🌍 Explore This Spot in Full-Screen 360° Street View</button>
+              <a id="waTripBtn" class="wa-trip-btn" href="#" target="_blank" rel="noopener">Plan This Custom Tour on WhatsApp →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-SCREEN 360° GOOGLE STREET VIEW MODAL -->
+  <div class="sv-modal" id="svModal" aria-hidden="true">
+    <div class="sv-modal-bar">
+      <strong id="svModalTitle">LIVE 360° STREET VIEW • BURJ KHALIFA, DUBAI</strong>
+      <button class="sv-modal-close" id="closeModalBtn" type="button">✕ Close Full-Screen</button>
+    </div>
+    <iframe id="svModalFrame" class="sv-modal-frame" title="Full-Screen 360 Street View" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <!-- PERSISTENT ZERO-LAG FLOATING MINI iPOD CLASSIC -->
+  <aside class="ipod-widget" id="ipodWidget" aria-label="Travel Soundtrack Mini iPod">
+    <div class="ipod-screen">
+      <div class="ipod-top"><span id="ipodState">TAP ▶</span><span>♫</span></div>
+      <div class="ipod-title" id="ipodTrack">01. Dubai Twilight</div>
+      <div class="ipod-bars">
+        <span class="ipod-bar"></span><span class="ipod-bar"></span><span class="ipod-bar"></span>
+        <span class="ipod-bar"></span><span class="ipod-bar"></span><span class="ipod-bar"></span>
+      </div>
+    </div>
+    <div class="click-wheel">
+      <button class="cw-btn cw-menu" id="ipodMenu" type="button">MENU</button>
+      <button class="cw-btn cw-prev" id="ipodPrev" type="button">⏮</button>
+      <button class="cw-btn cw-next" id="ipodNext" type="button">⏭</button>
+      <button class="cw-btn cw-play" id="ipodPlay" type="button">▶⏸</button>
+      <button class="cw-center" id="ipodCenter" type="button" title="Play / Pause Soundtrack"></button>
+    </div>
+  </aside>
+
+  <footer>
+    Live 360° Street View Travel Website Demo crafted by <a href="https://cleanlybuilt.in" target="_blank" rel="noopener">CleanlyBuilt Studio</a>
+  </footer>
+
+  <script>
+    const SPOTS = {
+      dubai: {
+        title: "Stand right below <em>Burj Khalifa.</em>",
+        desc: "Drag inside the live 360° panorama below to look straight up at the 828m tower, spin toward Dubai Fountain, or walk the downtown promenade.",
+        badge: "LIVE 360° STREET VIEW • DUBAI FOUNTAIN PROMENADE",
+        img: "assets/wanderlux/1-dubai.jpg",
+        svUrl: "https://www.google.com/maps/embed?pb=!4v1798127424207!6m8!1m7!1sohe8Wc9DqJWHEa-ho1-NuA!2m2!1d25.19556906957293!2d55.27439602741747!3f353.6863589286398!4f31.055742209788235!5f0.7820865974627469",
+        country: "United Arab Emirates", code: "DXB", label: "Dubai International", pkgName: "Burj Khalifa VIP",
+        hl: "✓ Downtown Burj Khalifa view luxury sky suite<br/>✓ Private 50ft Marina sunset yacht charter<br/>✓ VIP desert camp dinner, transfers &amp; express UAE visa"
+      },
+      alps: {
+        title: "Walk through <em>Lauterbrunnen.</em>",
+        desc: "Stand right on the Swiss alpine village lane looking up at the 297m Staubbach Falls, dramatic limestone cliffs, and wooden chalets.",
+        badge: "LIVE 360° STREET VIEW • LAUTERBRUNNEN, SWITZERLAND",
+        img: "assets/wanderlux/2-swiss-alps.jpg",
+        svUrl: "https://www.google.com/maps/embed?pb=!4v1798127489661!6m8!1m7!1s2i2CqJCmkkxaaix5UW3mzQ!2m2!1d46.59348216388644!2d7.909142684402296!3f237.895899592942!4f11.583222444016272!5f0.7820865974627469",
+        country: "Switzerland", code: "ZRH", label: "Zurich & Interlaken", pkgName: "Lauterbrunnen Alps",
+        hl: "✓ First-class Glacier Express scenic panorama rail<br/>✓ Boutique wooden alpine chalet facing Staubbach Falls<br/>✓ Private transfers &amp; complete Schengen visa concierge"
+      },
+      santorini: {
+        title: "Stroll the cliffs of <em>Oia, Santorini.</em>",
+        desc: "Look around 360° from the whitewashed cliffside walkway framed by iconic cobalt domes and sweeping views over the Aegean caldera.",
+        badge: "LIVE 360° WALKWAY • OIA CALDERA, GREECE",
+        img: "assets/wanderlux/3-santorini.jpg",
+        svUrl: "https://www.google.com/maps/embed?pb=!4v1798127784086!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHFpNVdETFE.!2m2!1d36.46111302824587!2d25.37527849334911!3f211.41375130590566!4f0!5f0.7820865974627469",
+        country: "Greece", code: "JTR", label: "Santorini Oia", pkgName: "Santorini Oia",
+        hl: "✓ Whitewashed caldera cliff suite with plunge pool<br/>✓ Private sunset catamaran across turquoise Aegean coves<br/>✓ Wine tasting, cliffside dining &amp; island transfers"
+      },
+      kyoto: {
+        title: "Step inside <em>Yasaka-dori, Kyoto.</em>",
+        desc: "Stand right on Kyoto's historic wooden lantern alley facing the five-story Yasaka Pagoda — click the street arrows to walk deeper into Gion.",
+        badge: "LIVE 360° STREET VIEW • YASAKA-DORI, KYOTO",
+        img: "assets/wanderlux/4-kyoto.jpg",
+        svUrl: "https://www.google.com/maps/embed?pb=!4v1798127937706!6m8!1m7!1sjyzAForlMFC33EvzL-zijA!2m2!1d34.99859285235059!2d135.7784002454947!3f77.9868774200699!4f10.629308971934705!5f0.7820865974627469",
+        country: "Japan", code: "KIX", label: "Kyoto & Osaka", pkgName: "Kyoto Yasaka-dori",
+        hl: "✓ Heritage wooden ryokan with private cedar onsen<br/>✓ Guided Yasaka twilight lantern walk &amp; tea ceremony<br/>✓ Shinkansen bullet train passes &amp; Japan visa support"
+      },
+      maldives: {
+        title: "Step onto a <em>Maldives pier.</em>",
+        desc: "Spin 360° right on the wooden overwater boardwalk at Soneva Jani surrounded by glass-clear turquoise lagoon waters and private villas.",
+        badge: "LIVE 360° OVERWATER PIER • MALDIVES",
+        img: "assets/wanderlux/5-maldives.jpg",
+        svUrl: "https://www.google.com/maps/embed?pb=!4v1798128063650!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE1yWjN2Q1E.!2m2!1d5.730658511467465!2d73.412231439509!3f344.6515134827861!4f13.453261634221406!5f0.7820865974627469",
+        country: "Maldives", code: "MLE", label: "Malé Atoll Seaplane", pkgName: "Soneva Overwater",
+        hl: "✓ Sunset overwater villa with private infinity pool<br/>✓ Return scenic seaplane transfers over coral lagoons<br/>✓ Floating breakfast, reef snorkeling &amp; beach dinner"
+      }
+    };
+
+    let currentKey = "dubai", selDays = "6 Nights", selGrp = "Couple / Honeymoon";
+
+    function selectSpot(key, updateHeroIframe = true) {
+      currentKey = key;
+      const s = SPOTS[key];
+      document.getElementById("svTitle").innerHTML = s.title;
+      document.getElementById("svDesc").textContent = s.desc;
+      document.getElementById("svBadge").innerHTML = `<span class="live-dot"></span>${s.badge}`;
+      document.getElementById("svBackdrop").style.backgroundImage = `url('${s.img}')`;
+      if (updateHeroIframe) {
+        document.getElementById("svIframe").src = s.svUrl;
+      }
+
+      document.querySelectorAll("#svTabs .sv-tab").forEach((t) => t.classList.toggle("active", t.dataset.key === key));
+      document.querySelectorAll("#destCards .photo-card").forEach((c) => c.classList.toggle("active", c.dataset.key === key));
+
+      document.getElementById("bpBanner").style.backgroundImage = `url('${s.img}')`;
+      document.getElementById("bpCountry").textContent = s.country;
+      document.getElementById("bpCode").textContent = s.code;
+      document.getElementById("bpDestLabel").textContent = s.label;
+      document.getElementById("bpTitle").textContent = s.pkgName;
+      document.getElementById("bpDays").textContent = selDays;
+      document.getElementById("bpGrp").textContent = selGrp;
+      document.getElementById("bpHighlights").innerHTML = s.hl;
+      document.getElementById("waTripBtn").href = `https://wa.me/918744882317?text=${encodeURIComponent(`Hi CleanlyBuilt! I explored the live 360° Google Street View of ${s.pkgName} (${selDays}, ${selGrp}) on WANDERLUX and want a travel website like this!`)}`;
+    }
+
+    document.querySelectorAll("#svTabs .sv-tab").forEach((tab) => {
+      tab.onclick = () => selectSpot(tab.dataset.key, true);
+    });
+    document.querySelectorAll("#destCards .photo-card").forEach((card) => {
+      card.onclick = () => selectSpot(card.dataset.key, true);
+    });
+    document.querySelectorAll("#daysRow .opt-pill").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#daysRow .opt-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); selDays = b.dataset.days; selectSpot(currentKey, false);
+      };
+    });
+    document.querySelectorAll("#groupRow .opt-pill").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#groupRow .opt-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); selGrp = b.dataset.grp; selectSpot(currentKey, false);
+      };
+    });
+
+    // Full-Screen 360° Street View Modal
+    const svModal = document.getElementById("svModal");
+    const svModalFrame = document.getElementById("svModalFrame");
+    function openFullScreen360() {
+      const s = SPOTS[currentKey];
+      document.getElementById("svModalTitle").textContent = s.badge;
+      svModalFrame.src = s.svUrl;
+      svModal.classList.add("open");
+      svModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeFullScreen360() {
+      svModal.classList.remove("open");
+      svModal.setAttribute("aria-hidden", "true");
+      svModalFrame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+    document.getElementById("openFsBtn").onclick = openFullScreen360;
+    document.getElementById("bpOpenStreetBtn").onclick = openFullScreen360;
+    document.getElementById("closeModalBtn").onclick = closeFullScreen360;
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && svModal.classList.contains("open")) closeFullScreen360(); });
+
+    // Initialize Boarding Pass details cleanly without reloading initial iframe
+    selectSpot("dubai", false);
+
+    // ================= ZERO-LAG FLOATING MINI iPOD CLASSIC =================
+    const TRACKS = [
+      { title: "01. Dubai Twilight", notes: [261.63, 311.13, 392.0, 466.16] },
+      { title: "02. Alpine Morning", notes: [261.63, 329.63, 392.0, 523.25] },
+      { title: "03. Santorini Sun", notes: [293.66, 369.99, 440.0, 587.33] },
+      { title: "04. Kyoto Lanterns", notes: [220.0, 261.63, 329.63, 392.0] },
+      { title: "05. Maldives Sunset", notes: [246.94, 311.13, 369.99, 493.88] }
+    ];
+    let trackIdx = 0, isPlaying = false, audioCtx = null, noteTimer = null, stepIdx = 0;
+    const ipodWidget = document.getElementById("ipodWidget");
+
+    function playNote() {
+      if (!isPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const freq = TRACKS[trackIdx].notes[stepIdx % TRACKS[trackIdx].notes.length];
+      stepIdx++;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.05);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 1.1);
+    }
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      ipodWidget.classList.toggle("is-playing", isPlaying);
+      document.getElementById("ipodState").textContent = isPlaying ? "PLAYING" : "PAUSED";
+      if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+      if (isPlaying) { playNote(); noteTimer = setInterval(playNote, 700); }
+    }
+    function switchTrack(d) {
+      trackIdx = (trackIdx + d + TRACKS.length) % TRACKS.length;
+      document.getElementById("ipodTrack").textContent = TRACKS[trackIdx].title;
+      if (isPlaying) playNote();
+    }
+    document.getElementById("ipodPlay").onclick = togglePlay;
+    document.getElementById("ipodCenter").onclick = togglePlay;
+    document.getElementById("ipodPrev").onclick = () => switchTrack(-1);
+    document.getElementById("ipodNext").onclick = () => switchTrack(1);
+    document.getElementById("ipodMenu").onclick = () => switchTrack(1);
+  </script>
+</body>
+</html>
